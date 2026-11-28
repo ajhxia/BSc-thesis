@@ -44,7 +44,7 @@ A sample topology is shown in Figure~\ref{fig:default-gateway}.
 
 In this example, \texttt{192.168.1.1} represents the default gateway for the host to communicate with destination addresses outside the local network.
 
-\subsection{Public and Private IPv4 Addresses}
+\paragraph{Public and Private IPv4 Addresses}
 Not all IPv4 addresses are globally routable.
 \begin{itemize}
 	\item \textit{Public addresses} are globally unique and can be used to identify an interface on the public Internet. An Internet router can thus use its own routing information to forward the traffic to the prefix to which a specific public address belongs.
@@ -60,7 +60,6 @@ However, it also has an important implication: a private address does not unique
 
 NAT allows the addresses used within the private network to be replaced with addresses valid in the external addressing space, while retaining the information necessary to correctly forward the response traffic.
 
-\newpage
 \section{Network Address Translation}
 \begin{definition}
 	\textit{Network Address Translation (NAT)} is a mechanism
@@ -126,14 +125,16 @@ The fundamental question is what happens when the same internal endpoint communi
 		      \centering
 		      \caption{Example of endpoint-independent mapping for two remote destinations.}
 		      \label{tab:endpoint-independent-mapping}
-		      \begin{tabular}{lll}
-			      \toprule
-			      Internal endpoint          & Destination & External endpoint           \\
-			      \midrule
-			      \texttt{192.168.1.10:5000} & Server A    & \texttt{203.0.113.20:40000} \\
-			      \texttt{192.168.1.10:5000} & Server B    & \texttt{203.0.113.20:40000} \\
-			      \bottomrule
-		      \end{tabular}
+		      \scalebox{0.9}{
+			      \begin{tabular}{lll}
+				      \toprule
+				      Internal endpoint          & Destination & External endpoint           \\
+				      \midrule
+				      \texttt{192.168.1.10:5000} & Server A    & \texttt{203.0.113.20:40000} \\
+				      \texttt{192.168.1.10:5000} & Server B    & \texttt{203.0.113.20:40000} \\
+				      \bottomrule
+			      \end{tabular}
+		      }
 	      \end{table}
 
 	\item In the \textit{Address-Dependent Mapping} behavior, the mapping depends on the destination IP address. The same internal endpoint can be associated with different external endpoints when communicating with different external destinations.
@@ -169,34 +170,35 @@ Three main filtering behaviors are defined:
 		\centering
 		\caption{Example of different NAT filtering behaviors.}
 		\label{tab:filtering-behavior}
+		\scalebox{0.9}{
+			\begin{tabular}{lll}
+				\toprule
+				Filtering behavior & Incoming source             & Accepted? \\
+				\midrule
 
-		\begin{tabular}{lll}
-			\toprule
-			Filtering behavior & Incoming source             & Accepted? \\
-			\midrule
+				Endpoint-Independent
+				                   & \texttt{198.51.100.20:6000}
+				                   & Yes                                     \\
 
-			Endpoint-Independent
-			                   & \texttt{198.51.100.20:6000}
-			                   & Yes                                     \\
+				Address-Dependent
+				                   & \texttt{198.51.100.10:6000}
+				                   & Yes                                     \\
 
-			Address-Dependent
-			                   & \texttt{198.51.100.10:6000}
-			                   & Yes                                     \\
+				Address-Dependent
+				                   & \texttt{198.51.100.20:3478}
+				                   & No                                      \\
 
-			Address-Dependent
-			                   & \texttt{198.51.100.20:3478}
-			                   & No                                      \\
+				Address and Port-Dependent
+				                   & \texttt{198.51.100.10:3478}
+				                   & Yes                                     \\
 
-			Address and Port-Dependent
-			                   & \texttt{198.51.100.10:3478}
-			                   & Yes                                     \\
+				Address and Port-Dependent
+				                   & \texttt{198.51.100.10:6000}
+				                   & No                                      \\
 
-			Address and Port-Dependent
-			                   & \texttt{198.51.100.10:6000}
-			                   & No                                      \\
-
-			\bottomrule
-		\end{tabular}
+				\bottomrule
+			\end{tabular}
+		}
 	\end{table}
 
 \end{example}
@@ -234,54 +236,6 @@ FTP is a classical example. The protocol uses a control connection to exchange c
 
 A NAT that treats the two connections independently may not know that the second connection is related to the first one. An application-aware mechanism may therefore be required to inspect the FTP control traffic and create or modify the necessary mappings.
 
-\paragraph{Peer-to-Peer Applications}
-
-Peer-to-peer applications represent a particularly important limitation in the context of this work.
-
-The \textit{peer-to-peer} model differs from the traditional \textit{client-server} model because each node can act as both a sender and a receiver during a communication.
-
-In a client-server architecture, the server usually exposes a known and reachable endpoint:
-\[\texttt{Client}\longrightarrow\texttt{Server}\]
-
-A client located behind a NAT can initiate an outgoing connection toward the server. The NAT creates the corresponding mapping and can then forward response traffic back to the client.
-
-The situation becomes more complex when both communicating nodes are located behind different NATs.
-\begin{figure}[htbp]
-	\centering
-	\begin{tikzpicture}[netdiagram]
-		\node[netpeer] (peerA) at (-2.3,1.1) {\(P_A\)};
-		\node[netpeer] (peerB) at (2.3,1.1) {\(P_B\)};
-		\node[netdevice] (natA) at (-2.3,0) {NAT A};
-		\node[netdevice] (natB) at (2.3,0) {NAT B};
-		\node[netdevice] (internet) at (0,-1.05) {Internet};
-		\node[netdetail,above=2pt of peerA] {\texttt{192.168.1.10}};
-		\node[netdetail,above=2pt of peerB] {\texttt{192.168.1.20}};
-		\draw[netline] (peerA) -- (natA);
-		\draw[netline] (peerB) -- (natB);
-		\draw[netline] (natA) -- (internet);
-		\draw[netline] (natB) -- (internet);
-	\end{tikzpicture}
-	\caption{Two peers located behind different NAT devices.}
-	\label{fig:peers-behind-nat}
-\end{figure}
-
-Let \(P_A\) and \(P_B\) denote the two peers involved in the communication.
-
-The private address of \(P_B\), for example \texttt{192.168.1.20}, cannot be used by \(P_A\) to reach it through the public Internet. The same private address could also be simultaneously used by hosts belonging to completely different private networks.
-
-Therefore, \(P_A\) must first obtain an external endpoint that can identify \(P_B\) from the external network.
-
-However, knowing the external endpoint alone is not sufficient. The filtering state maintained by NAT B must also allow packets originating from \(P_A\) to reach \(P_B\). The same problem exists in the opposite direction.
-
-Direct peer-to-peer communication across NAT therefore requires at least two elements:
-
-\begin{itemize}
-	\item a mechanism through which the peers can discover and exchange their respective external endpoints;
-	\item a mechanism that creates the necessary NAT state so that packets originating from the remote peer can be accepted.
-\end{itemize}
-
-This makes peer-to-peer communication fundamentally more difficult than the traditional client-server case when both endpoints are located behind NATs.
-
 \paragraph{IP Fragmentation}
 
 NAPT may also create difficulties when IP packets are fragmented.
@@ -304,7 +258,52 @@ If a NAT or an ALG needs to modify information that is cryptographically protect
 
 RFC \cite{rfc3027} discusses examples involving protocols such as IPsec and IKE, where address translation can interfere with information protected or exchanged by the security protocol.
 
-\subsubsection{From NAT Limitations to NAT Traversal}
+\subsection{Peer-to-Peer Applications}
+
+Peer-to-peer applications represent a particularly important limitation in the context of this work.
+
+The \textit{peer-to-peer} model differs from the traditional \textit{client-server} model because each node can act as both a sender and a receiver during a communication.
+
+In a client-server architecture, the server usually exposes a known and reachable endpoint:
+\[\texttt{Client}\longrightarrow\texttt{Server}\]
+
+A client located behind a NAT can initiate an outgoing connection toward the server. The NAT creates the corresponding mapping and can then forward response traffic back to the client.
+
+The situation becomes more complex when both communicating nodes are located behind different NATs.
+
+\begin{figure}[htbp]
+	\centering
+	\begin{tikzpicture}[netdiagram, scale=0.9, transform shape]
+		\node[netpeer] (peerA) at (-2.3,1.1) {\(P_A\)};
+		\node[netpeer] (peerB) at (2.3,1.1) {\(P_B\)};
+		\node[netdevice] (natA) at (-2.3,0) {NAT A};
+		\node[netdevice] (natB) at (2.3,0) {NAT B};
+		\node[netdevice] (internet) at (0,-1.05) {Internet};
+		\node[netdetail,above=2pt of peerA] {\texttt{192.168.1.10}};
+		\node[netdetail,above=2pt of peerB] {\texttt{192.168.1.20}};
+		\draw[netline] (peerA) -- (natA);
+		\draw[netline] (peerB) -- (natB);
+		\draw[netline] (natA) -- (internet);
+		\draw[netline] (natB) -- (internet);
+	\end{tikzpicture}
+	\label{fig:peers-behind-nat}
+\end{figure}
+
+Let \(P_A\) and \(P_B\) denote the two peers involved in the communication.
+
+The private address of \(P_B\), for example \texttt{192.168.1.20}, cannot be used by \(P_A\) to reach it through the public Internet. The same private address could also be simultaneously used by hosts belonging to completely different private networks.
+
+Therefore, \(P_A\) must first obtain an external endpoint that can identify \(P_B\) from the external network.
+
+However, knowing the external endpoint alone is not sufficient. The filtering state maintained by NAT B must also allow packets originating from \(P_A\) to reach \(P_B\). The same problem exists in the opposite direction.
+
+Direct peer-to-peer communication across NAT therefore requires at least two elements:
+
+\begin{itemize}
+	\item a mechanism through which the peers can discover and exchange their respective external endpoints;
+	\item a mechanism that creates the necessary NAT state so that packets originating from the remote peer can be accepted.
+\end{itemize}
+This makes peer-to-peer communication fundamentally more difficult than the traditional client-server case when both endpoints are located behind NATs.
 
 The limitations described above are particularly significant for peer-to-peer applications, where neither endpoint may be directly reachable from the public Internet.
 
@@ -329,10 +328,9 @@ The following sections introduce UDP hole punching, STUN, TURN and ICE, which pr
 	\textit{UDP hole punching} is a NAT traversal technique in which two peers located behind NATs send UDP packets toward each other's external endpoints in order to create the NAT state required for direct bidirectional communication.
 \end{definition}
 Consider two nodes, \(P_A\) and \(P_B\), both of which belong to private networks (Figure~\ref{fig:udp-hole-punching}).
-
-\begin{figure}[htbp]
+\begin{figure}[H]
 	\centering
-	\begin{tikzpicture}[netdiagram]
+	\begin{tikzpicture}[netdiagram, scale=0.9, transform shape]
 		\node[netpeer] (peerA) at (-2.7,1.25) {\(P_A\)};
 		\node[netpeer] (peerB) at (2.7,1.25) {\(P_B\)};
 		\node[netdevice] (natA) at (-2.7,0) {NAT A};
@@ -499,7 +497,6 @@ However, in this architecture, the central server is also part of the path taken
 
 This can result in increased latency, higher bandwidth consumption on the central infrastructure, and greater reliance on the server for communications to function properly.
 
-\newpage
 \subsection{Peer-to-Peer VPNs}
 An alternative approach involves using a \textit{peer-to-peer} architecture, in which nodes attempt, whenever possible, to communicate directly with one another.
 
@@ -648,7 +645,6 @@ WireGuard bases its handshake on the \textit{Noise Protocol Framework}. More spe
 
 The \texttt{IK} model assumes that the initiator already knows the static public key of the responder before the handshake begins. This matches the WireGuard configuration model, where peer public keys are exchanged during configuration rather than discovered during the handshake itself.
 
-\newpage
 Two different types of key material participate in the handshake:
 \begin{itemize}
 	\item The first type consists of the \textit{static keys}. These are the long-term private and public keys associated with the WireGuard interface and represent the cryptographic identity of the peer.
@@ -663,17 +659,18 @@ During the handshake, WireGuard uses several cryptographic primitives, each with
 	\centering
 	\caption{Main cryptographic primitives used by WireGuard.}
 	\label{tab:wireguard-cryptographic-primitives}
-
-	\begin{tabular}{ll}
-		\toprule
-		Primitive                  & Purpose                       \\
-		\midrule
-		\texttt{Curve25519}        & Diffie--Hellman key agreement \\
-		\texttt{ChaCha20-Poly1305} & Authenticated encryption      \\
-		\texttt{BLAKE2s}           & Cryptographic hashing         \\
-		\texttt{HKDF}              & Derivation of session keys    \\
-		\bottomrule
-	\end{tabular}
+	\scalebox{0.9}{
+		\begin{tabular}{ll}
+			\toprule
+			Primitive                  & Purpose                       \\
+			\midrule
+			\texttt{Curve25519}        & Diffie--Hellman key agreement \\
+			\texttt{ChaCha20-Poly1305} & Authenticated encryption      \\
+			\texttt{BLAKE2s}           & Cryptographic hashing         \\
+			\texttt{HKDF}              & Derivation of session keys    \\
+			\bottomrule
+		\end{tabular}
+	}
 \end{table}
 
 \paragraph{Curve25519} is an elliptic-curve cryptographic function used to perform a form of \textit{Diffie--Hellman key agreement}. The purpose of Diffie--Hellman is to allow two peers to independently derive the same shared information without transmitting it directly over the network.
@@ -686,7 +683,6 @@ WireGuard thus obtains both confidentiality and integrity from the same authenti
 
 \paragraph{HKDF} is a key-derivation function. It takes the secret material obtained during the handshake and derives the independent symmetric keys that will be used to protect transport traffic.
 
-\newpage
 The normal WireGuard handshake requires one round trip:
 \[
 	\begin{aligned}
@@ -727,26 +723,25 @@ WireGuard periodically establishes new sessions and replaces the transport keys.
 
 WireGuard also supports an optional 32-byte \textit{pre-shared symmetric key}. When configured, this key is mixed into the normal key derivation process and provides an additional secret shared between the two peers. It does not replace the normal public-key authentication mechanism.
 
-\subsection{Packet Transport}
+\subsection{WireGuard Message Types and Packet Transport}
 WireGuard uses a small set of message formats to perform the handshake and transport encrypted data. Four principal message types are defined:
 
 \begin{table}[htbp]
 	\centering
+	\scalebox{0.9}{
+		\begin{tabular}{cl}
+			\toprule
+			Type & Message              \\
+			\midrule
+			1    & Handshake Initiation \\
+			2    & Handshake Response   \\
+			3    & Cookie Reply         \\
+			4    & Transport Data       \\
+			\bottomrule
+		\end{tabular}
+	}
 	\label{tab:wireguard-message-types}
-
-	\begin{tabular}{cl}
-		\toprule
-		Type & Message              \\
-		\midrule
-		1    & Handshake Initiation \\
-		2    & Handshake Response   \\
-		3    & Cookie Reply         \\
-		4    & Transport Data       \\
-		\bottomrule
-	\end{tabular}
 \end{table}
-
-\newpage
 The first two message types are used to perform the cryptographic handshake described in the previous subsection. The third message provides protection against denial-of-service attacks, while the fourth carries the actual encrypted IP traffic.
 
 \paragraph{Handshake Initiation}
