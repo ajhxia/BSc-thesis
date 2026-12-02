@@ -1,8 +1,143 @@
 \chapter{Tailscale}
+
 \section{Tailscale Overview}
+\paragraph{What is Tailscale}
+
+\begin{definition}
+    Tailscale is a software solution for creating and managing virtual private networks (VPNs) based on the WireGuard protocol.
+\end{definition}
+
+Although Tailscale is built on WireGuard, the two serve different purposes. WireGuard provides secure IP tunneling between configured peers, while Tailscale extends this functionality with mechanisms for managing connectivity across different networks.
+
+This distinction is particularly relevant in the context of NAT traversal, as Tailscale attempts to establish direct peer-to-peer connections even when devices do not have publicly reachable
+IP addresses.
+
+Tailscale allows computers, servers, virtual machines, and mobile devices to communicate securely across different physical networks, without requiring users to manage every aspect of the underlying infrastructure.
+\begin{example}
+    Consider a computer connected to a home network and a Linux server hosted by a cloud provider. The goal is to access the server from the home computer through a private,
+    encrypted connection.
+
+    One possible solution is to configure WireGuard on both devices. This requires exchanging public keys, defining the appropriate routing configuration, and ensuring
+    that the peers can reach each other.
+
+    With Tailscale, the process is simplified. The user installs the Tailscale client on both devices and authenticates them to join the same private network.
+
+    Tailscale then automatically manages much of the configuration and connectivity required for the
+    devices to communicate.
+\end{example}
+
+\paragraph{Why Tailscale Was Developed}
+WireGuard was designed to provide a simple and efficient mechanism for securing communication between peers. However, building and maintaining a VPN involves more than establishing
+encrypted tunnels.
+
+In traditional WireGuard deployments, administrators must also manage peer configurations, distribute the necessary connection information, and account for changes in network conditions.
+
+These tasks can become increasingly complex as the number of devices grows, especially when they are distributed across different networks or frequently change their connection
+environment.
+
+Tailscale addresses these operational challenges by introducing additional management and connectivity capabilities.
+
+In particular, its main objectives are:
+\begin{itemize}
+    \item Simplify network setup by reducing the need for users to manually configure the underlying infrastructure.
+
+    \item Automate peer management by distributing connection information and managing access permissions.
+
+    \item Adapt to changing network conditions, allowing devices to maintain or re-establish connectivity when their IP addresses or network environments change.
+\end{itemize}
+
+By addressing these challenges, Tailscale makes WireGuard-based VPNs easier to deploy and manage, particularly in environments involving multiple devices and distributed networks.
+
+\paragraph{Tailscale’s General Objectives}
+Let’s take a look at the features Tailscale aims to provide compared to a manually configured VPN.
+
+One of the fundamental goals is to make setting up VPN connections accessible without requiring in-depth knowledge of network configurations.
+
+The administrator can focus on the devices that need to communicate and the necessary permissions, rather than manually configuring each connection.
+
+Centralized management of information and configurations makes it easier to administer networks comprising numerous devices.
+
+The benefit is not necessarily an increase in cryptographic performance compared to WireGuard, but a reduction in operational complexity.
+
+Unlike many centralized VPN configurations, Tailscale prioritizes direct connections between devices when network conditions permit.
+
+This approach can reduce reliance on intermediate gateways and improve communication efficiency.
+
+However, the goal of prioritizing peer-to-peer connections should not be confused with a guarantee that every connection will be direct.
+
+Tailscale maintains the end-to-end encryption provided by WireGuard and integrates an identity and access management system.
+
+It therefore also falls within the realm of connectivity solutions based on Zero Trust principles, in which authorization does not simply derive from a device's membership in a particular network.
 
 \section{Tailscale Architecture}
-% \subsection{Tailnet}
+Tailscale's architecture is based on a fundamental principle: the separation between network management and the actual transfer of data between devices.
+
+This separation makes it possible to use a centralized coordination system in a network where devices can communicate directly, without necessarily having to use an intermediate VPN server. To understand this architecture, let's break down its three components.
+
+\subsection{Tailnet}
+\begin{definition}
+    A \textit{tailnet} is a virtual private network consisting of a set of devices, users, and resources connected through Tailscale.
+\end{definition}
+
+When a device is registered and authorized to join a tailnet, it becomes a \textit{node}—that is, a node in the virtual network.
+
+A node can be a computer, a server, a virtual machine, or a smartphone. The key feature is that nodes do not necessarily have to belong to the same physical network.
+
+\begin{example}
+    Let's consider three devices:
+    \begin{figure}[H]
+        \centering
+        \begin{tikzpicture}[
+                netdiagram,
+                scale=0.9,
+                transform shape,
+                device/.style={
+                        rectangle,
+                        draw=black,
+                        rounded corners=2pt,
+                        align=center,
+                        minimum width=25mm,
+                        minimum height=13mm,
+                        inner sep=4pt
+                    },
+                connection/.style={
+                        draw=black,
+                        dashed,
+                        line width=0.6pt
+                    }
+            ]
+            \node[device] (computer) at (-3,1.5) {
+                \textbf{Computer A}\\
+                \texttt{100.101.1.10}\\
+                \scriptsize Home Network
+            };
+            \node[device] (server) at (3,1.5) {
+                \textbf{Server B}\\
+                \texttt{100.101.1.20}\\
+                \scriptsize Cloud
+            };
+            \node[device] (laptop) at (0,-0.8) {
+                \textbf{Laptop C}\\
+                \texttt{100.101.1.30}\\
+                \scriptsize University
+            };
+            \draw[connection](computer.east) -- (server.west);
+
+            \draw[connection](computer.south east) -- (laptop.north west);
+
+            \draw[connection](server.south west) -- (laptop.north east);
+        \end{tikzpicture}
+        \caption{Simplified logical diagram: Devices share a virtual network even though they belong to different physical infrastructures. The lines indicate possible communications, not necessarily direct physical connections.}
+        \label{fig:tailscale-network-example}
+    \end{figure}
+    Computer $A$ is located in Rome, server $B$ is in a U.S. data center, and laptop $C$ is on a university network.
+
+    The three devices can belong to the same tailnet, even if their respective networks use different addressing schemes, routers, and firewalls.
+\end{example}
+A tailnet therefore constitutes a logical domain for connectivity and administration.
+
+Within this domain, devices can be identified, managed, and authorized to communicate in accordance with the policies defined for the network
+
 % \subsection{Control Plane and Coordination}
 % \subsection{Data Plane}
 
