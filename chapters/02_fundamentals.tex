@@ -4,9 +4,9 @@
 	The \textit{Internet Protocol} (IP) allows devices connected to a network to be identified and packets to be routed between different networks.
 \end{definition}
 
-An IPv4 address is 32 bits long, equivalently 4 bytes, which gives a total of \(2^{32}\) possible addresses. IPv4 addresses are written using \textit{dotted-decimal notation}, where the four bytes are represented as decimal numbers separated by dots, such as \texttt{192.168.1.10} \cite{rfc791}.
+An IPv4 address is 32 bits long, equivalently 4 bytes, which gives a total of \(2^{32}\) possible addresses. IPv4 addresses are written using \textit{dotted-decimal notation}, where the four bytes are represented as decimal numbers separated by dots, such as \texttt{192.168.1.10}, as specified in \cite{rfc791}.
 
-An IPv4 address identifies not just a device, but, more precisely, one of its interfaces. A host that has multiple interfaces can have multiple IPv4 addresses simultaneously. Every IPv4 address is logically divided into a part that identifies the network and a part that identifies the host within that network. This division is represented by the \textit{network prefix}, normally expressed in \textit{CIDR notation} \cite{rfc4632}.
+An IPv4 address identifies not just a device, but, more precisely, one of its interfaces. A host that has multiple interfaces can have multiple IPv4 addresses simultaneously. Every IPv4 address is logically divided into a part that identifies the network and a part that identifies the host within that network. This division is represented by the \textit{network prefix}, normally expressed in \textit{CIDR notation}, as discussed in \cite{rfc4632}.
 
 \begin{definition}
 	A \textit{subnet} is a logical portion of an IP network identified by a common prefix.
@@ -16,7 +16,7 @@ An IPv4 address identifies not just a device, but, more precisely, one of its in
 	The address \texttt{192.168.1.10/24} indicates that the first 24 bits of the address are used to identify the network, while the remaining 8 bits are used to identify the host within that network. In this case, the network prefix is \texttt{192.168.1.0/24}, and the hosts in this network can communicate with each other directly.
 \end{example}
 
-Instead, when the destination belongs to a different network, the packet must be forwarded to a router.
+Instead, when the destination belongs to a different network, the packet must be forwarded to a router, as specified in \cite{rfc1812}.
 
 \begin{definition}
 	A \textit{router} is a network device which links two or more IP networks and forwards datagrams between them based on their destination IP address.
@@ -52,7 +52,7 @@ Not all IPv4 addresses are globally routable.
 	\item \textit{Private addresses}, instead, are destined to be used only within a private network. They are not globally unique and cannot be used to identify an interface on the public Internet.
 \end{itemize}
 
-For example, two hosts that belong to different private networks can have the same private address, such as \texttt{192.168.1.10}, without any conflict, since they are not reachable from the public Internet \cite{rfc1918}.
+For example, two hosts that belong to different private networks can have the same private address, such as \texttt{192.168.1.10}, without any conflict, since they are not reachable from the public Internet, as defined in \cite{rfc1918}.
 
 This characteristic allows the same private address space to be reused in different networks, reducing the number of public IPv4 addresses.
 
@@ -67,7 +67,7 @@ NAT allows the addresses used within the private network to be replaced with add
 	typically between a private network and a public network.
 \end{definition}
 
-NAT is commonly deployed at the boundary between a private IPv4 network and the Internet \cite{rfc2663}.
+NAT is commonly deployed at the boundary between a private IPv4 network and the Internet, as described in \cite{rfc2663}.
 Hosts inside the private network use addresses that are not globally routable, while the NAT device translates these addresses into addresses that can be used in the external network.
 
 When a host initiates a communication, the NAT creates a binding between the internal address and an address belonging to the external address realm. This binding allows packets traveling between the two networks to be translated consistently in both directions during the lifetime of the communication.
@@ -89,7 +89,7 @@ One of the most common scenarios involves connecting a network that uses private
 The first form of translation is \textit{Basic NAT}, where only the IP address is modified. An address belonging to a private network is associated with an address of a public domain.
 
 In a modern network, however, \textit{Network Address Port Translation (NAPT)} is commonly used. It extends the translation mechanism, modifying not only the IP address but also the transport protocol identifier, typically the TCP or UDP port number.
-In this way, more devices in the private network can share just one public IPv4 address simultaneously \cite{rfc3022}.
+In this way, more devices in the private network can share just one public IPv4 address simultaneously, as explained in \cite{rfc3022}.
 
 \begin{example}
 	Let's consider a host with an internal endpoint \texttt{192.168.1.10:5000} which sends a UDP datagram to the Internet. The NAPT device could create the following association:
@@ -205,7 +205,7 @@ Three main filtering behaviors are defined:
 This distinction is particularly important for peer-to-peer communication, because establishing a direct path requires both a usable external mapping and filtering rules that allow packets from the remote peer to pass through the NAT.
 
 \section{NAT Limitations and Peer-to-Peer Connectivity}
-Although NAT is transparent to many traditional client-server applications, address translation introduces several limitations because the address used by an endpoint inside a private network is not necessarily the same address observed from the external network.
+Although NAT is transparent to many traditional client-server applications, address translation introduces several limitations because the address used by an endpoint inside a private network is not necessarily the same address observed from the external network, as discussed in \cite{rfc3027}.
 
 \paragraph{Address Information in the Application Payload}
 A first problem occurs when an application includes IP addresses or port numbers inside its application payload.
@@ -244,7 +244,7 @@ Only the first fragment normally contains the complete transport-layer header, i
 
 \paragraph{Mapping Lifetime}
 
-NAT mappings are generally temporary.
+NAT mappings are generally temporary, as discussed in \cite{rfc4787}.
 
 If no traffic crosses a mapping for a certain period of time, the NAT may remove its associated state. Applications that need to remain reachable for long periods may therefore periodically transmit \textit{keep-alive} packets in order to refresh the mapping.
 
@@ -256,11 +256,11 @@ NAT can also interfere with protocols that protect parts of the packet using enc
 
 If a NAT or an ALG needs to modify information that is cryptographically protected, performing such a modification may invalidate the integrity verification performed by the receiving endpoint.
 
-RFC \cite{rfc3027} discusses examples involving protocols such as IPsec and IKE, where address translation can interfere with information protected or exchanged by the security protocol.
+Protocols such as IPsec and IKE illustrate this limitation, as discussed in \cite{rfc3027}, since address translation can interfere with information protected or exchanged by the security protocol.
 
 \subsection{Peer-to-Peer Applications}
 
-Peer-to-peer applications represent a particularly important limitation in the context of this work.
+Peer-to-peer applications represent a particularly important limitation in the context of this work, as discussed in \cite{rfc5128}.
 
 The \textit{peer-to-peer} model differs from the traditional \textit{client-server} model because each node can act as both a sender and a receiver during a communication.
 
@@ -366,7 +366,7 @@ The desired final result is a direct UDP connection between \(P_A\) and \(P_B\),
 Outgoing traffic creates or updates the state in the respective NATs. In this way, each NAT can accept packets from the other peer. The first datagrams may be discarded if the necessary state does not yet exist,
 but subsequent attempts may allow direct communication to be established.
 
-The success of UDP hole punching depends on the behavior of the NATs involved \cite{rfc5128}. An \textit{Endpoint-Independent Mapping} facilitates the process, since the external endpoint observed during communication with the rendezvous server can also be reused for communication with the peer.
+The success of UDP hole punching depends on the behavior of the NATs involved, as analyzed in \cite{rfc5128}. An \textit{Endpoint-Independent Mapping} facilitates the process, since the external endpoint observed during communication with the rendezvous server can also be reused for communication with the peer.
 
 Since UDP mappings have a limited duration, peers may periodically send keep-alive packets to prevent the state maintained by the NAT from expiring.
 
@@ -376,7 +376,7 @@ UDP hole punching provides only a connectivity mechanism and does not guarantee 
 \begin{definition}
 	\textit{STUN (Session Traversal Utilities for NAT)} is a protocol used to support other protocols and applications that need to operate in the presence of NAT.
 \end{definition}
-One of its main uses is to allow a host located behind NAT to determine the endpoint through which it is visible to the external network \cite{rfc8489}.
+One of its main uses is to allow a host located behind NAT to determine the endpoint through which it is visible to the external network, as specified in \cite{rfc8489}.
 
 \begin{example}
 	Consider a client located behind a NAT with the following
@@ -404,7 +404,6 @@ This information can be used as part of a NAT traversal procedure. For example, 
 
 It is important to note that STUN alone does not constitute a complete solution for NAT traversal. The protocol allows one to observe the mapping created by NAT for a specific communication, but it does not guarantee that the same mapping will be reused for different destinations.
 
-
 \subsection{Relaying and TURN}
 When a direct communication between two peers cannot be established, an alternative approach is to route data through a publicly accessible node.
 
@@ -414,7 +413,7 @@ This approach eliminates the necessity for the two peers to be directly reachabl
 	\textit{TURN (Traversal Using Relays around NAT)} standardizes this type of mechanism and is defined as an extension of STUN that allows a client to use an intermediate server to exchange traffic with one or more peers.
 \end{definition}
 
-The client requests the allocation of an endpoint on the relay from the TURN server. The server then provides a \textit{relayed transport address} usable to receive the traffic destined for the client \cite{rfc8656}. Figure~\ref{fig:turn-relay} illustrates the logical relay path.
+The client requests the allocation of an endpoint on the relay from the TURN server. The server then provides a \textit{relayed transport address} usable to receive the traffic destined for the client, as specified in \cite{rfc8656}. Figure~\ref{fig:turn-relay} illustrates the logical relay path.
 
 \begin{figure}[htbp]
 	\centering
@@ -439,7 +438,7 @@ It is important to separate the general concept of a relay from the TURN protoco
 \subsection{ICE}
 \begin{definition}
 	\textit{ICE (Interactive Connectivity Establishment)} is a NAT traversal protocol and it uses STUN and TURN to identify different communication possibilities between two endpoint
-	and verify which of them are actually working \cite{rfc8445}.
+	and verify which of them are actually working, as defined in \cite{rfc8445}.
 \end{definition}
 
 The main idea behind ICE is to avoid assuming in advance which network path will be available. Instead, each peer gathers a set of possible addresses, called \textit{candidates},
@@ -466,7 +465,7 @@ ICE coordinates these mechanisms and selects a working communication path. Thus,
 	A \textit{Virtual Private Network (VPN)} allows the creation of a logical private network using an IP infrastructure that can be shared or public. In this way, devices located in a different networks can communicate as if they were part of the same private network.
 \end{definition}
 
-The \cite{rfc2764} describes a general framework for IP-based VPNs and presents a VPN as a mechanism for emulating a private network over an IP infrastructure.
+A VPN can be understood as a mechanism for emulating a private network over an IP infrastructure, as described in \cite{rfc2764}.
 
 It's helpful to distinguish between the different ways in which connectivity between devices is established.
 
@@ -574,13 +573,13 @@ The separation between the two planes also makes it possible to distinguish coor
 	\textit{WireGuard} is a Layer 3 VPN protocol designed to establish secure IP tunnels between network peers. It operates over UDP and uses public-key cryptography to authenticate the communicating nodes and symmetric cryptography to protect the packets transmitted through the tunnel.
 \end{definition}
 
-WireGuard is intentionally designed to provide a relatively small and focused set of functions. Its main responsibility is to securely transport IP packets between peers that have already been configured to communicate with each other.
+WireGuard is intentionally designed to provide a relatively small and focused set of functions, as described in \cite{wireguardWhitepaper}. Its main responsibility is to securely transport IP packets between peers that have already been configured to communicate with each other.
 
 Unlike a complete VPN management system, WireGuard does not define mechanisms for user authentication, peer discovery or network-wide coordination. These functions can instead be provided by additional components built around the protocol.
 
 \subsection{Keys, Peers and Cryptokey Routing}
 
-Each WireGuard interface has a long-term cryptographic identity represented by a pair of keys:
+Each WireGuard interface has a long-term cryptographic identity represented by a pair of keys, as described in \cite{wireguardWhitepaper}:
 \begin{itemize}
 	\item a \textit{private key}, which must remain secret on the device;
 	\item a corresponding \textit{public key}, which can be distributed to the other peers.
@@ -600,7 +599,7 @@ A peer configuration can contain information such as:
 
 One of the central concepts in WireGuard is \textit{Cryptokey Routing}.
 
-WireGuard associates each peer's public key with a set of IP addresses or network prefixes through the \texttt{AllowedIPs} configuration. \texttt{AllowedIPs} thus defines which IP addresses are associated with a specific peer and which traffic is expected to be exchanged with that peer.
+WireGuard associates each peer's public key with a set of IP addresses or network prefixes through the \texttt{AllowedIPs} configuration, as described in \cite{wireguardProtocol}. \texttt{AllowedIPs} thus defines which IP addresses are associated with a specific peer and which traffic is expected to be exchanged with that peer.
 
 For \textit{outgoing packets}, \texttt{AllowedIPs} acts similarly to routing information. WireGuard examines the destination IP address of the packet and selects the peer whose configured \texttt{AllowedIPs} contains that address
 
@@ -631,7 +630,7 @@ This mechanism allows the cryptographic identity of a peer and the network addre
 
 Although public keys identify the peers, WireGuard does not use the long-term key pair directly to encrypt every application packet.
 
-Instead, before data can be exchanged, the two peers perform a \textit{cryptographic handshake}.
+Instead, before data can be exchanged, the two peers perform a \textit{cryptographic handshake}, as described in \cite{wireguardWhitepaper}.
 
 The handshake has two main purposes:
 \begin{itemize}
@@ -677,7 +676,7 @@ During the handshake, WireGuard uses several cryptographic primitives, each with
 
 \paragraph{ChaCha20-Poly1305} is an authenticated-encryption algorithm. \texttt{ChaCha20} encrypts the data so that its content cannot be read by an observer, while \texttt{Poly1305} provides an authentication tag that allows the receiver to verify that the encrypted message has not been modified.
 
-WireGuard thus obtains both confidentiality and integrity from the same authenticated-encryption mechanism.
+WireGuard thus obtains both confidentiality and integrity from the same \\ authenticated-encryption mechanism.
 
 \paragraph{BLAKE2s} is a cryptographic hash function. A hash function transforms an arbitrary amount of input data into a fixed-size output. During the WireGuard handshake, hashing is used to combine and authenticate information exchanged during the protocol.
 
@@ -724,7 +723,7 @@ WireGuard periodically establishes new sessions and replaces the transport keys.
 WireGuard also supports an optional 32-byte \textit{pre-shared symmetric key}. When configured, this key is mixed into the normal key derivation process and provides an additional secret shared between the two peers. It does not replace the normal public-key authentication mechanism.
 
 \subsection{WireGuard Message Types and Packet Transport}
-WireGuard uses a small set of message formats to perform the handshake and transport encrypted data. Four principal message types are defined:
+WireGuard uses a small set of message formats to perform the handshake and transport encrypted data. Four principal message types are defined, as specified in \cite{wireguardProtocol}:
 
 \begin{table}[htbp]
 	\centering
@@ -758,9 +757,7 @@ Its main fields include:
 	\item two message authentication codes.
 \end{itemize}
 
-The ephemeral and static keys contained in the message correspond to the key material introduced in the previous subsection. The ephemeral public key is used during the key-agreement process, while the encrypted static public key allows the responder to authenticate the initiator.
-
-The encrypted timestamp helps protect the handshake against replay attacks, while the message authentication codes are used to validate the request before further processing.
+The ephemeral and static keys contained in the message correspond to the key material introduced in the previous subsection. The ephemeral public key is used during the key-agreement process, while the encrypted static public key allows the responder to authenticate the initiator. The encrypted timestamp helps protect the handshake against replay attacks, while the message authentication codes are used to validate the request before further processing.
 
 \paragraph{Handshake Response}
 
@@ -781,7 +778,7 @@ After this message has been successfully processed, the peers can derive the sym
 
 \paragraph{Cookie Reply}
 
-The third message type, \textit{Cookie Reply}, is associated with WireGuard's protection against denial-of-service attacks.
+The third message type, \textit{Cookie Reply}, is associated with WireGuard's protection against denial-of-service attacks, as described in \cite{wireguardProtocol}.
 
 Public-key cryptographic operations are more computationally expensive than simply receiving a UDP packet. An attacker could thus attempt to consume the responder's resources by continuously sending forged handshake initiation messages.
 
@@ -811,9 +808,7 @@ The payload contains the original Layer 3 packet encrypted and authenticated usi
 
 The complete transmission process can be described as follows. WireGuard receives an original IP packet from the virtual network interface and encrypts it using the symmetric session key established during the handshake. The encrypted packet is then inserted into a \textit{Transport Data} message, which is finally carried inside a UDP datagram and sent to the remote peer's endpoint.
 
-At the receiving side, WireGuard processes the incoming UDP datagram, identifies the corresponding session through the receiver index, verifies the authenticity of the message and decrypts the encapsulated payload using the appropriate session key. The resulting original IP packet is then checked against the \texttt{AllowedIPs} associated with the authenticated peer and, if valid, delivered through the WireGuard virtual interface.
-
-The packet can then be delivered through the WireGuard virtual network interface.
+At the receiving side, WireGuard processes the incoming UDP datagram, identifies the corresponding session through the receiver index, verifies the authenticity of the message and decrypts the encapsulated payload using the appropriate session key. The resulting original IP packet is then checked against the \texttt{AllowedIPs} associated with the authenticated peer and, if valid, delivered through the WireGuard virtual interface. The packet can then be delivered through the WireGuard virtual network interface.
 
 \subsection{Endpoint Roaming and Keepalive}
 
@@ -822,7 +817,7 @@ The cryptographic identity of a WireGuard peer is independent of its current net
 Since the endpoint depends on the current network location of the device, it may change over time. For example, a mobile device may move from a Wi-Fi network to a cellular network, its public IP address may change, or a NAT may assign a different external mapping.
 
 \paragraph{Endpoint Roaming}
-WireGuard addresses changes in the network location of a peer through a mechanism known as \textit{endpoint roaming}.
+WireGuard addresses changes in the network location of a peer through a mechanism known as \textit{endpoint roaming}, as described in \cite{wireguardProtocol}.
 
 When a valid authenticated WireGuard packet is received from a known peer but from a new source IP address or UDP port, WireGuard can update the endpoint associated with that peer. Subsequent packets can then be transmitted to the newly observed endpoint.
 
@@ -847,7 +842,7 @@ WireGuard normally avoids transmitting packets when no application traffic needs
 
 As discussed in the previous sections, UDP mappings maintained by NAT devices are generally temporary. If no packets are transmitted for a sufficiently long period of time, the NAT may remove the corresponding mapping. As a consequence, a peer that was previously reachable through that mapping may no longer be able to receive traffic from the remote peer.
 
-The \texttt{PersistentKeepalive} option addresses this problem by causing WireGuard to periodically transmit a small authenticated packet to the remote endpoint, even when no application data is being exchanged.
+The \texttt{PersistentKeepalive} option addresses this problem by causing WireGuard to periodically transmit a small authenticated packet to the remote endpoint, even when no application data is being exchanged, as described in \cite{wireguardQuickStart}.
 
 These periodic packets refresh the state maintained by the NAT or stateful firewall and can preserve an already established communication path.
 

@@ -4,52 +4,46 @@
 \paragraph{What is Tailscale}
 
 \begin{definition}
-    Tailscale is a software solution for creating and managing virtual private networks (VPNs) based on the WireGuard protocol.
+	Tailscale is a software solution for creating and managing virtual private networks (VPNs) based on the WireGuard protocol.
 \end{definition}
 
 Although Tailscale is built on WireGuard, the two serve different purposes. WireGuard provides secure IP tunneling between configured peers, while Tailscale extends this functionality with mechanisms for managing connectivity across different networks.
 
-This distinction is particularly relevant in the context of NAT traversal, as Tailscale attempts to establish direct peer-to-peer connections even when devices do not have publicly reachable
-IP addresses.
+As discussed in \cite{tailscaleOverview,tailscaleHowItWorks}, this distinction is particularly relevant in the context of NAT traversal, as Tailscale attempts to establish direct peer-to-peer connections even when devices do not have publicly reachable IP addresses.
 
 Tailscale allows computers, servers, virtual machines, and mobile devices to communicate securely across different physical networks, without requiring users to manage every aspect of the underlying infrastructure.
 \begin{example}
-    Consider a computer connected to a home network and a Linux server hosted by a cloud provider. The goal is to access the server from the home computer through a private,
-    encrypted connection.
+	Consider a computer connected to a home network and a Linux server hosted by a cloud provider. The goal is to access the server from the home computer through a private, encrypted connection.
 
-    One possible solution is to configure WireGuard on both devices. This requires exchanging public keys, defining the appropriate routing configuration, and ensuring
-    that the peers can reach each other.
+	One possible solution is to configure WireGuard on both devices. This requires exchanging public keys, defining the appropriate routing configuration, and ensuring that the peers can reach each other.
 
-    With Tailscale, the process is simplified. The user installs the Tailscale client on both devices and authenticates them to join the same private network.
+	With Tailscale, the process is simplified. The user installs the Tailscale client on both devices and authenticates them to join the same private network.
 
-    Tailscale then automatically manages much of the configuration and connectivity required for the
-    devices to communicate.
+	Tailscale then automatically manages much of the configuration and connectivity required for the devices to communicate.
 \end{example}
 
 \paragraph{Why Tailscale Was Developed}
-WireGuard was designed to provide a simple and efficient mechanism for securing communication between peers. However, building and maintaining a VPN involves more than establishing
-encrypted tunnels.
+WireGuard was designed to provide a simple and efficient mechanism for securing communication between peers. However, building and maintaining a VPN involves more than establishing encrypted tunnels.
 
 In traditional WireGuard deployments, administrators must also manage peer configurations, distribute the necessary connection information, and account for changes in network conditions.
 
-These tasks can become increasingly complex as the number of devices grows, especially when they are distributed across different networks or frequently change their connection
-environment.
+These tasks can become increasingly complex as the number of devices grows, especially when they are distributed across different networks or frequently change their connection environment.
 
 Tailscale addresses these operational challenges by introducing additional management and connectivity capabilities.
 
 In particular, its main objectives are:
 \begin{itemize}
-    \item Simplify network setup by reducing the need for users to manually configure the underlying infrastructure.
+	\item Simplify network setup by reducing the need for users to manually configure the underlying infrastructure.
 
-    \item Automate peer management by distributing connection information and managing access permissions.
+	\item Automate peer management by distributing connection information and managing access permissions.
 
-    \item Adapt to changing network conditions, allowing devices to maintain or re-establish connectivity when their IP addresses or network environments change.
+	\item Adapt to changing network conditions, allowing devices to maintain or re-establish connectivity when their IP addresses or network environments change.
 \end{itemize}
 
 By addressing these challenges, Tailscale makes WireGuard-based VPNs easier to deploy and manage, particularly in environments involving multiple devices and distributed networks.
 
-\paragraph{Tailscale’s General Objectives}
-Let’s take a look at the features Tailscale aims to provide compared to a manually configured VPN.
+\paragraph{Tailscale's General Objectives}
+These goals can be compared with the operational requirements of a manually configured VPN.
 
 One of the fundamental goals is to make setting up VPN connections accessible without requiring in-depth knowledge of network configurations.
 
@@ -70,90 +64,198 @@ Tailscale maintains the end-to-end encryption provided by WireGuard and integrat
 It therefore also falls within the realm of connectivity solutions based on Zero Trust principles, in which authorization does not simply derive from a device's membership in a particular network.
 
 \section{Tailscale Architecture}
-Tailscale's architecture is based on a fundamental principle: the separation between network management and the actual transfer of data between devices.
-
-This separation makes it possible to use a centralized coordination system in a network where devices can communicate directly, without necessarily having to use an intermediate VPN server. To understand this architecture, let's break down its three components.
+Tailscale is built upon an architecture that separates network coordination from the actual transmission of data between devices. This separation allows network configuration, device identities, and access policies to be managed centrally, while encrypted communication can occur directly between peers whenever network conditions permit. The architecture can be understood through three fundamental elements: the tailnet, which represents the logical private network; the control plane, which manages device coordination and network configuration; and the data plane, which is responsible for transmitting encrypted packets between devices.
 
 \subsection{Tailnet}
 \begin{definition}
-    A \textit{tailnet} is a virtual private network consisting of a set of devices, users, and resources connected through Tailscale.
+	According to \cite{tailscaleTailnet}, a \textit{tailnet} is a private virtual network consisting of a collection of devices, users, and resources connected through Tailscale.
 \end{definition}
 
-When a device is registered and authorized to join a tailnet, it becomes a \textit{node}—that is, a node in the virtual network.
+Each device participating in a tailnet is referred to as a \textit{node} and may correspond to a personal computer, server, virtual machine, or mobile device.
 
-A node can be a computer, a server, a virtual machine, or a smartphone. The key feature is that nodes do not necessarily have to belong to the same physical network.
+A fundamental characteristic of a tailnet is that its nodes are not required to belong to the same physical network. Instead, Tailscale creates an \textit{overlay network} on top of existing IP infrastructures, allowing devices located in different networks to communicate through a common logical addressing system.
+
+In this context, the underlying physical infrastructure is referred to as the \textit{underlay network}. It provides the actual connectivity required to transport packets across local networks and the Internet.
+
+The overlay network operates independently of the underlying addressing scheme. Consequently, a device can participate in the same tailnet regardless of whether it is connected to a private LAN, a corporate network, or a cloud infrastructure.
+
+To identify nodes within the overlay network, Tailscale automatically assigns each device a virtual IP address. For IPv4, these addresses are allocated from the \texttt{100.64.0.0/10} prefix, defined by \cite{rfc6598} as Shared Address Space. As described in \cite{tailscaleIpAddresses}, this address range extends from \texttt{100.64.0.0} to \texttt{100.127.255.255} and is not globally routable on the public Internet.
+
+Tailscale also supports IPv6 addressing, assigning addresses from the Unique Local Address prefix \texttt{fd7a:115c:a1e0::/48}.
+
+Unlike addresses assigned by the underlying physical network, Tailscale addresses generally remain stable when a device changes its network connection.
 
 \begin{example}
-    Let's consider three devices:
-    \begin{figure}[H]
-        \centering
-        \begin{tikzpicture}[
-                netdiagram,
-                scale=0.9,
-                transform shape,
-                device/.style={
-                        rectangle,
-                        draw=black,
-                        rounded corners=2pt,
-                        align=center,
-                        minimum width=25mm,
-                        minimum height=13mm,
-                        inner sep=4pt
-                    },
-                connection/.style={
-                        draw=black,
-                        dashed,
-                        line width=0.6pt
-                    }
-            ]
-            \node[device] (computer) at (-3,1.5) {
-                \textbf{Computer A}\\
-                \texttt{100.101.1.10}\\
-                \scriptsize Home Network
-            };
-            \node[device] (server) at (3,1.5) {
-                \textbf{Server B}\\
-                \texttt{100.101.1.20}\\
-                \scriptsize Cloud
-            };
-            \node[device] (laptop) at (0,-0.8) {
-                \textbf{Laptop C}\\
-                \texttt{100.101.1.30}\\
-                \scriptsize University
-            };
-            \draw[connection](computer.east) -- (server.west);
-
-            \draw[connection](computer.south east) -- (laptop.north west);
-
-            \draw[connection](server.south west) -- (laptop.north east);
-        \end{tikzpicture}
-        \caption{Simplified logical diagram: Devices share a virtual network even though they belong to different physical infrastructures. The lines indicate possible communications, not necessarily direct physical connections.}
-        \label{fig:tailscale-network-example}
-    \end{figure}
-    Computer $A$ is located in Rome, server $B$ is in a U.S. data center, and laptop $C$ is on a university network.
-
-    The three devices can belong to the same tailnet, even if their respective networks use different addressing schemes, routers, and firewalls.
+	Consider a laptop connected to a home network with the private IPv4 address \texttt{192.168.1.10}. If the laptop moves to another network, its local address and public-facing endpoint may change. However, its Tailscale IP address normally remains unchanged, allowing other nodes to continue identifying it through the same virtual address.
 \end{example}
-A tailnet therefore constitutes a logical domain for connectivity and administration.
 
-Within this domain, devices can be identified, managed, and authorized to communicate in accordance with the policies defined for the network
+This separation between logical addressing and physical network location simplifies communication across heterogeneous network environments.
 
-% \subsection{Control Plane and Coordination}
-% \subsection{Data Plane}
+However, a stable virtual address does not guarantee continuous reachability. Communication still depends on the availability of a valid path through the underlying network.
+
+From a topological perspective, Tailscale follows a logically mesh-oriented model, in which authorized nodes can communicate without necessarily forwarding their traffic through a centralized VPN gateway.
+
+A tailnet also represents an administrative and security boundary. Devices must be registered and authorized before participating in the network, and their communication is governed by access control policies.
+
+As documented in \cite{tailscaleAccessControl}, Tailscale supports \textit{Access Control Lists} (ACLs) and Grants, which define the permissions associated with users, devices, and network resources.
+
+Although the policy evaluation model is \textit{deny-by-default}, newly created tailnets normally include an initial permissive policy that allows devices to communicate with one another.
+
+Consequently, membership in a tailnet and permission to access a specific resource are conceptually distinct. As explained in \cite{tailscaleDeviceVisibility}, the effective communication permissions depend on the configured policies.
+
+\subsection{Control Plane and Coordination}
+The \textit{control plane} manages the information required to operate a tailnet, including device identity, public keys, network configuration, and access policies. Its central component is the Tailscale \textit{coordination service}, with which clients communicate to register and receive configuration updates. As clarified in \cite{tailscaleControlDataPlanes}, unlike a traditional VPN gateway, this service does not normally forward application traffic between peers.
+
+When a device joins a tailnet, its user or service identity must be authorized. Tailscale can rely on an external identity provider for user authentication. The device also maintains cryptographic identities: the \textit{machine key} identifies it in interactions with the coordination service, while the \textit{node key} is used by WireGuard for communication between peers. As described in \cite{tailscaleNodeKeys,tailscaleIdentity}, the private node key remains on the device, while its public counterpart can be shared with authorized peers.
+
+The coordination service distributes a \textit{network map} (\textit{netmap}) to each client. This map contains the information needed to identify and reach relevant peers, including their public keys, Tailscale addresses, and connectivity metadata. As explained in \cite{tailscaleDeviceVisibility}, a node does not necessarily receive information about every device in the tailnet, because the contents of its netmap can depend on visibility and access policies.
+
+\begin{example}
+	Consider three devices: a laptop A, a server B, and a workstation C. If A is authorized to access B but is not permitted to discover C, A may receive a netmap containing B's address and public key but not C's. When B's configuration changes, the coordination service can update the information delivered to A without requiring a manual WireGuard configuration change.
+\end{example}
+
+Access policies are centrally defined but enforced by the participating clients. Consequently, the coordination service need not authorize each individual data packet. As discussed in \cite{tailscaleControlDataPlanes,tailscaleNetmapCaching}, if the control plane becomes temporarily unavailable, existing communication may continue using cached keys and configuration, although registration and subsequent updates can be affected.
+
+\subsection{Data Plane}
+The \textit{data plane} processes and transports traffic between nodes. According to \cite{tailscaleControlDataPlanes}, it uses WireGuard to authenticate peers and encrypt IP packets, and it applies the routing and filtering configuration received from the control plane.
+
+On Linux, Tailscale normally runs through the \texttt{tailscaled} daemon and a virtual TUN interface, commonly named \texttt{tailscale0}. The operating system sends traffic destined for the tailnet to this interface, where the Tailscale client prepares the packets for encrypted transport. The documentation in \cite{tailscaleDaemon,tailscaleUserspaceNetworking} also describes a userspace networking mode that does not require a conventional TUN interface.
+
+\begin{example}
+	Suppose node A has Tailscale address \texttt{100.101.1.10} and node B has \texttt{100.101.1.20}. When A sends an IP packet to B, the original packet contains these virtual addresses. WireGuard encrypts this packet, which is then carried across the underlying network. On a direct path, an outer UDP/IP packet contains the actual transport endpoint addresses. B decrypts the message and delivers the original packet to its local IP stack.
+\end{example}
+
+The inner packet therefore identifies the communicating nodes within the overlay, whereas the outer transport addresses identify the path used through the underlay. Ordinary Internet traffic is not necessarily sent through the VPN: in the default split-tunneling configuration, only the relevant routes use Tailscale. As described in \cite{tailscaleConnectionTypes}, the data plane can use either a direct path or a relay path without changing the virtual addresses visible to applications.
 
 \section{Peer Discovery and Endpoint Management}
+Before two Tailscale nodes can establish a direct connection, they must distinguish the identity of the remote peer from the transport endpoint used to reach it. The coordination service provides the peer's identity, public key, and Tailscale address through the network map, whereas endpoint discovery determines which underlying IP addresses and UDP ports might accept packets from the local node. These endpoints can change even when the virtual addresses of the two devices remain stable.
+
+Tailscale's networking component, commonly referred to as \textit{magicsock}, maintains a set of candidate endpoints instead of relying on a single fixed address. Possible candidates include addresses assigned to local interfaces, public-facing endpoints discovered through STUN, and endpoints made accessible by a router through port mapping. When available, IPv6 connectivity provides additional candidates that may avoid IPv4 NAT altogether. Candidate discovery is therefore a preliminary step: collecting an endpoint does not mean that packets sent to it will necessarily reach the intended peer.
+
+The STUN protocol \cite{rfc8489} allows a client to learn the source IP address and UDP port observed by an external server. Tailscale can query STUN services associated with its DERP infrastructure and compare observations from different destinations. If the external port changes depending on the destination, the client obtains an indication that the NAT may be more difficult to traverse \cite{tailscaleNatTraversal,tailscaleDeviceConnectivity}. This observation concerns the local NAT's behavior; it does not establish whether a direct route exists to any particular peer.
+
+\begin{example}
+	Consider node A, which sends packets from \texttt{192.168.1.10:41641} through its home router. A STUN server may observe the packet as originating from \texttt{203.0.113.10:53000}. The latter address is a candidate external endpoint for A. However, if the router creates a different mapping when A contacts node B, the endpoint observed through STUN may not be the one that B must use. All addresses in this example are illustrative.
+\end{example}
+
+The exchange of candidate information relies on an existing coordination or discovery channel. Tailscale uses its \textit{DISCO} protocol to send authenticated discovery probes and test whether a candidate endpoint pair actually works. DISCO messages are distinct from WireGuard's encrypted application data: their purpose is to verify reachability and discover usable paths, rather than to transport the original IP packets. The distinction between DISCO and IP-level connectivity is reflected in the different modes of \texttt{tailscale ping} \cite{tailscalePingTypes}.
+
+Endpoint management continues after the first connection has been established. A transition from Wi-Fi to a mobile network, a change in the public NAT mapping, or the loss of an interface may invalidate previously discovered candidates. Tailscale can gather updated endpoint information and repeat connectivity checks without requiring applications to change the destination's Tailscale IP address.
 
 \section{Connection Establishment}
-% \subsection{Initial Connection}
-% \subsection{Direct Connections}
-% \subsection{NAT Traversal Strategy}
-% \subsection{Path Selection and Connection Upgrades}
+\subsection{Initial Connection}
+When node A attempts to contact node B for the first time, the clients must already possess enough coordination information to identify each other securely. However, the availability of public keys and virtual addresses does not imply that a direct UDP path has been established.
+
+Tailscale commonly starts with a working communication path through a DERP relay, enabling peers to exchange discovery information while attempts to establish a more efficient path proceed. As detailed in \cite{tailscaleConnectionTypes,tailscaleDerpServers}, the relay is separate from the coordination server: the latter distributes network configuration, while DERP can transport discovery messages and encrypted WireGuard packets.
+
+\begin{example}
+	A laptop in a university network initiates an SSH connection to a home server using the server's Tailscale IP address. Tailscale may initially use DERP while the two clients probe their possible UDP endpoints. If a direct path is established, subsequent packets can use that path without changing the SSH destination address.
+\end{example}
+
+\subsection{Direct Connections}
+A \textit{direct connection} transports encrypted WireGuard packets between the peers without an application-level relay. It usually uses UDP and can exploit local network connectivity, publicly reachable addresses, or a suitable mapping through NAT devices.
+
+After receiving candidate endpoints, the clients send authenticated connectivity probes and observe which paths are actually usable. A successful probe establishes that packets can traverse a particular route in both directions. As described in \cite{tailscaleNatTraversal,tailscaleConnectionTypes}, the clients can then transmit their WireGuard traffic through a working direct endpoint pair.
+
+Direct connections typically avoid an additional relay hop and can provide lower latency and higher throughput. However, direct transport is not always possible, and its performance still depends on the underlying Internet path.
+
+\subsection{NAT Traversal Strategy}
+Tailscale's NAT traversal strategy combines endpoint discovery, coordinated UDP probing, and alternative paths to establish direct communication whenever the underlying network permits it. The objective is not to modify the behavior of NAT devices, but to identify an endpoint pair through which authenticated packets can travel in both directions. The mapping and filtering properties introduced in the Fundamentals chapter determine whether this attempt can succeed. Tailscale applies these principles through its own connectivity management mechanisms, rather than requiring users to configure each NAT manually \cite{tailscaleNatTraversal}.
+
+\paragraph{Candidate preparation and coordination.}
+The first step is to identify several potentially reachable endpoints for each node. A client may gather local IPv4 addresses, globally reachable IPv6 addresses, UDP endpoints discovered through STUN, and addresses obtained through supported router port-mapping mechanisms. Tailscale shares the relevant information with authorized peers using its coordination and discovery infrastructure. This is necessary because two nodes behind different NAT devices cannot infer each other's external endpoints from their virtual Tailscale addresses.
+
+A STUN response is only an observation made from one external destination. With endpoint-independent mapping, the same local UDP socket can generally retain a stable external mapping when contacting different remote addresses, making the observed endpoint a useful candidate. With endpoint-dependent mapping, the external endpoint may change for each destination, so the address returned by the STUN server may be unsuitable for receiving traffic from the actual peer. The difference between mapping and filtering must remain explicit: a stable mapping does not guarantee that the NAT's filtering rules will accept incoming packets from an endpoint that has not yet been contacted.
+
+\paragraph{Coordinated UDP hole punching.}
+After the clients obtain the candidate endpoints, they attempt to reach each other using UDP discovery packets. Both nodes can send probes toward the candidate addresses of the other node, while DISCO responses verify whether the traffic is received. Because the packets originate from inside each private network, they may create or refresh outgoing NAT mappings and establish the state required by endpoint-dependent filtering rules. The exchange of information through coordination and DERP gives the two peers a way to attempt these transmissions without first having a direct connection \cite{tailscaleDerpServers,tailscalePingTypes}.
+
+\begin{example}
+	Consider node A at \texttt{192.168.1.10:41641}, behind NAT A, and node B at \texttt{10.0.0.20:41641}, behind NAT B. STUN reports \texttt{203.0.113.10:53000} for A and \texttt{198.51.100.20:62000} for B. A sends UDP probes toward \texttt{198.51.100.20:62000}, while B sends probes toward \texttt{203.0.113.10:53000}. If both NATs preserve the corresponding mappings and their filtering rules permit the incoming responses after these outbound transmissions, the probes can reach the opposite nodes. Once the candidate pair has been verified, encrypted WireGuard packets can use this direct UDP path. The values are illustrative and do not represent an experimental measurement.
+\end{example}
+
+This process should not be interpreted as opening a permanent public port on either router. The NAT states are normally temporary and depend on the observed traffic. A direct path may therefore stop working if a mapping expires, a router restarts, or the filtering state is cleared. Tailscale must be able to check the path again and adapt when the transport endpoints change.
+
+\paragraph{Endpoint-dependent mappings and hard NAT.}
+A more restrictive scenario occurs when the NAT assigns different external ports to packets sent from the same internal socket to different destinations. Suppose that a STUN server observes A as \texttt{203.0.113.10:53000}, but packets sent by A to B are translated to \texttt{203.0.113.10:54120}. If B sends its discovery packets only to the STUN-observed port \texttt{53000}, those packets may not match the mapping created for B. Restrictive filtering can further prevent packets from unexpected source endpoints from reaching A. These properties explain why an endpoint that appears valid during discovery may fail during an actual peer-to-peer attempt \cite{rfc4787,tailscaleNatTraversal}.
+
+Tailscale's documentation uses the term \textit{hard NAT} for particularly restrictive combinations of destination-dependent mappings and filtering. A direct connection may still be possible in certain asymmetric scenarios, such as when one peer has a reliably reachable endpoint, but success cannot be assumed. When both sides are behind hard NATs without another reachable candidate, establishing a direct path may be impractical or impossible. This is a limitation of the network behavior, not of WireGuard's cryptographic handshake \cite{tailscaleDeviceConnectivity}.
+
+\paragraph{Additional strategies for difficult networks.}
+UDP hole punching is not the only means of obtaining a usable direct endpoint. Where supported and permitted, Tailscale can use router port-mapping protocols such as UPnP IGD, NAT-PMP, and PCP to request a mapping that makes an internal UDP socket reachable through the gateway. Unlike STUN, which observes an existing external mapping, these protocols ask the router to create or maintain a specific forwarding rule. Their effectiveness depends on the router's capabilities, network policy, and whether an additional upstream NAT exists \cite{tailscaleNatTraversal}.
+
+\begin{example}
+	Consider a home computer behind a local router and an additional carrier-grade NAT operated by the Internet service provider. A port mapping requested from the home router may expose a UDP port only on the intermediate provider network, rather than on a public Internet address. Consequently, the mapping may not be sufficient for a remote peer to reach the computer. Tailscale must still test the resulting candidate instead of assuming that successful local port mapping guarantees Internet reachability.
+\end{example}
+
+Multiple layers of NAT do not automatically prevent UDP hole punching. What matters is the combined mapping and filtering behavior along the path. On the other hand, two nodes behind the same upstream NAT may depend on the gateway's \textit{hairpinning} behavior if they attempt to reach each other through their public-facing endpoints. Where an alternative local or intermediate endpoint is available, a different candidate may be more effective \cite{tailscaleNatTraversal,rfc5128}.
+
+IPv6 offers another possibility. If both peers have mutually reachable IPv6 addresses and the relevant firewalls permit the traffic, a direct connection can be established without IPv4 address translation. Stateful firewall rules may still require appropriate outgoing and return traffic. IPv6 is therefore an additional candidate path, not a universal replacement for connectivity checks. In IPv6-only networks that access IPv4 through NAT64, the available endpoint candidates may require further handling \cite{tailscaleNatTraversal}.
+
+\paragraph{Failure of direct traversal.}
+The outcome of NAT traversal is determined by actual connectivity tests, not solely by the result of STUN or by the presence of a NAT device. If a candidate pair does not support bidirectional communication, Tailscale can continue testing other candidates. When direct UDP traffic is blocked or no working direct endpoint pair can be identified, the system maintains connectivity through a relay path, provided that the necessary relay connections are available. The details of the relay mechanisms are discussed in the Relayed Connections section \cite{tailscaleConnectionTypes}.
+Tailscale's approach therefore resembles the candidate gathering and connectivity checking principles associated with ICE \cite{rfc8445}, but uses its own discovery and connection-management mechanisms. The essential distinction is that the ability to exchange encrypted application packets does not imply that UDP hole punching succeeded: the communication may still be taking place through a relay. For the experimental evaluation, direct-connection success must consequently be recorded separately from general application connectivity.
+
+\subsection{Path Selection and Connection Upgrades}
+The first working path between two nodes is not necessarily the most efficient one. Tailscale can provide an initial route through DERP while attempting to establish direct communication, allowing the application to exchange data before the direct connectivity checks have completed. The networking layer then compares usable paths rather than requiring the application to reconnect whenever a different transport endpoint becomes available \cite{tailscaleConnectionTypes}.
+
+Different endpoint candidates may correspond to different interfaces and protocols, such as local IPv4, public IPv4 through NAT, or IPv6. Tailscale can probe these possibilities and use observed responsiveness, including round-trip latency, to prefer an appropriate path. The selected path is therefore based on connectivity measurements rather than on the assumption that a particular address type is always preferable. Recent improvements to magicsock also address situations with several competing paths and changes to NAT mappings \cite{tailscaleNatTraversal}.
+
+\begin{example}
+	Suppose a laptop begins an SSH session with a server and initially exchanges packets through DERP. Discovery probes subsequently verify a direct UDP endpoint pair, and Tailscale switches the transport to that path. The SSH session continues to use the same Tailscale destination address, while its encrypted packets travel over a different underlay route. A later change from Wi-Fi to a mobile connection may invalidate the original mapping and require a new path discovery process.
+\end{example}
+
+Path management also includes failure detection. When the current direct endpoint stops responding, the client may temporarily return to a working relay and continue searching for an alternative direct route. A new endpoint can then be selected without changing the peer's logical identity in the tailnet. This behavior explains why connection establishment is not necessarily a single event: the underlying route can evolve during an ongoing communication session.
+
+For experimental purposes, a transition from DERP to direct transport should be distinguished from the initial success of the application connection. It is also useful to observe whether the direct route remains stable after a network change, whether a relay is used temporarily, and whether a second direct connection is eventually established. Such observations describe the evolution of the selected path, rather than merely the reachability of the destination.
 
 \section{Relayed Connections}
-% \paragraph{DERP Relays}
-% \paragraph{Peer Relays}
+A direct connection is generally the preferred mode, but NAT and firewall restrictions may prevent two peers from exchanging UDP packets without an intermediary. Tailscale therefore provides relay paths as part of its connectivity architecture. Relaying affects the transport route, not the endpoints of the WireGuard tunnel: the original traffic remains encrypted between the communicating devices \cite{tailscaleConnectionTypes}.
+
+\paragraph{DERP Relays.}
+DERP servers form Tailscale's managed relay infrastructure. They provide a reachable path during initial connection establishment, carry discovery-related communication, and can forward encrypted WireGuard packets when no more suitable route is available. DERP traffic can use TLS-based connections that are practical in environments where direct UDP is restricted. DERP must not be confused with the coordination service: coordination distributes peer information and configuration, whereas DERP can transport packets between already identified peers \cite{tailscaleDerpServers}.
+
+\begin{example}
+	A laptop on a university network is allowed to create outbound HTTPS connections but its firewall blocks the UDP communication required for a direct path to a home server. Tailscale can still exchange encrypted traffic through a DERP server, assuming both clients can reach the relay. The application remains usable, but its packets follow an indirect path that may increase latency and limit throughput.
+\end{example}
+
+DERP is conceptually comparable to the relay fallback provided by TURN in other NAT traversal systems, but Tailscale uses its own relay protocol rather than implementing TURN for this purpose. This distinction matters because a DERP connection should be described as a Tailscale-specific transport mechanism, not as a TURN allocation \cite{tailscaleNatTraversal}.
+
+\paragraph{Peer Relays.}
+A \textit{Peer Relay} is a tailnet device explicitly configured to forward encrypted traffic for other nodes. It listens on an accessible UDP port and requires the appropriate permissions. When a direct connection is unavailable, Tailscale can use an eligible Peer Relay instead of continuing to transport application traffic through DERP. The relay remains an intermediate node and does not decrypt the end-to-end WireGuard payload \cite{tailscalePeerRelays}.
+
+\begin{example}
+	Suppose two peers in restrictive networks cannot establish a direct UDP connection. A third device, such as a VPS with a reachable UDP port, is configured as a Peer Relay. The two peers can then exchange encrypted packets through the VPS. This route may avoid a geographically distant DERP server and improve performance, although it still introduces an additional hop and depends on the VPS bandwidth and network location.
+\end{example}
+
+The three modes must therefore be distinguished when evaluating Tailscale: direct transport uses no application-level relay, Peer Relay transport uses a configured tailnet device, and DERP transport uses Tailscale's managed infrastructure. A successful connection only demonstrates that a working path exists; it does not establish which of these modes was selected. The actual path must be observed through diagnostic commands \cite{tailscaleConnectionTypes}.
 
 \section{Tailscale Diagnostic Tools}
-% \paragraph{tailscale netcheck}
-% \paragraph{tailscale ping}
-% \paragraph{tailscale status}
+Tailscale provides diagnostic commands that help distinguish local NAT conditions from the transport path actually used between two peers. This distinction is essential because a working VPN session does not necessarily indicate that a direct peer-to-peer connection has been established.
+
+\paragraph{\texttt{tailscale netcheck}.}
+The command \texttt{tailscale netcheck} reports properties of the current network, including UDP availability, IPv4 and IPv6 connectivity, DERP reachability, and whether the observed external mapping changes with the destination. The \texttt{MappingVariesByDestIP} result is relevant to the risk of destination-dependent mapping, but it does not describe the complete filtering behavior of the NAT or prove that a given peer-to-peer path will work \cite{tailscaleDeviceConnectivity,tailscaleCli}.
+
+\begin{example}
+	A result containing \texttt{UDP: true} and \texttt{MappingVariesByDestIP: false} suggests that outgoing UDP is available and that the observed mapping is relatively stable across the tested destinations. It does not guarantee that incoming packets from a particular peer will be accepted. A subsequent peer-specific connectivity test is still required.
+\end{example}
+
+\paragraph{\texttt{tailscale ping}.}
+By default, \texttt{tailscale ping server-b} sends Tailscale DISCO probes and reports the path through which the responses were received. It can therefore show an initial DERP response followed by a response from a direct \texttt{IP:port}, or a route through a Peer Relay. The \texttt{--icmp} mode tests ICMP connectivity over the encrypted WireGuard connection, which is a different observation from DISCO path discovery \cite{tailscalePingTypes}.
+
+\begin{example}
+	The following abbreviated output is illustrative rather than an experimental measurement:
+
+	\begin{verbatim}
+$ tailscale ping server-b
+pong from server-b via DERP(fra) in 52ms
+pong from server-b via 198.51.100.20:62000 in 31ms
+    \end{verbatim}
+
+	The first line indicates a relayed response, while the second indicates that a direct endpoint was reached. The displayed times are probe round-trip times and should not be treated as application throughput measurements.
+\end{example}
+
+\paragraph{\texttt{tailscale status}.}
+The command \texttt{tailscale status} lists peers and the connection modes currently reported for active communication. Depending on the path, it can indicate \texttt{direct}, \texttt{relay}, or \texttt{peer-relay} \cite{tailscaleConnectionTypes,tailscaleCli}. Unlike a sequence of pings, this command gives a view of connection state at a particular moment, so repeated observations may be needed when studying route transitions.
+
+These tools answer different questions. \texttt{netcheck} characterizes the local network, \texttt{ping} probes connectivity to a selected peer and can reveal changes in the transport path, and \texttt{status} identifies the currently reported connection mode. Their outputs should be interpreted together when assessing whether NAT traversal succeeded, whether a fallback relay was used, and whether the path changed over time.
