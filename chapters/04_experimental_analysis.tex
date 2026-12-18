@@ -1,8 +1,174 @@
 \chapter{Experimental Analysis}
 
 \section{Experimental Objectives}
-%\subsection{Research Questions}
-%\subsection{Connection Establishment Logic}
+The objective of this experimental analysis is to investigate the effectiveness and limitations of the NAT traversal mechanisms implemented by Tailscale under different network conditions.
+
+In particular, the experiments aim to identify the conditions under which a direct peer-to-peer connection can be established and maintained, as well as the circumstances that prevent  direct connectivity and require the use of relay mechanisms.
+
+To achieve this objective, different network configurations and adverse conditions are introduced within a controlled  experimental environment. By modifying NAT behaviors, network restrictions, and endpoint availability, the analysis investigates how Tailscale adapts to changes in the underlying network.
+
+Furthermore, the experimental analysis aims to evaluate the resilience of the system, its ability to recover connectivity, and the performance implications of different connection paths.
+
+\paragraph{Research Questions}
+The experimental analysis is conducted with the purpose of
+addressing the following research questions:
+
+\begin{description}
+    \item[\textbf{Direct Connectivity}]
+          Under which network conditions can Tailscale successfully
+          establish a direct peer-to-peer connection?
+
+    \item[\textbf{NAT Behavior}]
+          How do different NAT mapping and filtering behaviors
+          affect the effectiveness of Tailscale's NAT traversal
+          mechanisms?
+
+    \item[\textbf{Network Restrictions}]
+          How does Tailscale behave when the mechanisms supporting
+          direct connectivity are partially or completely disrupted?
+
+    \item[\textbf{Relay Mechanisms}]
+          Under which conditions does Tailscale rely on DERP
+          or Peer Relay connections instead of direct connectivity?
+
+    \item[\textbf{Connection Adaptability}]
+          How does Tailscale adapt to dynamic changes in network
+          conditions, and how effectively can it recover direct
+          connectivity?
+
+    \item[\textbf{Network Performance}]
+          How do different connection types affect latency,
+          throughput, and connection stability?
+\end{description}
+
+\paragraph{Connection Establishment Logic}
+Before conducting the experimental analysis, it is necessary to define the expected connection establishment behavior of Tailscale.
+
+When two peers initiate communication, an initial connection is established through a DERP server, allowing communication while the peers exchange endpoint information and perform path discovery.
+
+Tailscale subsequently attempts to establish a direct UDP connection through its NAT traversal mechanisms. If these attempts succeed, communication transitions from the relayed path to a direct peer-to-peer path.
+
+When direct connectivity cannot be established, Tailscale attempts to use an available and reachable Peer Relay. If neither a direct connection nor a Peer Relay connection can be established, communication continues through DERP.
+
+Figure~\ref{fig:connection-establishment-logic} illustrates this process, highlighting the conditions that determine the selection of each connection path.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[
+            >=Latex,
+            every node/.style={font=\small},
+            process/.style={
+                    rectangle,
+                    rounded corners,
+                    draw,
+                    align=center,
+                    minimum width=4.3cm,
+                    minimum height=0.9cm
+                },
+            decision/.style={
+                    diamond,
+                    draw,
+                    align=center,
+                    aspect=2,
+                    inner sep=1pt,
+                    minimum width=3.3cm,
+                    minimum height=1.2cm
+                },
+            outcome/.style={
+                    rectangle,
+                    rounded corners,
+                    draw,
+                    align=center,
+                    minimum width=3cm,
+                    minimum height=1cm
+                },
+            line/.style={draw, ->}
+        ]
+
+        % Main vertical flow
+        \node[process] (start) at (0,0)
+        {Connection initiation};
+
+        \node[process] (derpinit) at (0,-1.4)
+        {Initial DERP connection};
+
+        \node[process] (nat) at (0,-2.8)
+        {NAT traversal attempts};
+
+        \node[decision] (directq) at (0,-4.4)
+        {Direct path\\possible?};
+
+        % Direct connection
+        \node[outcome] (directok) at (-4,-6)
+        {Direct\\connection};
+
+        % Peer Relay decision
+        \node[decision] (peerq) at (0,-6.4)
+        {Peer Relay\\usable?};
+
+        % Relay connections
+        \node[outcome] (peerok) at (4,-8.3)
+        {Peer Relay\\connection};
+
+        \node[outcome] (derpfinal) at (0,-8.3)
+        {DERP relay\\connection};
+
+        % Main vertical arrows
+        \draw[line] (start.south) -- (derpinit.north);
+        \draw[line] (derpinit.south) -- (nat.north);
+        \draw[line] (nat.south) -- (directq.north);
+
+        % Direct connection: horizontal, then vertical
+        \draw[line]
+        (directq.west)
+        -- node[above] {Yes}
+        (directq.west -| directok.north)
+        -- (directok.north);
+
+        \draw[line]
+        (directq.south)
+        -- node[right] {No}
+        (peerq.north);
+
+        % Peer Relay: horizontal, then vertical
+        \draw[line]
+        (peerq.east)
+        -- node[above] {Yes}
+        (peerq.east -| peerok.north)
+        -- (peerok.north);
+
+        % DERP fallback
+        \draw[line]
+        (peerq.south)
+        -- node[right] {No}
+        (derpfinal.north);
+
+        % External path for periodic re-evaluation
+        \coordinate (returnbottom) at (6.1,-9.3);
+        \coordinate (returntop) at (6.1,-2.8);
+
+        % DERP re-evaluation
+        \draw[dashed, ->]
+        (derpfinal.south)
+        |- (returnbottom)
+        -- (returntop)
+        -- (nat.east);
+
+        % Peer Relay re-evaluation
+        \draw[dashed]
+        (peerok.east)
+        -- (peerok.east -| returntop);
+
+    \end{tikzpicture}
+
+    \caption{Simplified model of Tailscale connection establishment
+        logic and periodic path re-evaluation.}
+    \label{fig:connection-establishment-logic}
+\end{figure}
+
+The connection establishment process is not limited to the initial communication phase. Tailscale periodically evaluates alternative paths, allowing connections to adapt to changes in network conditions.
+
+The illustrated decision process constitutes the reference model for the experimental analysis. By introducing controlled network restrictions and observing the resulting connection paths, the experiments aim to identify the conditions responsible for each connection type and the transitions between them.
 
 \section{Experimental Environment}
 %\subsection{Network Topology}
@@ -16,48 +182,12 @@
 %\subsection{Metrics}
 %\subsection{Reproducibility}
 
-\section{Connection Establishment Experiments}
-%\subsection{Same Local Network}
-%\subsection{Baseline Scenario}
-%\subsection{Single NAT}
-%\subsection{Peers Behind Separate NATs}
-%\subsection{Double NAT}
-%\subsection{Different NAT Behaviors}
-%\subsubsection{Mapping Behaviors}
-%\subsubsection{Filtering Behaviors}
-
-\section{Connectivity Under Adverse Conditions}
-%\subsection{Blocked UDP}
-%\subsection{STUN Unavailability}
-%\subsection{Short NAT Mapping Lifetime}
-%\subsection{Port Mapping Unavailability}
-%\subsection{Endpoint Change}
-%\subsection{Control Plane Unavailability}
-%\subsection{DERP Unavailability}
-
-\section{Relayed Connectivity Experiments}
-%\subsection{Direct Connection Failure}
-%\subsection{DERP Relay}
-%\subsection{Peer Relay}
-%\subsection{Relay Selection}
-%\subsection{Performance Comparison}
-
-\section{Connection Path Evolution}
-%\subsection{Direct-to-Relay Transition}
-%\subsection{Relay-to-Direct Transition}
-%\subsection{Relay-to-Relay Transition}
-%\subsection{Endpoint Migration}
-
-\section{Geographically Distributed Experiments}
-%\subsection{Remote Peer Configuration}
-%\subsection{Impact of Network Latency}
-%\subsection{Local and Remote Comparison}
-
-\section{Headscale Experiments}
-%\subsection{Headscale Configuration}
-%\subsection{Connection Establishment Comparison}
-%\subsection{Connectivity Under Adverse Conditions}
-%\subsection{Connection Path Evolution Comparison}
+\input{chapters/connection_establishment_experiments}
+\input{chapters/connectivity_under_adverse_condition.tex}
+\input{chapters/relayed_connectivity_experiments.tex}
+\input{chapters/connection_path_evolution.tex}
+\input{chapters/geographically_distributed_experiments.tex}
+\input{chapters/headscale_experiments.tex}
 
 \section{Reconstruction of Tailscale's Connection Logic}
 %\subsection{Observed Connection Establishment Sequence}
