@@ -1,0 +1,207 @@
+﻿TAILSCALE E NAT TRAVERSAL
+Dai file del Peer A ai grafici per LaTeX
+
+01   PROVA SU WINDOWS
+
+Estrai tutto lo ZIP. Apri la cartella che contiene analizza.py, digita
+powershell nella barra degli indirizzi di Esplora file e premi Invio.
+
+Verifica che Python sia disponibile con py --version. Se serve, puoi
+installare Python 3 da https://www.python.org/downloads/windows/
+Se sul tuo PC usi il comando python, puoi sostituirlo a py.
+
+Esegui questi comandi una sola volta nella cartella estratta.
+
+    py -m venv .venv
+    .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+Esegui la demo, che usa esclusivamente i file nella cartella esempio.
+
+    .\.venv\Scripts\python.exe analizza.py --demo
+
+Apri la cartella più recente in risultati_demo. Troverai risultati.csv e
+la cartella grafici con i PNG per l'anteprima e i PDF vettoriali per LaTeX.
+Puoi aprire subito anche la cartella anteprima, senza installare nulla.
+I valori e gli indirizzi nella demo sono inventati. Non usarli nella tesi.
+
+02   SE HAI GIÀ I FILE
+
+Copia i file grezzi in una cartella per prova, ad esempio
+dati\E03\run_01\peer_A\
+Il programma accetta anche dati\E03\run_01\ se non hai la sottocartella
+peer_A. Scegli una sola delle due posizioni per la stessa prova.
+
+    ping.txt             ping ICMP di Linux con riepilogo finale in inglese
+    iperf_tcp.json       output del client iperf3 -J in TCP
+    iperf_udp.json       output del client iperf3 -u -J in UDP
+    tailscale_ping.txt   risposte di tailscale ping in modalità DISCO
+
+Se hai solo alcuni file, il programma estrae le metriche disponibili.
+Passa al punto 04. Il programma ignora le catture dei NAT e i log di B.
+
+03   PER UNA NUOVA PROVA SULLE DUE VM LINUX
+
+Usa questo metodo per misurare le prestazioni dopo le sonde Tailscale.
+Il Peer A esegue il client e il Peer B il server. Servono Tailscale su
+entrambi i peer, iperf3 su entrambi e iputils-ping su A. Per eseguire lo
+script su A servono anche Bash e timeout, incluso in GNU coreutils.
+Non occorrono Python sui NAT né modifiche al loro firewall.
+
+Su B, leggi e annota l'IPv4 Tailscale.
+
+    tailscale ip -4
+
+Avvia sullo stesso B il server per la durata dei test. Lascia aperto il
+terminale e fermalo con Ctrl+C al termine della sessione.
+
+    iperf3 -s -B "$(tailscale ip -4)"
+
+Copia raccogli.sh nella home di A, ad esempio con il tuo metodo abituale
+di trasferimento. Se da Windows hai già accesso SSH al Peer A, puoi usare
+questo comando in PowerShell sostituendo l'utente e l'indirizzo di gestione.
+
+    scp .\raccogli.sh utente@IP_GESTIONE_A:~/
+
+Avvia le eventuali catture sui NAT prima di avviare le prove. Sul Peer A
+esegui il comando seguente con l'IP reale di B al posto di 100.90.10.2.
+
+    bash ~/raccogli.sh E03 run_01 100.90.10.2
+
+E03 identifica lo scenario e run_01 è la prima ripetizione. Per ripetere
+lo stesso scenario usa run_02, run_03 e così via. Lo script crea una nuova
+cartella e si ferma se esiste già. I test avvengono in sequenza.
+
+    0. tailscale netcheck e tailscale status --json iniziale
+    1. Fino a 10 sonde Tailscale DISCO, ogni risposta con il suo orario
+    2. 30 ping ICMP con timestamp
+    3. 30 secondi di iperf3 TCP da A a B
+    4. 30 secondi di iperf3 UDP da A a B con bitrate offerto di 10 Mbit/s
+    5. tailscale status --json finale
+
+Per tutta la durata della prova un monitor salva ogni secondo l'output di
+tailscale status in run_01/supporto_A/percorso.txt. Serve a sapere su quale
+percorso sono stati misurati ping, TCP e UDP. Copia anche supporto_A.
+
+La cartella ~/experiments/E03/run_01/peer_A/ contiene gli output, le
+versioni e gli orari UTC nel file prova.log. Controlla anche errori.log.
+Se una prova fallisce, conserva il log e usa un nuovo identificativo per
+ripeterla. Tieni lo stesso profilo di traffico negli scenari da confrontare.
+
+Copia run_01 nella cartella dati\E03 sul PC prima di ripristinare qualsiasi
+checkpoint Hyper-V. Se SSH è già raggiungibile da Windows, in PowerShell
+puoi usare le due righe seguenti dalla cartella che contiene analizza.py.
+
+    New-Item -ItemType Directory -Force .\dati\E03
+    scp -r utente@IP_GESTIONE_A:~/experiments/E03/run_01 .\dati\E03\
+
+Controlla che esista dati\E03\run_01\peer_A\ping.txt. IP_GESTIONE_A indica
+un IP del Peer A raggiungibile da Windows. Se Windows è nella stessa tailnet
+e il servizio SSH è accessibile, puoi usare l'IP Tailscale di A. Se non hai
+SSH puoi trasferire la cartella con un altro metodo. Esegui i trasferimenti
+fuori dalla finestra di misura.
+
+04   ANALISI DEI TUOI RISULTATI
+
+In PowerShell, sempre dalla cartella iniziale, esegui il comando senza --demo.
+
+    .\.venv\Scripts\python.exe analizza.py
+
+Il programma legge tutte le prove presenti in dati e crea una sottocartella
+con data e ora in risultati. I file grezzi restano intatti. Ogni esecuzione
+produce un nuovo riepilogo. Usa quello più recente. Il CSV usa il punto e
+virgola per separare i campi e la virgola per i decimali. Se Excel mostra
+una sola colonna, scegli Dati > Da testo/CSV e seleziona il punto e virgola.
+
+05   COME INTERPRETARE IL CSV
+
+Ogni riga corrisponde a una ripetizione di uno scenario. Nei grafici ciascun
+punto è una ripetizione. Il segmento orizzontale indica la mediana delle
+ripetizioni con misura disponibile. 3/5 valid indica tre misure disponibili su
+cinque cartelle riconosciute. L'asse orizzontale riporta il nome dello
+scenario. Un grafico viene generato solo se esiste almeno un valore valido.
+
+rtt_avg_ms        RTT medio dei ping ICMP ricevuti nella singola prova.
+icmp_loss_pct     Percentuale di ping ICMP persi.
+tcp_rx_mbps       Throughput TCP al ricevitore, in Mbit/s.
+udp_rx_mbps       Throughput UDP al ricevitore, in Mbit/s.
+udp_offerto_mbps  Bitrate UDP richiesto, quando indicato nel JSON.
+udp_jitter_ms     Jitter misurato da iperf3 nel test UDP.
+udp_loss_pct      Percentuale di datagrammi persi nel test UDP.
+percorsi_disco    Ordine dei percorsi osservati durante tailscale ping.
+percorso_icmp     Percorso verso B durante i ping (dal monitor). Idem per
+percorso_tcp      percorso_tcp e percorso_udp. "Misto (DERP, Direct)" vuol
+percorso_udp      dire che il percorso è cambiato durante quella misura.
+disco_primo_direct_s  Secondi dall'avvio delle sonde al primo pong diretto.
+nat_udp, nat_mapping_varia, nat_port_mapping, derp_vicino
+                  Dati di tailscale netcheck. nat_mapping_varia = true indica
+                  un NAT con mapping dipendente dalla destinazione.
+percorso_status_inizio, percorso_status_fine
+                  Percorso verso B secondo tailscale status a inizio e fine.
+avvisi            File mancanti, parziali o con errori da verificare.
+
+Esempio di lettura della prima riga simulata di E03. Il riepilogo di ping
+riporta min/avg/max/mdev = 3.234/3.367/3.497/0.095 ms.
+Il secondo valore è l'RTT medio, pari a 3,367 ms. Per il throughput,
+97 920 000 bit/s nel JSON diviso per 1 000 000 dà 97,92 Mbit/s nel CSV.
+
+Una cella vuota significa misura non disponibile. Con il 100% di perdita
+ICMP non c'è un RTT medio da calcolare. Alcune versioni di iperf3 salvano
+solo end.sum per UDP. Se il ricevitore non è identificabile, lo script
+lascia vuota la velocità ricevuta e legge jitter e perdita se disponibili.
+
+DERP > Direct significa che durante le sonde sono apparse risposte via DERP
+e poi dirette. Il percorso può cambiare ancora durante ping o iperf3.
+Per attribuire una prova a un percorso controlla la sequenza temporale di
+tailscale status e le catture, insieme agli orari di prova.log. Se hai
+eseguito prove in direzione inversa o con bitrate diversi, separale per
+scenario prima di analizzare. Il programma raggruppa per nome di cartella.
+
+Il tempo di prima connessione, il tempo di ripristino e la durata dei
+mapping richiedono misure dedicate. Le sonde iniziali possono attivare il
+percorso. Per i test a freddo registra l'istante di avvio e gli eventi
+di connessione in una prova separata.
+
+06   COME FUNZIONA IL CODICE
+
+Le funzioni read_ping, read_iperf e read_disco trasformano i testi in dati.
+collect li riunisce in un dizionario per prova. pandas.DataFrame(records)
+costruisce la tabella e to_csv la esporta. plot_metric raggruppa le righe per
+scenario e usa Matplotlib per salvare lo stesso grafico in PDF e PNG.
+
+Se vuoi provare a creare un grafico a mano, salva il codice seguente in
+prova.py nella cartella di analizza.py. Eseguilo nella stessa cartella con
+.\.venv\Scripts\python.exe prova.py dopo aver prodotto i tuoi risultati.
+
+    from pathlib import Path
+    import pandas as pd
+    import matplotlib.pyplot as plt
+
+    csv = max(Path("risultati").glob("*/risultati.csv"))
+    df = pd.read_csv(csv, sep=";", decimal=",")
+    print(df[["scenario", "run", "rtt_avg_ms"]])
+    rtt = df.groupby("scenario")["rtt_avg_ms"].median().dropna()
+    if not rtt.empty:
+        rtt.plot.bar(color="#006D77", rot=0)
+        plt.xlabel("Scenario")
+        plt.ylabel("Median of run-mean RTTs (ms)")
+        plt.tight_layout()
+        plt.savefig("rtt_mediano.pdf")
+
+07   INSERIMENTO IN LATEX
+
+Copia rtt_avg_ms.pdf dai risultati reali nella cartella figures della tesi.
+Con graphicx e il percorso delle figure già impostato puoi usare questo blocco.
+
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=0.76\linewidth]{rtt_avg_ms.pdf}
+        \caption{Mean ICMP round-trip time per run across network scenarios.
+        Horizontal lines indicate the median across valid runs.}
+    \end{figure}
+
+Riferimenti tecnici
+https://tailscale.com/docs/reference/ping-types
+https://software.es.net/iperf/invoking.html
+https://man7.org/linux/man-pages/man8/ping.8.html
+https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.to_csv.html
+https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.savefig.html

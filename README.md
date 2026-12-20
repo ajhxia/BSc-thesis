@@ -1,35 +1,40 @@
 # Tailscale and NAT Traversal
-
 **Bachelor's Thesis in Computer Science**  
-Sapienza University of Rome — Department of Computer Science
+Sapienza University of Rome — Faculty of Information Engineering, Computer Science and Statistics
 
 ## Overview
+This repository contains the LaTeX source code of my bachelor's
+thesis, focused on the experimental analysis of Tailscale and its
+NAT traversal mechanisms.
 
-This repository contains the LaTeX source code for my bachelor's thesis, focused on **Tailscale and NAT Traversal**, with particular attention to peer-to-peer connectivity across different NAT environments.
-
-The thesis explores NAT behavior, traversal techniques such as STUN, TURN and UDP hole punching, and the role of WireGuard in secure communication.
-
-The experimental analysis focuses on evaluating how Tailscale establishes and maintains peer-to-peer connections under different network conditions.
+The thesis investigates how Tailscale establishes, maintains,
+and adapts peer-to-peer connections across different network
+environments, including restrictive NAT configurations and
+adverse network conditions.
 
 ## Repository Structure
-
 ```text
 ├── Thesis.tex          # Main LaTeX document
 ├── chapters/           # Thesis chapters
-├── bibliography/       # References
-├── figures/            # Diagrams and figures
 ├── styles/             # Custom LaTeX styles
 └── config/             # Thesis metadata
 ```
 
 ## Building
-
 The thesis is written in LaTeX using the `sapthesis` document class.
 
 Compile `Thesis.tex` using a compatible LaTeX distribution.
 
-## Author
+## Technologies and Tools
+- Tailscale
+- WireGuard
+- Hyper-V
+- Linux
+- tcpdump
+- conntrack
+- LaTeX
 
+## Author
 Alessia Cassetta  
 Sapienza University of Rome
 

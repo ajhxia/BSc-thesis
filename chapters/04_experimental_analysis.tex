@@ -15,8 +15,7 @@ addressing the following research questions:
 
 \begin{description}
     \item[\textbf{Direct Connectivity}]
-          Under which network conditions can Tailscale successfully
-          establish a direct peer-to-peer connection?
+          Under which network conditions can Tailscale successfully establish a direct peer-to-peer connection?
 
     \item[\textbf{NAT Behavior}]
           How do different NAT mapping and filtering behaviors
@@ -55,6 +54,8 @@ Figure~\ref{fig:connection-establishment-logic} illustrates this process, highli
 \begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[
+            scale=0.9,
+            transform shape,
             >=Latex,
             every node/.style={font=\small},
             process/.style={
@@ -186,7 +187,6 @@ The illustrated decision process constitutes the reference model for the experim
 \input{chapters/connectivity_under_adverse_condition.tex}
 \input{chapters/relayed_connectivity_experiments.tex}
 \input{chapters/connection_path_evolution.tex}
-\input{chapters/geographically_distributed_experiments.tex}
 \input{chapters/headscale_experiments.tex}
 
 \section{Reconstruction of Tailscale's Connection Logic}
