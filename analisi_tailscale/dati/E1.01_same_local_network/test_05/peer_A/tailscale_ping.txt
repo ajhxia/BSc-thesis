@@ -1,0 +1,11 @@
+[1797958295.367837288] avvio tailscale ping
+[1797958295.380358806] pong from peer-b-virtual-machine (100.71.152.96) via 10.10.1.20:41641 in 1ms
+[1797958296.382506337] pong from peer-b-virtual-machine (100.71.152.96) via 10.10.1.20:41641 in 1ms
+[1797958297.383822001] pong from peer-b-virtual-machine (100.71.152.96) via 10.10.1.20:41641 in 0s
+[1797958298.385478506] pong from peer-b-virtual-machine (100.71.152.96) via 10.10.1.20:41641 in 0s
+[1797958299.386554757] pong from peer-b-virtual-machine (100.71.152.96) via 10.10.1.20:41641 in 0s
+[1797958300.388035819] pong from peer-b-virtual-machine (100.71.152.96) via 10.10.1.20:41641 in 1ms
+[1797958301.389252474] pong from peer-b-virtual-machine (100.71.152.96) via 10.10.1.20:41641 in 0s
+[1797958302.390814680] pong from peer-b-virtual-machine (100.71.152.96) via 10.10.1.20:41641 in 1ms
+[1797958303.392135634] pong from peer-b-virtual-machine (100.71.152.96) via 10.10.1.20:41641 in 0s
+[1797958304.393183776] pong from peer-b-virtual-machine (100.71.152.96) via 10.10.1.20:41641 in 0s

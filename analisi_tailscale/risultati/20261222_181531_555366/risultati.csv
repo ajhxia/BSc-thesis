@@ -1,0 +1,7 @@
+﻿origine;scenario;run;percorsi_disco;percorso_icmp;percorso_tcp;percorso_udp;rtt_avg_ms;tcp_rx_mbps;udp_rx_mbps;udp_jitter_ms;icmp_loss_pct;udp_loss_pct;derp_vicino;disco_pong;disco_primo_direct_s;nat_mapping_varia;nat_port_mapping;nat_udp;percorso_status_fine;percorso_status_inizio;rtt_max_ms;rtt_mdev_ms;rtt_min_ms;tcp_direzione;tcp_durata_s;udp_direzione;udp_durata_s;udp_offerto_mbps;avvisi
+misure;E1.01_same_local_network;test_01;Direct;Direct;Direct;Direct;0,896;3926,3882;9,9993939;0,029828704;0;0;Frankfurt;10;0,037;false;;true;Direct;DERP;2,925;0,387;0,657;A-B;30;A-B;30;10;
+misure;E1.01_same_local_network;test_02;Direct;Direct;Direct;Direct;1,143;3914,2594;9,9998722;0,02348479;0;0;Frankfurt;10;0,014;false;;true;Direct;DERP;9,326;1,524;0,709;A-B;30;A-B;30;10;
+misure;E1.01_same_local_network;test_03;Direct;Direct;Direct;Direct;0,873;3682,999;10,000075;0,037534466;0;0;Frankfurt;10;0,013;false;;true;Direct;DERP;2,532;0,319;0,638;A-B;30;A-B;30;10;
+misure;E1.01_same_local_network;test_04;;Direct;Direct;Direct;0,817;3785,0298;9,9997107;0,059031587;3,33333;0;Frankfurt;0;;false;;true;Direct;DERP;1,106;0,102;0,638;A-B;30;A-B;30;10;DISCO: risposte assenti o percorso non riconosciuto
+misure;E1.01_same_local_network;test_05;Direct;Direct;Direct;Direct;0,948;4034,7177;10,000013;0,043319983;0;0;Frankfurt;10;0,013;false;;true;Direct;DERP;3,092;0,412;0,623;A-B;30;A-B;30;10;
+misure;E1.01_same_local_network;test_06;Direct;Direct;Direct;Direct;0,857;3632,4213;9,9999425;0,020438196;0;0;Frankfurt;10;0,012;false;;true;Direct;DERP;3,381;0,479;0,58;A-B;30;A-B;30;10;

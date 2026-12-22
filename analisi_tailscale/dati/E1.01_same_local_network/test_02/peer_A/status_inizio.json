@@ -1,0 +1,150 @@
+{
+  "Version": "1.104.7-tfb3b9b296-g0651cc45e",
+  "TUN": true,
+  "BackendState": "Running",
+  "HaveNodeKey": true,
+  "AuthURL": "",
+  "TailscaleIPs": [
+    "100.73.47.38",
+    "fd7a:115c:a1e0::3c01:2ffc"
+  ],
+  "Self": {
+    "ID": "nZERVD1h9V11CNTRL",
+    "NodeID": 3604953050489234,
+    "PublicKey": "nodekey:00c508a600376a3df78a1d242e31ab80c4e534179f96a32da87cf41c3c492f26",
+    "HostName": "peer-a-Virtual-Machine",
+    "DNSName": "peer-a-virtual-machine.tail101ba9.ts.net.",
+    "OS": "linux",
+    "UserID": 6686140560153159,
+    "TailscaleIPs": [
+      "100.73.47.38",
+      "fd7a:115c:a1e0::3c01:2ffc"
+    ],
+    "AllowedIPs": [
+      "100.73.47.38/32",
+      "fd7a:115c:a1e0::3c01:2ffc/128"
+    ],
+    "Addrs": [
+      "151.15.72.22:41641",
+      "10.10.1.10:41641"
+    ],
+    "CurAddr": "",
+    "Relay": "fra",
+    "PeerRelay": "",
+    "RxBytes": 0,
+    "TxBytes": 0,
+    "Created": "2026-11-21T16:26:06.367910528Z",
+    "LastWrite": "0001-01-01T00:00:00Z",
+    "LastSeen": "0001-01-01T00:00:00Z",
+    "LastHandshake": "0001-01-01T00:00:00Z",
+    "Online": true,
+    "ExitNode": false,
+    "ExitNodeOption": false,
+    "Active": false,
+    "PeerAPIURL": [
+      "http://100.73.47.38:53965",
+      "http://[fd7a:115c:a1e0::3c01:2ffc]:46463"
+    ],
+    "TaildropTarget": 0,
+    "NoFileSharingReason": "",
+    "Capabilities": [
+      "HTTPS://TAILSCALE.COM/s/DEPRECATED-NODE-CAPS#see-https://github.com/tailscale/tailscale/issues/11508",
+      "default-auto-update",
+      "https://tailscale.com/cap/file-sharing",
+      "https://tailscale.com/cap/is-admin",
+      "https://tailscale.com/cap/is-owner",
+      "https://tailscale.com/cap/ssh",
+      "https://tailscale.com/cap/tailnet-lock",
+      "never-gso-equal-tail",
+      "probe-udp-lifetime",
+      "ssh-behavior-v1",
+      "ssh-env-vars",
+      "store-appc-routes",
+      "tailnet-display-name"
+    ],
+    "CapMap": {
+      "default-auto-update": [
+        true
+      ],
+      "https://tailscale.com/cap/file-sharing": null,
+      "https://tailscale.com/cap/is-admin": null,
+      "https://tailscale.com/cap/is-owner": null,
+      "https://tailscale.com/cap/ssh": null,
+      "https://tailscale.com/cap/tailnet-lock": null,
+      "never-gso-equal-tail": null,
+      "probe-udp-lifetime": null,
+      "ssh-behavior-v1": null,
+      "ssh-env-vars": null,
+      "store-appc-routes": null,
+      "tailnet-display-name": [
+        "ajhxia.github"
+      ]
+    },
+    "InNetworkMap": true,
+    "InMagicSock": false,
+    "InEngine": false,
+    "KeyExpiry": "2027-05-20T16:26:06Z"
+  },
+  "Health": [],
+  "MagicDNSSuffix": "tail101ba9.ts.net",
+  "CurrentTailnet": {
+    "Name": "ajhxia.github",
+    "StableID": "Tkp7SYetA521CNTRL",
+    "MagicDNSSuffix": "tail101ba9.ts.net",
+    "MagicDNSEnabled": true
+  },
+  "CertDomains": null,
+  "ExtraRecords": null,
+  "Peer": {
+    "nodekey:b4aab745e94a732727a1789ea42ca3b0f93b31c34de51f748ba6bddc43479860": {
+      "ID": "nU2X2vB35E11CNTRL",
+      "NodeID": 1673735300027589,
+      "PublicKey": "nodekey:b4aab745e94a732727a1789ea42ca3b0f93b31c34de51f748ba6bddc43479860",
+      "HostName": "peer-b-Virtual-Machine",
+      "DNSName": "peer-b-virtual-machine.tail101ba9.ts.net.",
+      "OS": "linux",
+      "UserID": 6686140560153159,
+      "TailscaleIPs": [
+        "100.71.152.96",
+        "fd7a:115c:a1e0::4301:98e6"
+      ],
+      "AllowedIPs": [
+        "100.71.152.96/32",
+        "fd7a:115c:a1e0::4301:98e6/128"
+      ],
+      "Addrs": null,
+      "CurAddr": "",
+      "Relay": "fra",
+      "PeerRelay": "",
+      "RxBytes": 0,
+      "TxBytes": 0,
+      "Created": "2026-11-21T16:26:48.105634216Z",
+      "LastWrite": "0001-01-01T00:00:00Z",
+      "LastSeen": "0001-01-01T00:00:00Z",
+      "LastHandshake": "0001-01-01T00:00:00Z",
+      "Online": true,
+      "ExitNode": false,
+      "ExitNodeOption": false,
+      "Active": false,
+      "PeerAPIURL": [
+        "http://100.71.152.96:41757",
+        "http://[fd7a:115c:a1e0::4301:98e6]:62586"
+      ],
+      "TaildropTarget": 1,
+      "NoFileSharingReason": "",
+      "InNetworkMap": true,
+      "InMagicSock": true,
+      "InEngine": false,
+      "KeyExpiry": "2027-05-20T16:26:48Z"
+    }
+  },
+  "User": {
+    "6686140560153159": {
+      "ID": 6686140560153159,
+      "LoginName": "ajhxia@github",
+      "DisplayName": "Alessia Cassetta",
+      "ProfilePicURL": "https://avatars.githubusercontent.com/u/107222345?v=4"
+    }
+  },
+  "ClientVersion": null
+}

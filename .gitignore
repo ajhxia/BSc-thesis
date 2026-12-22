@@ -30,6 +30,7 @@
 *.xdv
 *.dvi
 *.tmp
+*.venv
 
 # Keep all LaTeX sources, style files and the compiled PDF in Git.
 # PDFs are not ignored (including Thesis.pdf).

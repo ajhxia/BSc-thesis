@@ -1,0 +1,2 @@
+﻿controllo;scenario;run;esito;percorsi_disco;pong;percorso_icmp;percorso_tcp;percorso_udp;icmp_inviati;icmp_ricevuti;icmp_loss_pct;rtt_avg_ms;tcp_rx_mbps;udp_rx_mbps;udp_loss_pct;udp_jitter_ms;errori;avvisi
+CONTROLLO COMPLETO;E1.01_same_local_network;test_01;GIALLO;Direct;10;Direct;Direct;Direct;30;30;0;0,896;3926,3882;9,9993939;0;0,029828704;;Manca peer_A/errori.log. Verifica la copia dalla VM.

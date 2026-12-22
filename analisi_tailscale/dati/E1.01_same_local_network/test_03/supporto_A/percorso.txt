@@ -1,0 +1,198 @@
+1797958915.511369655 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -  
+1797958915.511369655 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  -  
+1797958916.526173761 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                
+1797958916.526173761 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641  
+1797958917.539717372 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                
+1797958917.539717372 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641  
+1797958918.553709804 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                
+1797958918.553709804 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641  
+1797958919.568816090 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                
+1797958919.568816090 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641  
+1797958920.582562253 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                
+1797958920.582562253 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641  
+1797958921.596271224 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                
+1797958921.596271224 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641  
+1797958922.610437433 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                
+1797958922.610437433 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641  
+1797958923.624338022 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                
+1797958923.624338022 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641  
+1797958924.638700264 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                
+1797958924.638700264 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641  
+1797958925.652479029 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                
+1797958925.652479029 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641  
+1797958926.666340605 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                    
+1797958926.666340605 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  idle, tx 396 rx 316  
+1797958927.680322022 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                               
+1797958927.680322022 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 532 rx 444  
+1797958928.694651346 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                               
+1797958928.694651346 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 668 rx 572  
+1797958929.709151023 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                               
+1797958929.709151023 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 804 rx 700  
+1797958930.724297139 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                               
+1797958930.724297139 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 940 rx 828  
+1797958931.738081250 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                
+1797958931.738081250 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 1076 rx 956  
+1797958932.753161248 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                 
+1797958932.753161248 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 1212 rx 1084  
+1797958933.767256317 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                 
+1797958933.767256317 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 1348 rx 1212  
+1797958934.781541164 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                 
+1797958934.781541164 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 1484 rx 1340  
+1797958935.795555206 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                 
+1797958935.795555206 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 1620 rx 1468  
+1797958936.809256322 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                 
+1797958936.809256322 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 1756 rx 1596  
+1797958937.823842223 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                 
+1797958937.823842223 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 1892 rx 1724  
+1797958938.838157282 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                 
+1797958938.838157282 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 2028 rx 1852  
+1797958939.852393793 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                 
+1797958939.852393793 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 2164 rx 1980  
+1797958940.867563518 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                 
+1797958940.867563518 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 2300 rx 2108  
+1797958941.884603904 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                 
+1797958941.884603904 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 2436 rx 2236  
+1797958942.898872449 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                 
+1797958942.898872449 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 2572 rx 2364  
+1797958943.912710721 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                 
+1797958943.912710721 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 2708 rx 2492  
+1797958944.926578918 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                 
+1797958944.926578918 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 2844 rx 2620  
+1797958945.940862438 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                 
+1797958945.940862438 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 2980 rx 2748  
+1797958946.955030598 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                 
+1797958946.955030598 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 3116 rx 2876  
+1797958947.968992628 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                 
+1797958947.968992628 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 3252 rx 3004  
+1797958948.983388349 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                 
+1797958948.983388349 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 3388 rx 3132  
+1797958949.997789960 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                 
+1797958949.997789960 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 3524 rx 3260  
+1797958951.012714217 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                 
+1797958951.012714217 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 3660 rx 3388  
+1797958952.026918184 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                 
+1797958952.026918184 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 3796 rx 3516  
+1797958953.040885476 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                 
+1797958953.040885476 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 3932 rx 3644  
+1797958954.054944195 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                 
+1797958954.054944195 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 4068 rx 3772  
+1797958955.068959145 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                 
+1797958955.068959145 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 4204 rx 3900  
+1797958956.084008109 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                        
+1797958956.084008109 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 221488204 rx 701948  
+1797958957.103205127 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                         
+1797958957.103205127 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 645507108 rx 1874492  
+1797958958.124164829 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                          
+1797958958.124164829 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 1131800700 rx 3106364  
+1797958959.140938284 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                          
+1797958959.140938284 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 1604710964 rx 4261340  
+1797958960.161632081 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                          
+1797958960.161632081 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 2059233996 rx 5442236  
+1797958961.179909330 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                          
+1797958961.179909330 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 2527634516 rx 6646652  
+1797958962.198158786 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                          
+1797958962.198158786 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 3106074380 rx 7877564  
+1797958963.217067256 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                          
+1797958963.217067256 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 3662110340 rx 9114428  
+1797958964.240317234 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                           
+1797958964.240317234 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 4141218860 rx 10294748  
+1797958965.258586587 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                           
+1797958965.258586587 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 4647378876 rx 11485532  
+1797958966.277575758 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                           
+1797958966.277575758 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 5201161508 rx 12700604  
+1797958967.296482496 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                           
+1797958967.296482496 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 5766286964 rx 13928924  
+1797958968.316835251 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                           
+1797958968.316835251 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 6295342612 rx 15077276  
+1797958969.333457423 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                           
+1797958969.333457423 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 6871174100 rx 16240700  
+1797958970.356641588 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                           
+1797958970.356641588 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 7380364700 rx 17408348  
+1797958971.376715514 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                           
+1797958971.376715514 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 7871660676 rx 18594428  
+1797958972.395928451 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                           
+1797958972.395928451 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 8383526588 rx 19786364  
+1797958973.417251508 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                           
+1797958973.417251508 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 8880812228 rx 20976380  
+1797958974.437020877 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                           
+1797958974.437020877 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 9422476284 rx 22194524  
+1797958975.455608924 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                           
+1797958975.455608924 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 9935189204 rx 23359484  
+1797958976.473319399 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                            
+1797958976.473319399 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 10475446364 rx 24521276  
+1797958977.492324559 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                            
+1797958977.492324559 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 11010982996 rx 25722716  
+1797958978.509733515 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                            
+1797958978.509733515 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 11440779140 rx 26866940  
+1797958979.533274131 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                            
+1797958979.533274131 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 11972934836 rx 28019228  
+1797958980.555168019 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                            
+1797958980.555168019 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 12438306460 rx 29175260  
+1797958981.574620459 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                            
+1797958981.574620459 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 12923473772 rx 30373532  
+1797958982.592916964 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                            
+1797958982.592916964 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 13446610716 rx 31567004  
+1797958983.610313605 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                            
+1797958983.610313605 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 13878027500 rx 32721980  
+1797958984.627732299 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                            
+1797958984.627732299 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 14397503860 rx 33928220  
+1797958985.643471451 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                            
+1797958985.643471451 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 14848420596 rx 34852028  
+1797958986.657754829 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                            
+1797958986.657754829 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 14849766324 rx 34852028  
+1797958987.671877817 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                            
+1797958987.671877817 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 14851113356 rx 34852028  
+1797958988.686580098 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                            
+1797958988.686580098 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 14852460388 rx 34852028  
+1797958989.700899151 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                            
+1797958989.700899151 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 14853806116 rx 34852028  
+1797958990.715210151 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                            
+1797958990.715210151 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 14855151844 rx 34852028  
+1797958991.729563997 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                            
+1797958991.729563997 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 14856498876 rx 34852028  
+1797958992.744227772 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                            
+1797958992.744227772 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 14857845908 rx 34852028  
+1797958993.759087595 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                            
+1797958993.759087595 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 14859191636 rx 34852028  
+1797958994.772899407 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                            
+1797958994.772899407 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 14860538668 rx 34852028  
+1797958995.787483120 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                            
+1797958995.787483120 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 14861885700 rx 34852060  
+1797958996.801954151 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                            
+1797958996.801954151 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 14863231428 rx 34852060  
+1797958997.817004420 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                            
+1797958997.817004420 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 14864579764 rx 34852060  
+1797958998.832565983 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                            
+1797958998.832565983 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 14865926796 rx 34852060  
+1797958999.847177855 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                            
+1797958999.847177855 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 14867273828 rx 34852060  
+1797959000.861101285 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                            
+1797959000.861101285 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 14868619556 rx 34852060  
+1797959001.875740855 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                            
+1797959001.875740855 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 14869966588 rx 34852060  
+1797959002.890619980 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                            
+1797959002.890619980 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 14871313620 rx 34852060  
+1797959003.904600546 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                            
+1797959003.904600546 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 14872659348 rx 34852060  
+1797959004.918881709 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                            
+1797959004.918881709 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 14874006380 rx 34852060  
+1797959005.933517954 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                            
+1797959005.933517954 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 14875352108 rx 34852092  
+1797959006.947292627 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                            
+1797959006.947292627 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 14876697836 rx 34852092  
+1797959007.962867801 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                            
+1797959007.962867801 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 14878046172 rx 34852092  
+1797959008.977573248 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                            
+1797959008.977573248 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 14879393204 rx 34852092  
+1797959009.991816898 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                            
+1797959009.991816898 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 14880738932 rx 34852092  
+1797959011.006420331 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                            
+1797959011.006420331 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 14882085964 rx 34852092  
+1797959012.021109083 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                            
+1797959012.021109083 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 14883432996 rx 34852092  
+1797959013.035847069 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                            
+1797959013.035847069 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 14884780028 rx 34852092  
+1797959014.050337409 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                            
+1797959014.050337409 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 14886127060 rx 34852092  
+1797959015.065234941 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                                            
+1797959015.065234941 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; direct 10.10.1.20:41641, tx 14887474092 rx 34852092  
