@@ -2,7 +2,7 @@
 
 \subsection{Same Local Network}
 
-Peer~A and Peer~B shared the virtual switch
+\(P_A\) and \(P_B\) shared the virtual switch
 \texttt{TS-LAN-A} and the subnet \texttt{10.10.1.0/24}.
 They used NAT-A for Internet access. As Figure~\ref{fig:e101lan} shows,
 a direct path between their Ethernet interfaces could remain entirely
@@ -12,8 +12,8 @@ within the virtual switch.
     \centering
     \begin{tikzpicture}[font=\footnotesize\sffamily,
             device/.style={draw,rounded corners=2pt,align=center,inner sep=5pt}]
-        \node[device] (a) at (-3.75,0) {Peer A\\\texttt{10.10.1.10}};
-        \node[device] (b) at (3.75,0) {Peer B\\\texttt{10.10.1.20}};
+        \node[device] (a) at (-3.75,0) {\(P_A\)\\\texttt{10.10.1.10}};
+        \node[device] (b) at (3.75,0) {\(P_B\)\\\texttt{10.10.1.20}};
         \node[device] (sw) at (0,0) {Virtual switch\\\texttt{TS-LAN-A}};
         \node[device] (gw) at (0,1.65) {NAT-A\\\texttt{10.10.1.1}};
         \node (wan) at (3.75,1.65) {Internet};
@@ -21,66 +21,46 @@ within the virtual switch.
         \draw (sw) -- (gw) -- (wan);
     \end{tikzpicture}
     \caption{Local baseline. The addresses shown belong to the Ethernet
-        interfaces. The tests targeted Peer B's Tailscale address.}
+        interfaces. The tests targeted \(P_B\)'s Tailscale address.}
     \label{fig:e101lan}
 \end{figure}
 
-We applied the procedure in Section~\ref{sec:lab-method} to
-\texttt{100.71.152.96}, Peer~B's Tailscale address. After all ten
-discovery probes timed out in run~04, we added a sixth run and retained
-all five originally planned runs.
+We applied the analysis procedure to \texttt{100.71.152.96}, \(P_B\)'s Tailscale address. After all ten discovery probes timed out in \texttt{run\_04}, we added a sixth run (\texttt{run\_06}) and retained all five originally planned runs.
 
 \paragraph{Results.}
-In five of the six runs, all ten discovery probes received direct
-replies. The median time to the first direct reply was 13~ms across
-these five runs, with values ranging from 12 to 37~ms. In run~01 the
-first reply identified \texttt{10.10.1.20:41641}, matching B's address
+In five of the six runs, all ten discovery probes received direct replies. The median time to the first direct reply was 13~ms across these five runs, with values ranging from 12 to 37~ms. In \texttt{run\_01} the first reply identified \texttt{10.10.1.20:41641}, matching \(P_B\)'s address
 on the shared subnet.
 
 \begin{table}[htbp]
     \centering
-    \caption{Local measurements by run. The first reply column gives the
-        time to the first direct DISCO pong. RTT is the mean over received ICMP
-        replies. Both throughput columns report receiver measurements.}
+    \caption{Local measurements by run. The first reply column gives the time to the first direct DISCO pong. RTT is the mean over received ICMP replies. Both throughput columns report receiver measurements.}
     \label{tab:e101runs}
     \small
     \setlength{\tabcolsep}{4pt}
     \begin{tabular}{@{}crrrrrr@{}}
         \toprule
-        Run & First reply & RTT   & ICMP loss & TCP      & UDP      & UDP jitter \\
-            & (ms)        & (ms)  & (\%)      & (Mbit/s) & (Mbit/s) & (ms)       \\
+        Run              & First reply & RTT   & ICMP loss & TCP      & UDP      & UDP jitter \\
+                         & (ms)        & (ms)  & (\%)      & (Mbit/s) & (Mbit/s) & (ms)       \\
         \midrule
-        01  & 37          & 0.896 & 0         & 3926.39  & 9.9994   & 0.0298     \\
-        02  & 14          & 1.143 & 0         & 3914.26  & 9.9999   & 0.0235     \\
-        03  & 13          & 0.873 & 0         & 3683.00  & 10.0001  & 0.0375     \\
-        04  & ---         & 0.817 & 3.33      & 3785.03  & 9.9997   & 0.0590     \\
-        05  & 13          & 0.948 & 0         & 4034.72  & 10.0000  & 0.0433     \\
-        06  & 12          & 0.857 & 0         & 3632.42  & 9.9999   & 0.0204     \\
+        \texttt{run\_01} & 37          & 0.896 & 0         & 3926.39  & 9.9994   & 0.0298     \\
+        \texttt{run\_02} & 14          & 1.143 & 0         & 3914.26  & 9.9999   & 0.0235     \\
+        \texttt{run\_03} & 13          & 0.873 & 0         & 3683.00  & 10.0001  & 0.0375     \\
+        \texttt{run\_04} & ---         & 0.817 & 3.33      & 3785.03  & 9.9997   & 0.0590     \\
+        \texttt{run\_05} & 13          & 0.948 & 0         & 4034.72  & 10.0000  & 0.0433     \\
+        \texttt{run\_06} & 12          & 0.857 & 0         & 3632.42  & 9.9999   & 0.0204     \\
         \bottomrule
     \end{tabular}
 \end{table}
 
-In run~04 no direct reply was observed during the approximately
-20-second discovery window (Table~\ref{tab:e101runs}). Peer~B then
-answered 29 of 30 ICMP requests and completed both transfers. This
-was the only unanswered request in 180 attempts (0.56\% overall).
+In \texttt{run\_04} no direct reply was observed during the approximately 20-second discovery window (Table~\ref{tab:e101runs}). \(P_B\) then answered 29 of 30 ICMP requests and completed both transfers. This was the only unanswered request in 180 attempts (0.56\% overall).
 
-Across all six runs, the median of the per-run mean RTTs was
-0.8845~ms and median TCP throughput was 3849.64~Mbit/s. UDP throughput
-remained close to 10~Mbit/s, with no reported datagram loss and a
-median jitter of 0.0337~ms.
+Across all six runs, the median of the per-run mean RTTs was 0.8845~ms and median TCP throughput was 3849.64~Mbit/s. UDP throughput remained close to 10~Mbit/s, with no reported datagram loss and a median jitter of 0.0337~ms.
 
 \paragraph{Interpretation.}
-All active samples during the ICMP, TCP and UDP phases indicated a
-direct path, including those in run~04. Although every initial snapshot
-was classified as DERP and every final snapshot as direct, the records
-do not establish that a relay carried the first packets. In particular,
-the missing discovery replies in run~04 leave both the cause of the
-timeouts and the onset of direct connectivity unresolved.
+All active samples during the ICMP, TCP and UDP phases indicated a direct path, including those in \texttt{run\_04}. Although every initial snapshot was classified as DERP and every final snapshot as direct, the records do not establish that a relay carried the first packets. In particular,
+the missing discovery replies in \texttt{run\_04} leave both the cause of the timeouts and the onset of direct connectivity unresolved.
 
-For comparisons with other topologies, the local RTT and throughput
-provide a reference for a direct path that requires no translation
-between peers.
+For comparisons with other topologies, the local RTT and throughput provide a reference for a direct path that requires no translation between peers.
 
 %\subsection{Single NAT}
 %\subsection{Double NAT}

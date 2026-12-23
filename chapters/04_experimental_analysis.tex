@@ -164,7 +164,6 @@ Figure~\ref{fig:connection-establishment-logic} illustrates this process, highli
 
     \caption{Simplified model of Tailscale connection establishment
         logic and periodic path re-evaluation.}
-    \label{fig:connection-establishment-logic}
 \end{figure}
 
 The connection establishment process is not limited to the initial communication phase. Tailscale periodically evaluates alternative paths, allowing connections to adapt to changes in network conditions.
@@ -172,14 +171,12 @@ The connection establishment process is not limited to the initial communication
 The illustrated decision process constitutes the reference model for the experimental analysis. By introducing controlled network restrictions and observing the resulting connection paths, the experiments aim to identify the conditions responsible for each connection type and the transitions between them.
 
 \section{Experimental Environment}
-
-\subsection{Network Topology}
-
-The laboratory uses two sets of addresses. The Ethernet addresses
+\paragraph{Network Topology}
+The virtual network uses two sets of addresses. The Ethernet addresses
 determine how packets can travel between the virtual machines. The
-Tailscale addresses identify the peers within the tailnet. Peer~A
-therefore targets Peer~B's Tailscale IPv4 address even when both
-machines share a local network. Using B's Ethernet address instead
+Tailscale addresses identify the two peers, denoted by \(P_A\) and \(P_B\), within the tailnet. \(P_A\)
+therefore targets \(P_B\)'s Tailscale IPv4 address even when both
+machines share a local network. Using \(P_B\)'s Ethernet address instead
 would bypass the connection under study.
 
 In the reference configuration, each peer occupies a separate private
@@ -194,84 +191,37 @@ between a peer and the upstream network.
     \begin{tikzpicture}[font=\footnotesize\sffamily,
             box/.style={draw,rounded corners=2pt,align=center,
                     minimum width=17mm,minimum height=8mm}]
-        \node[box] (a) at (-4.9,0) {Peer A};
+        \node[box] (a) at (-4.9,0) {\(P_A\)};
         \node[box] (na) at (-2.45,0) {NAT-A};
         \node[box] (net) at (0,0) {Upstream\\network};
         \node[box] (nb) at (2.45,0) {NAT-B};
-        \node[box] (b) at (4.9,0) {Peer B};
+        \node[box] (b) at (4.9,0) {\(P_B\)};
         \draw (a) -- node[above=4mm] {LAN A} (na) -- (net)
         -- (nb) -- node[above=4mm] {LAN B} (b);
     \end{tikzpicture}
     \caption{Reference topology with a separate gateway for each peer.
         The central box represents connectivity outside the two private LANs.}
-    \label{fig:lab-gateways}
+
 \end{figure}
 
-\subsection{Virtualized Testbed}
+\paragraph{Virtualized Testbed}
+The local testbed runs on a personal computer. This Windows host runs four Linux virtual machines under Hyper-V. Two run the Tailscale client and generate or receive traffic. The other two act as routers. Each router has a LAN interface connected to its peer through a virtual switch and a WAN interface facing the upstream network. This arrangement allows changes to forwarding rules and UDP mapping lifetimes without modifying the applications on either peer.
 
-A single Windows host runs four Linux virtual machines under Hyper-V.
-Two run the Tailscale client and generate or receive traffic. The other
-two act as routers. Each router has a LAN interface connected to its
-peer through a virtual switch and a WAN interface facing the upstream
-network. This arrangement allows changes to forwarding rules and UDP
-mapping lifetimes without modifying the applications on either peer.
+The reference topology describes the part of the network under experimental control. Additional translation may occur upstream of the virtual routers. Moreover, the virtual machines share physical resources, so local throughput reflects the processing capacity of the host as well as the behaviour of the virtual network.
 
-The reference topology describes the part of the network under
-experimental control. Additional translation may occur upstream of
-the virtual routers. Moreover, the virtual machines share physical
-resources, so local throughput reflects the processing capacity of the
-host as well as the behaviour of the virtual network.
+\paragraph{Measurement Tools}
+The Tailscale command-line client provides three complementary views of a run. From \(P_A\), \texttt{tailscale netcheck} reports UDP availability, whether the observed mapping varies with the destination IP address, available port mapping mechanisms and the nearest DERP region. The latter identifies a candidate relay. The path to \(P_B\) is assessed separately using discovery replies from \texttt{tailscale ping} and time-stamped samples of \texttt{tailscale status}.
 
-\subsection{Remote Testbed}
-
-The planned remote configuration replaces Peer~B with a virtual machine
-in another country while keeping Peer~A in the local laboratory.
-The comparison uses the same traffic direction and offered load as the
-local tests. The remote host, its access network and the Internet route
-all change together. Consequently, differences in latency or throughput
-cannot be attributed to geographical distance alone.
-
-\subsection{Measurement Tools}
-
-The Tailscale command-line client provides three complementary views
-of a run. From Peer~A, \texttt{tailscale netcheck} reports UDP
-availability, whether the observed mapping varies with the destination
-IP address, available port mapping mechanisms and the nearest DERP
-region. The latter identifies a candidate relay. The path to Peer~B
-is assessed separately using discovery replies from
-\texttt{tailscale ping} and time-stamped samples of
-\texttt{tailscale status}.
-
-The system \texttt{ping} utility measures ICMP round-trip time and
-loss. For throughput measurements, Peer~A runs the \texttt{iperf3}
-client and Peer~B runs the server. In scenarios that involve translation,
-\texttt{tcpdump} captures on the LAN and WAN interfaces allow the
-addresses and ports on either side of a gateway to be compared.
-UDP events from \texttt{conntrack} help relate those observations to
-the creation and expiration of entries in the router's connection table.
+The system \texttt{ping} utility measures ICMP round-trip time and loss. For throughput measurements, \(P_A\) runs the \texttt{iperf3} client and \(P_B\) runs the server. In scenarios that involve translation, \texttt{tcpdump} captures on the LAN and WAN interfaces allow the addresses and ports on either side of a gateway to be compared. UDP events from \texttt{conntrack} help relate those observations to the creation and expiration of entries in the router's connection table.
 
 \section{Experimental Methodology}
-\label{sec:lab-method}
+\paragraph{Experimental Procedure}
+A scenario specifies a network configuration and any restriction applied to it. A run is one execution of the measurement sequence under those conditions. For connection establishment tests, both peers restart \texttt{tailscaled} before measurement. No preliminary ping is sent to \(P_B\), since it could initiate discovery. Restarting the clients does not guarantee that upstream NAT entries have expired.
 
-\subsection{Experimental Procedure}
-
-A scenario specifies a network configuration and any restriction applied
-to it. A run is one execution of the measurement sequence under those
-conditions. For connection establishment tests, both peers restart
-\texttt{tailscaled} before measurement. No preliminary ping is sent
-to B, since it could initiate discovery. Restarting the clients does
-not guarantee that upstream NAT entries have expired.
-
-On Peer~A, the Bash script \texttt{raccogli.sh} takes the scenario
-identifier, the run identifier and B's Tailscale IPv4 address.
-It saves an initial status snapshot, starts a background monitor and
-runs \texttt{tailscale netcheck}. The four phases in
-Table~\ref{tab:lab-phases} then execute in order. A final snapshot
-records the state after the UDP test.
-
+On \(P_A\), the Bash script \texttt{raccogli.sh} takes the scenario identifier, the run identifier (e.g., \texttt{run\_01}) and \(P_B\)'s Tailscale IPv4 address. It saves an initial status snapshot, starts a background monitor and runs \texttt{tailscale netcheck}. The four phases in Table~\ref{tab:lab-phases} then execute in order. A final snapshot records the state after the UDP test.
 \begin{table}[htbp]
     \centering
-    \caption{Standard measurement sequence from Peer A to Peer B.}
+    \caption{Standard measurement sequence from \(P_A\) to \(P_B\).}
     \label{tab:lab-phases}
     \small
     \begin{tabular}{@{}lp{0.70\linewidth}@{}}
@@ -287,106 +237,42 @@ records the state after the UDP test.
         \bottomrule
     \end{tabular}
 \end{table}
+The script logs the start time, end time and exit code of each command. A failed probe sequence does not prevent the subsequent tests from running. This makes it possible to distinguish a failure to observe a discovery reply from a longer interruption of communication. Since the phases run sequentially, the throughput tests describe connectivity after the discovery and ICMP traffic.
 
-The script logs the start time, end time and exit code of each command.
-A failed probe sequence does not prevent the subsequent tests from
-running. This makes it possible to distinguish a failure to observe a
-discovery reply from a longer interruption of communication. Since the
-phases run sequentially, the throughput tests describe connectivity
-after the discovery and ICMP traffic.
+\paragraph{Test Scenarios}
+The establishment experiments first remove the need for translation between peers, then vary the placement and behaviour of the gateways. The adverse-condition tests restrict individual mechanisms, such as UDP communication or access to a service. Relay experiments compare traffic carried over direct, DERP and Peer Relay paths using the path observed during each transfer.
 
-\subsection{Test Scenarios}
+Transition experiments require a different starting condition. The peers begin with an active connection and a change is introduced while traffic is flowing. The time of the intervention must be recorded separately so that the interruption can be related to the subsequent path change.
 
-The establishment experiments first remove the need for translation
-between peers, then vary the placement and behaviour of the gateways.
-The adverse-condition tests restrict individual mechanisms, such as UDP
-communication or access to a service. Relay experiments compare traffic
-carried over direct, DERP and Peer Relay paths using the path observed
-during each transfer.
-
-Transition experiments require a different starting condition. The
-peers begin with an active connection and a change is introduced while
-traffic is flowing. The time of the intervention must be recorded
-separately so that the interruption can be related to the subsequent
-path change. The remote and Headscale comparisons repeat selected
-scenarios with a different peer location or coordination service,
-respectively.
+The Headscale experiments repeat selected scenarios using Headscale as the coordination server.
 
 \subsection{Metrics}
-
 \paragraph{Time to the first direct reply.}
-Let \(t_0\) denote the timestamp immediately before the discovery
-command starts and \(t_d\) the timestamp of the first logged reply
-that reports an IP address and port as its endpoint. The measured
-delay is \(T_{\mathrm{direct}}=t_d-t_0\). It includes command startup
-and logging overhead, excludes the preceding network check and does
-not isolate the WireGuard handshake. If no direct reply appears, the
-delay remains undefined. The proportion of runs with a direct reply
-is reported alongside the delay to make this selection explicit.
+Let \(t_0\) denote the timestamp immediately before the discovery command starts and \(t_d\) the timestamp of the first logged reply that reports an IP address and port as its endpoint. The measured delay is: \[T_{\mathrm{direct}}=t_d-t_0\]
+It includes command startup and logging overhead, excludes the preceding network check and does not isolate the WireGuard handshake. If no direct reply appears, the delay remains undefined. The proportion of runs with a direct reply is reported alongside the delay to make this selection explicit.
 
 \paragraph{Path classification.}
-The discovery log preserves the sequence of distinct consecutive path
-types. For each later phase, the analysis selects only active status
-samples for B within the corresponding time interval. A phase with
-more than one observed path type is classified as mixed. Without an
-active sample the path remains unknown. The monitor polls approximately
-once per second, so short transitions can escape detection.
+The discovery log preserves the sequence of distinct consecutive path types. For each later phase, the analysis selects only active status samples for \(P_B\) within the corresponding time interval. A phase with more than one observed path type is classified as mixed. Without an active sample the path remains unknown. The monitor polls approximately once per second, so short transitions can escape detection.
 
-The initial and final JSON snapshots provide additional context.
-The analysis checks \texttt{CurAddr} first, then \texttt{PeerRelay}
-and finally \texttt{Relay}. A relay region alone can therefore produce
-a DERP label even when no traffic has been observed through that relay.
+The initial and final \texttt{JSON} snapshots provide additional context. The analysis checks \texttt{CurAddr} first, then \texttt{PeerRelay} and finally \texttt{Relay}. A relay region alone can therefore produce a DERP label even when no traffic has been observed through that relay.
 
 \paragraph{Latency and loss.}
-Each run contributes the mean round-trip time (RTT) of its received
-ICMP replies. For \(N\) requests and \(R\) replies, the loss percentage
-is \(100(N-R)/N\). If none returns, loss is 100\% and RTT is undefined.
-Overall loss is calculated from the total counts across runs.
+Each run contributes the mean round-trip time (RTT) of its received ICMP replies. For \(N\) requests and \(R\) replies, the loss percentage is: \[\frac{100(N-R)}{N}\] If none returns, loss is 100\% and RTT is undefined. Overall loss is calculated from the total counts across runs.
 
 \paragraph{Throughput and jitter.}
-TCP and UDP throughput are the receiver's reported bit rates divided
-by \(10^6\), in Mbit/s. The UDP summary also reports the percentage of lost
-datagrams and the receiver's jitter estimate in milliseconds. The fixed UDP load
-tests delivery at the specified rate and leaves the maximum sustainable
-rate undetermined.
+TCP and UDP throughput are the receiver's reported bit rates divided by \(10^6\), in Mbit/s. The UDP summary also reports the percentage of lost datagrams and the receiver's jitter estimate in milliseconds. The fixed UDP load tests delivery at the specified rate and leaves the maximum sustainable rate undetermined.
 
 \paragraph{Recovery.}
-For a timed disruption, the interval from the intervention to the
-first subsequent successful probe estimates the delay until communication
-is observed again. The first subsequent direct reply marks a separate
-event, since communication may resume through a relay. Both estimates
-depend on the probe interval. The standard sequence alone cannot date
-an intervention or establish the precise duration of an outage.
+For a timed disruption, the interval from the intervention to the first subsequent successful probe estimates the delay until communication is observed again. The first subsequent direct reply marks a separate event, since communication may resume through a relay. Both estimates depend on the probe interval. The standard sequence alone cannot date an intervention or establish the precise duration of an outage.
 
 \subsection{Reproducibility}
+Each run has a separate directory under \texttt{dati} in the \texttt{analysis\_tailscale} project. The collector refuses to overwrite an existing \texttt{peer\_A} directory. It records the target address and the versions of Tailscale and \texttt{iperf3} in \texttt{prova.log}. The monitor writes to \texttt{supporto\_A/percorso.txt}. The run directory is copied to the analysis host before restoring any Hyper-V checkpoint. Restoring a checkpoint recovers the saved VM state while external routers and services retain their own state.
 
-Each run has a separate directory under \texttt{dati} in the
-\texttt{Analisi\_Tailscale} project. The collector refuses to overwrite
-an existing \texttt{peer\_A} directory. It records the target address
-and the versions of Tailscale and \texttt{iperf3} in \texttt{prova.log}.
-The monitor writes to
-\texttt{supporto\_A/percorso.txt}. The run directory is copied to the
-analysis host before restoring any Hyper-V checkpoint. Restoring a
-checkpoint recovers the saved VM state while external routers and
-services retain their own state.
+The Python script \texttt{verifica.py} checks that the logs agree on the target, that packet counts are consistent and that the transfers match the intended protocol, direction, duration and offered load. In full mode it also checks the server log and the supporting files
+expected for the topology. A gap of more than three seconds between active samples or at a phase boundary triggers a coverage warning. The verification report distinguishes completed checks, warnings requiring review and missing or inconsistent data.
 
-The Python script \texttt{verifica.py} checks that the logs agree on
-the target, that packet counts are consistent and that the transfers
-match the intended protocol, direction, duration and offered load.
-In full mode it also checks the server log and the supporting files
-expected for the topology. A gap of more than three seconds between
-active samples or at a phase boundary triggers a coverage warning.
-The verification report distinguishes completed checks, warnings
-requiring review and missing or inconsistent data.
-
-The analysis script \texttt{analizza.py} reads the original measurements
-independently of the verification report. It stores one row per run
-in \texttt{risultati.csv} and plots individual observations together
-with the scenario median. A warning does not automatically remove a
-run. Each median uses the available values for that metric, so a missing
-discovery time leaves valid throughput measurements intact. The plots
-group observations by scenario. Comparisons by path additionally
-require checking the path recorded for the relevant phase.
+The analysis script \texttt{analizza.py} reads the original measurements independently of the verification report. It stores one row per run in \texttt{risultati.csv} and plots individual observations together with the scenario median. A warning does not automatically remove a
+run. Each median uses the available values for that metric, so a missing discovery time leaves valid throughput measurements intact. The plots group observations by scenario. Comparisons by path additionally require checking the path recorded for the relevant phase.
 
 \input{chapters/04.1_connection_establishment_experiments.tex}
 \input{chapters/04.2_connectivity_under_adverse_condition.tex}

@@ -418,9 +418,9 @@ The client requests the allocation of an endpoint on the relay from the TURN ser
 \begin{figure}[htbp]
 	\centering
 	\begin{tikzpicture}[netdiagram]
-		\node[netpeer] (peerA) at (-2.25,0) {Peer A};
+		\node[netpeer] (peerA) at (-2.25,0) {\(P_A\)};
 		\node[netdevice] (relay) at (0,0) {TURN server};
-		\node[netpeer] (peerB) at (2.25,0) {Peer B};
+		\node[netpeer] (peerB) at (2.25,0) {\(P_B\)};
 		\draw[netboth] (peerA) -- (relay);
 		\draw[netboth] (relay) -- (peerB);
 	\end{tikzpicture}
@@ -478,8 +478,8 @@ A simplified representation is shown in the following Figure:~\ref{fig:centraliz
 	\centering
 	\begin{tikzpicture}[netdiagram]
 		\node[netdevice] (server) at (0,1.1) {VPN server};
-		\node[netpeer] (peerA) at (-2.15,0) {Peer A};
-		\node[netpeer] (peerB) at (2.15,0) {Peer B};
+		\node[netpeer] (peerA) at (-2.15,0) {\(P_A\)};
+		\node[netpeer] (peerB) at (2.15,0) {\(P_B\)};
 		\draw[netboth] (peerA) -- (server);
 		\draw[netboth] (server) -- (peerB);
 	\end{tikzpicture}
@@ -503,10 +503,10 @@ Figure~\ref{fig:peer-to-peer-vpn} shows an example of possible logical connectio
 \begin{figure}[htbp]
 	\centering
 	\begin{tikzpicture}[netdiagram]
-		\node[netpeer] (peerA) at (-1.75,0.9) {Peer A};
-		\node[netpeer] (peerB) at (1.75,0.9) {Peer B};
-		\node[netpeer] (peerC) at (-1.75,-0.9) {Peer C};
-		\node[netpeer] (peerD) at (1.75,-0.9) {Peer D};
+		\node[netpeer] (peerA) at (-1.75,0.9) {\(P_A\)};
+		\node[netpeer] (peerB) at (1.75,0.9) {\(P_B\)};
+		\node[netpeer] (peerC) at (-1.75,-0.9) {\(P_C\)};
+		\node[netpeer] (peerD) at (1.75,-0.9) {\(P_D\)};
 		\draw[netline] (peerA) -- (peerB);
 		\draw[netline] (peerA) -- (peerC);
 		\draw[netline] (peerB) -- (peerD);
@@ -548,8 +548,8 @@ Figure~\ref{fig:vpn-control-data-plane} illustrates a scenario in which a centra
 	\centering
 	\begin{tikzpicture}[netdiagram]
 		\node[netdevice] (control) at (0,1.25) {Coordination server};
-		\node[netpeer] (peerA) at (-2.3,0) {Peer A};
-		\node[netpeer] (peerB) at (2.3,0) {Peer B};
+		\node[netpeer] (peerA) at (-2.3,0) {\(P_A\)};
+		\node[netpeer] (peerB) at (2.3,0) {\(P_B\)};
 		\node[netdetail,above=2pt of control] {Control plane};
 		\draw[netcontrol] (control.south west) -- (peerA.north east);
 		\draw[netcontrol] (control.south east) -- (peerB.north west);
