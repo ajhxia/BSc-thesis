@@ -1,0 +1,38 @@
+2026/12/27 16:42:55 portmap: monitor: gateway and self IP changed: gw=10.10.1.1 self=10.10.1.10
+
+Report:
+	* Time: 2026-12-27 16:42:56.061849458+01:00
+	* UDP: true
+	* IPv4: yes, 151.15.72.22:34654
+	* IPv6: no, but OS has support
+	* MappingVariesByDestIP: false
+	* PortMapping: 
+	* Nearest DERP: Frankfurt
+	* DERP latency:
+		- fra: 24.7ms  (Frankfurt)
+		- par: 33.3ms  (Paris)
+		- nue: 33.9ms  (Nuremberg)
+		- ams: 35.1ms  (Amsterdam)
+		- lhr: 35.8ms  (London)
+		- mad: 39.3ms  (Madrid)
+		- waw: 42.5ms  (Warsaw)
+		- hel: 61.7ms  (Helsinki)
+		- dbi: 108.9ms (Dubai)
+		- nyc: 109.3ms (New York City)
+		- iad: 109.9ms (Ashburn)
+		- tor: 121.8ms (Toronto)
+		- ord: 125.9ms (Chicago)
+		- bom: 129ms   (Mumbai)
+		- mia: 134.8ms (Miami)
+		- dfw: 143.7ms (Dallas)
+		- den: 148.4ms (Denver)
+		- sin: 166.8ms (Singapore)
+		- lax: 172.7ms (Los Angeles)
+		- sea: 173.6ms (Seattle)
+		- sfo: 181.4ms (San Francisco)
+		- nai: 190ms   (Nairobi)
+		- hkg: 192.6ms (Hong Kong)
+		- jnb: 202.2ms (Johannesburg)
+		- sao: 228.7ms (São Paulo)
+		- tok: 231.9ms (Tokyo)
+		- syd:         (Sydney)

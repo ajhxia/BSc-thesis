@@ -60,10 +60,423 @@ Across all six runs, the median of the per-run mean RTTs was 0.8845~ms and media
 All active samples during the ICMP, TCP and UDP phases indicated a direct path, including those in \texttt{run\_04}. Although every initial snapshot was classified as DERP and every final snapshot as direct, the records do not establish that a relay carried the first packets. In particular,
 the missing discovery replies in \texttt{run\_04} leave both the cause of the timeouts and the onset of direct connectivity unresolved.
 
-For comparisons with other topologies, the local RTT and throughput provide a reference for a direct path that requires no translation between peers.
+Overall, the experimental results show that, when both peers belong to the same local network, Tailscale can establish direct connectivity through private IP endpoints without requiring NAT
+traversal along the peer-to-peer data path.
 
-%\subsection{Single NAT}
-%\subsection{Double NAT}
-%\subsection{Different NAT Behaviors}
-%\subsubsection{Mapping Behaviors}
-%\subsubsection{Filtering Behaviors}
+This scenario therefore establishes a baseline for evaluating the impact of different NAT configurations and adverse network conditions on connection establishment, path selection and communication performance in the following experiments.
+
+\subsection{Single NAT}
+
+In this scenario, \(P_A\) remained connected to \texttt{TS-LAN-A}
+with address \texttt{10.10.1.10}, while \(P_B\) was moved to
+\texttt{TS-WAN}, where it obtained the address \texttt{192.168.1.52}.
+NAT-A connected the two subnets through its LAN interface
+(\texttt{10.10.1.1}) and WAN interface (\texttt{192.168.1.58}).
+NAT-B was powered off. As shown in Figure~\ref{fig:e102single}, direct
+communication between the peers could therefore traverse a single NAT
+within the testbed. Both peers retained their Tailscale addresses.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[font=\footnotesize\sffamily,
+            device/.style={draw,rounded corners=2pt,align=center,inner sep=5pt}]
+        \node[device] (a) at (-4,0) {\(P_A\)\\\texttt{10.10.1.10}};
+        \node[device] (nat) at (0,0) {NAT-A\\\texttt{10.10.1.1}\\\texttt{192.168.1.58}};
+        \node[device] (b) at (4,0) {\(P_B\)\\\texttt{192.168.1.52}};
+        \draw[thick] (a) -- node[above] {\texttt{TS-LAN-A}} (nat);
+        \draw[thick] (nat) -- node[above] {\texttt{TS-WAN}} (b);
+    \end{tikzpicture}
+    \caption{Single NAT scenario. \(P_A\) and \(P_B\) belong to distinct
+        subnets connected by NAT-A. The tests targeted \(P_B\)'s
+        Tailscale address, \texttt{100.71.152.96}.}
+    \label{fig:e102single}
+\end{figure}
+
+Five runs were performed using the same measurement sequence as in the
+local baseline. Each run included ten discovery probes, 30 ICMP requests,
+a 30-second TCP transfer and a 30-second UDP transfer at an offered rate
+of 10~Mbit/s.
+
+\paragraph{Results.}
+All 50 discovery probes received direct replies. The time to the first
+direct reply ranged from 14 to 19~ms, with a median of 14~ms.
+All replies identified the endpoint \texttt{192.168.1.52:41641},
+corresponding to \(P_B\)'s address on the WAN subnet. All sampled active paths during the ICMP, TCP and UDP
+phases were direct. All five network checks reported that UDP was
+available and that mapping did not vary with the destination IP
+address. These observations describe the path towards the network check
+servers, which can include upstream translation beyond NAT-A.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Single NAT measurements by run. RTT is the mean over
+        received ICMP replies. Throughput is measured at the receiver.}
+    \label{tab:e102runs}
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{@{}crrrrrr@{}}
+        \toprule
+        Run              & First reply & RTT   & ICMP loss & TCP      & UDP      & UDP jitter \\
+                         & (ms)        & (ms)  & (\%)      & (Mbit/s) & (Mbit/s) & (ms)       \\
+        \midrule
+        \texttt{run\_01} & 14          & 1.064 & 0         & 2451.29  & 10.0000  & 0.0430     \\
+        \texttt{run\_02} & 14          & 1.062 & 0         & 2609.99  & 9.9997   & 0.0520     \\
+        \texttt{run\_03} & 19          & 2.921 & 0         & 2617.22  & 9.9997   & 0.0244     \\
+        \texttt{run\_04} & 14          & 1.067 & 0         & 2521.59  & 10.0000  & 0.0289     \\
+        \texttt{run\_05} & 14          & 1.095 & 0         & 2642.09  & 9.9998   & 0.0129     \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The median of the per-run mean RTTs was 1.067~ms. Median TCP
+throughput was 2609.99~Mbit/s, while UDP throughput remained close to the
+offered rate, with a median jitter of 0.0289~ms. No ICMP requests or UDP
+datagrams were reported lost. The higher RTT in \texttt{run\_03}
+(2.921~ms on average, with a maximum of 24.741~ms) was retained in the
+analysis.
+
+\paragraph{NAT translation.}
+The UDP connection tracking records from NAT-A in \texttt{run\_01}
+and \texttt{run\_02} provide evidence of address translation for
+the direct path. In both runs, a \texttt{NEW} event recorded the
+original flow from \texttt{10.10.1.10:41641} to
+\texttt{192.168.1.52:41641} and the reply tuple from
+\texttt{192.168.1.52:41641} to \texttt{192.168.1.58:41641}.
+Subsequent \texttt{UPDATE} events confirmed traffic in both directions
+and marked the entry as \texttt{ASSURED}. The tuples imply the
+translation shown in Table~\ref{tab:e102mapping}, with preservation of
+the source UDP port in both observed mappings. No connection tracking
+event for this endpoint pair was recorded in the remaining three runs.
+The event monitor reports state changes, so their absence does not
+establish that the mapping was absent.
+
+\begin{table}[htbp]
+    \centering
+    \caption{UDP endpoints before and after source NAT, as inferred
+        from the original and reply tuples in NAT-A's connection
+        tracking table.}
+    \label{tab:e102mapping}
+    \small
+    \begin{tabular}{@{}lll@{}}
+        \toprule
+        Point      & Source endpoint             & Destination endpoint        \\
+        \midrule
+        Before NAT & \texttt{10.10.1.10:41641}   & \texttt{192.168.1.52:41641} \\
+        After NAT  & \texttt{192.168.1.58:41641} & \texttt{192.168.1.52:41641} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The LAN packet captures corroborated the original endpoint pair in all
+five runs. However, the logs for both capture files in each run indicated
+\texttt{eth1}, the LAN interface. Inspection of the UDP packet headers
+confirmed that the files intended to represent the WAN also contained
+the original, untranslated endpoint pair. Consequently, the translated
+tuple in Table~\ref{tab:e102mapping} is inferred from connection
+tracking in two runs. Independent confirmation from a WAN-side packet
+capture is unavailable for this scenario. The capture records ended
+before the TCP and UDP throughput phases according to the recorded
+timestamps. The interface selection error limits the packet-level
+evidence of translation. All five end-to-end measurement sets are
+retained.
+
+\paragraph{Interpretation.}
+Compared with the local baseline, the median time to the first direct
+reply increased from 13 to 14~ms, while the median RTT increased by
+20.6\% and median TCP throughput decreased by 32.2\%. These differences
+characterize the additional routed and translated path in this testbed,
+including the processing cost of the intermediate virtual machine.
+The experiment does not isolate the cost of NAT translation from that
+of packet forwarding. Within the five observed runs, the presence of
+one NAT did not prevent direct connection establishment.
+\subsection{Peers Behind Separate NATs}
+
+In this scenario, \(P_A\) and \(P_B\) were connected to distinct private
+subnets, \texttt{10.10.1.0/24} and \texttt{10.10.2.0/24}, through
+NAT-A and NAT-B, respectively. Their gateways shared the upstream
+network \texttt{192.168.1.0/24}, as shown in
+Figure~\ref{fig:e103separate}. Unlike the preceding scenario, neither
+peer was directly attached to the upstream network. Both retained the
+same Tailscale addresses, and \(P_A\) targeted
+\texttt{100.71.152.96} throughout the tests.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[font=\footnotesize\sffamily,
+            device/.style={draw,rounded corners=2pt,align=center,inner sep=5pt}]
+        \node[device] (a) at (-5.35,0) {\(P_A\)\\\texttt{10.10.1.10}};
+        \node[device] (na) at (-2.65,0) {NAT-A\\\texttt{10.10.1.1}\\\texttt{192.168.1.62}};
+        \node[device] (wan) at (0,0) {\texttt{TS-WAN}\\\texttt{192.168.1.0/24}};
+        \node[device] (nb) at (2.65,0) {NAT-B\\\texttt{10.10.2.1}\\\texttt{192.168.1.61}};
+        \node[device] (b) at (5.35,0) {\(P_B\)\\\texttt{10.10.2.10}};
+        \node[device] (up) at (0,1.8) {Upstream router\\Internet};
+        \draw (a) -- (na) -- (wan) -- (nb) -- (b);
+        \draw (wan) -- (up);
+        \node[align=center] at (-4,-0.95) {\texttt{TS-LAN-A}};
+        \node[align=center] at (4,-0.95) {\texttt{TS-LAN-B}};
+    \end{tikzpicture}
+    \caption{Reference topology with a separate NAT for each peer.
+        Both virtual routers are attached to a shared upstream subnet;
+        the upstream router may perform additional address translation.}
+    \label{fig:e103separate}
+\end{figure}
+
+Five runs were performed using the same measurement sequence as in the
+previous scenarios: ten DISCO probes, 30 ICMP requests, a 30-second
+TCP transfer and a 30-second UDP transfer at an offered rate of
+10~Mbit/s. Packet captures were collected on the LAN and WAN interfaces
+of both virtual routers, together with UDP connection tracking events.
+
+\paragraph{Results.}
+All 50 discovery probes received a reply through the Frankfurt DERP
+region (\texttt{fra}). No direct reply was observed, so the time to
+the first direct reply is undefined for all five runs. Every active
+sample during the ICMP, TCP and UDP measurement phases indicated a
+DERP path. The final status snapshots likewise reported the Frankfurt
+relay without an active direct endpoint. The initial snapshot of
+\texttt{run\_05} already indicated an active relayed path; it therefore
+does not establish that the run started without prior communication.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Measurements with separate NATs. RTT is the mean over
+        received ICMP replies. Throughput is measured at the receiver.
+        All runs used a DERP path in the sampled measurement phases,
+        and no direct discovery reply was received.}
+    \label{tab:e103runs}
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{@{}crrrrrr@{}}
+        \toprule
+        Run              & RTT    & ICMP loss & TCP      & UDP      & UDP jitter & UDP loss \\
+                         & (ms)   & (\%)      & (Mbit/s) & (Mbit/s) & (ms)       & (\%)     \\
+        \midrule
+        \texttt{run\_01} & 50.667 & 0         & 22.713   & 9.9843   & 0.1061     & 0        \\
+        \texttt{run\_02} & 49.602 & 0         & 22.694   & 9.9845   & 0.1908     & 0        \\
+        \texttt{run\_03} & 49.712 & 0         & 22.694   & 9.9841   & 0.1335     & 0        \\
+        \texttt{run\_04} & 52.071 & 0         & 22.702   & 9.9838   & 0.1838     & 0        \\
+        \texttt{run\_05} & 50.295 & 0         & 22.689   & 9.9840   & 0.1712     & 0        \\
+        \midrule
+        Median           & 50.295 & 0         & 22.694   & 9.9841   & 0.1712     & 0        \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The median of the per-run mean RTTs was 50.295~ms, while median TCP
+throughput was 22.694~Mbit/s. The TCP and UDP transfers completed in
+all five runs. UDP throughput remained close to the offered rate,
+with a median jitter of 0.1712~ms. All 150 ICMP requests received
+a reply, and no UDP datagram loss was reported.
+
+\paragraph{NAT translation and path discovery.}
+All five network checks on \(P_A\) reported UDP availability and
+\texttt{MappingVariesByDestIP: false}. Nevertheless, the availability
+of UDP and the reported mapping behaviour towards the network check
+servers did not imply that the two peers could reach each other directly.
+
+Inspection of the LAN and WAN captures provided packet-level evidence
+of NAT translation. In \texttt{run\_01}, the STUN responses for the
+peers' UDP port \texttt{41641} exposed the same public IPv4 address
+(denoted here by \(X\)), but different public ports:
+\texttt{41641} for \(P_A\) and \texttt{1025} for \(P_B\).
+The public address is omitted for privacy. This reveals an additional
+translation beyond the two virtual routers, whose WAN addresses
+remained private.
+
+The captures contained outgoing DISCO datagrams directed to the
+other peer's private endpoint and to its observed public endpoint.
+Matching the UDP payloads and timestamps across the two sides of each
+router in \texttt{run\_01} yielded the endpoint translations reported
+in Table~\ref{tab:e103mapping}. Both virtual NATs changed the source
+address while preserving the source port in these observations.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Example translations for outgoing DISCO datagrams
+        in the LAN and WAN captures of \texttt{run\_01}.
+        \(X\) denotes the common public IPv4 address observed via STUN.}
+    \label{tab:e103mapping}
+    \small
+    \setlength{\tabcolsep}{5pt}
+    \begin{tabular}{@{}lll@{}}
+        \toprule
+        Observation point & Source endpoint             & Destination endpoint \\
+        \midrule
+        NAT-A LAN         & \texttt{10.10.1.10:41641}   & \(X\)\texttt{:1025}  \\
+        NAT-A WAN         & \texttt{192.168.1.62:41641} & \(X\)\texttt{:1025}  \\
+        NAT-B LAN         & \texttt{10.10.2.10:41641}   & \(X\)\texttt{:41641} \\
+        NAT-B WAN         & \texttt{192.168.1.61:41641} & \(X\)\texttt{:41641} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The corresponding connection tracking entries were marked
+\texttt{UNREPLIED} in \texttt{run\_01}. No incoming DISCO
+datagrams addressed to the peers were identified in the retained
+captures. The observations thus show that direct path discovery
+generated traffic and that the virtual routers performed source NAT,
+but do not identify the precise point at which the attempted direct
+communication failed.
+
+\paragraph{Acquisition limitations.}
+The capture logs identify \texttt{eth1} as LAN and \texttt{eth0}
+as WAN and report zero packets dropped by the kernel. However,
+the NAT-B capture files and connection tracking logs included in
+\texttt{run\_04} are byte-for-byte identical to those from
+\texttt{run\_03}; the packet timestamps also predate the fourth
+run. These duplicate files were excluded from packet-level
+interpretation of \texttt{run\_04}. NAT-A captures were available for
+all five runs, and independent NAT-B captures were available for
+four runs. Peer-A auxiliary packet captures were absent in
+\texttt{run\_01} and \texttt{run\_03}. Final connection tracking
+snapshots were not included, and some initial snapshots were also
+missing. Consequently, the packet-level conclusions rely on the
+available captures and events rather than on a complete reconstruction
+of every mapping lifetime. The independent measurement logs, receiver
+reports and path samples support retaining all five end-to-end runs.
+
+\paragraph{Interpretation.}
+Unlike the same-network and single-NAT scenarios, direct connectivity
+was not observed during any of the five runs. The shared upstream
+public address, together with the unsuccessful attempts towards both
+private and public candidate endpoints, suggests that reachability
+across the upstream network should be investigated. In particular,
+NAT hairpinning and the treatment of traffic destined for the other
+private subnet are plausible factors, but the absence of captures at
+the upstream router prevents attributing the result to a specific
+device or mechanism. The experiment does not establish that the
+presence of two separate NATs alone prevents direct connectivity.
+
+Compared with the single-NAT scenario, median RTT increased by a
+factor of approximately 47.1, from 1.067 to 50.295~ms, while median
+TCP throughput decreased by approximately 99.13\%, from 2609.99
+to 22.694~Mbit/s. These differences characterize the observed change
+from a direct local path to a remote DERP path, rather than the
+isolated processing cost of an additional NAT. The fixed UDP load
+was delivered with no reported datagram loss; it does not measure
+the maximum sustainable UDP rate.
+
+Overall, the scenario demonstrates that Tailscale maintained
+connectivity through a relay when direct path discovery was
+unsuccessful in the reference topology. It provides an empirically
+observed DERP reference for later comparisons. Experiments intended
+to evaluate the loss of an initially direct path must first verify
+a separate, reproducible direct-connectivity starting condition.
+
+\subsubsection{Port Mapping-Assisted Connectivity}
+
+The previous experiment was repeated with port mapping enabled only on
+NAT-B (E1.03b). The two private subnets, Tailscale addresses and shared
+WAN network shown in Figure~\ref{fig:e103separate} were unchanged.
+NAT-A retained its original masquerading and forwarding configuration.
+NAT-B was configured with MiniUPnPd to support NAT-PMP and PCP, together
+with forwarding rules restricted to the experimental peers. During
+the preliminary configuration checks, Peer B detected both protocols,
+and its UDP port \texttt{41641} was mapped to
+\texttt{192.168.1.61:41641} on the WAN interface of NAT-B. The original
+unassisted scenario (E1.03) was retained as the comparison reference.
+
+\paragraph{Results.}
+Five runs were performed with the same measurement sequence and test
+durations as in E1.03. All 50 DISCO probes received a direct reply via
+\texttt{192.168.1.61:41641}. The elapsed time from the start of the
+DISCO measurement to the first direct reply ranged from approximately
+13.6 to 15.2~ms, with a median of 14.0~ms. Every active path sample
+during the ICMP, TCP and UDP phases indicated direct connectivity.
+The initial status snapshots contained no active direct endpoint,
+whereas all final snapshots reported the WAN endpoint of NAT-B.
+The presence of the Frankfurt DERP region in the initial snapshots
+does not by itself establish that a relayed data path was active.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Comparison of the unassisted and port mapping-assisted
+        separate-NAT scenarios. Numerical performance values are
+        medians over five runs; RTT is the median of the per-run mean
+        ICMP RTTs.}
+    \label{tab:e103bcomparison}
+    \small
+    \setlength{\tabcolsep}{6pt}
+    \begin{tabular}{@{}lrr@{}}
+        \toprule
+        Metric                          & E1.03  & E1.03b   \\
+        \midrule
+        Runs with direct DISCO replies  & 0/5    & 5/5      \\
+        Direct DISCO replies            & 0/50   & 50/50    \\
+        Path during sampled data phases & DERP   & Direct   \\
+        First direct reply (ms)         & --     & 14.0     \\
+        RTT (ms)                        & 50.295 & 1.214    \\
+        TCP throughput (Mbit/s)         & 22.694 & 2055.174 \\
+        UDP throughput (Mbit/s)         & 9.9841 & 9.9998   \\
+        UDP jitter (ms)                 & 0.1712 & 0.0665   \\
+        ICMP loss (\%)                  & 0      & 0        \\
+        UDP loss (\%)                   & 0      & 0        \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+As shown in Table~\ref{tab:e103bcomparison}, median RTT decreased by
+approximately 97.6\%, while median TCP throughput increased by a
+factor of 90.6. Median UDP jitter decreased by approximately 61.1\%.
+The per-run mean RTTs ranged from 1.191 to 1.254~ms, and TCP receiver
+throughput ranged from 2036.208 to 2082.896~Mbit/s. These values
+characterize a local virtual network and should not be interpreted
+as Internet throughput. The fixed UDP load of 10~Mbit/s was delivered
+without reported loss in both scenarios and does not determine the
+maximum achievable UDP throughput.
+
+\paragraph{Packet-level evidence.}
+Matching DISCO payloads across the LAN and WAN captures of both
+routers revealed source translation on NAT-A and destination
+translation on NAT-B in all five runs. For example, an outgoing
+datagram from \texttt{10.10.1.10:41641} to
+\texttt{192.168.1.61:41641} was translated on NAT-A to source
+\texttt{192.168.1.62:41641}. NAT-B then translated the destination
+to \texttt{10.10.2.10:41641}. Reply traffic was observed in the
+opposite direction. UDP connection tracking events on both routers
+reported the corresponding flows as \texttt{ASSURED}, unlike the
+unanswered discovery attempts observed in E1.03.
+The NAT-B LAN capture of the third run also contained successful
+NAT-PMP public-address and PCP ANNOUNCE exchanges on UDP port
+\texttt{5351}, corroborating the availability of the port mapping
+service in that run.
+
+\paragraph{Acquisition limitations.}
+All 25 packet captures were present, distinct and structurally
+complete, and their logs reported zero packets dropped by the kernel.
+However, the archive did not include the initial and final
+connection tracking snapshots, the per-run port mapping rule
+snapshots or the network check reports from Peer B. The network
+checks from Peer A cannot independently establish whether NAT-PMP
+or PCP was enabled on NAT-B. Although the captures and connection
+tracking events establish bidirectional traffic through the translated
+endpoints, they do not establish when the port mapping was created
+or which protocol created it in each run. The procedure did not require a reset of the port mapping
+service between runs, so the measured time to the first direct
+reply must not be interpreted as the time required to create a
+fresh port mapping.
+
+The auxiliary \texttt{server\_iperf.txt} file in the first run was
+identical to that of E1.03's fifth run and was excluded from the
+analysis. The original client-side iperf3 JSON files contain the
+receiver-reported metrics and, together with the independent ICMP,
+DISCO and path logs, support retaining the first end-to-end run.
+The other four server logs agree with their respective client-side
+receiver reports within the server's display precision. A timestamp
+inversion was observed in the initial network check of the first
+run, but the subsequent discovery and measurement timestamps were
+ordered and consistent with the retained packet captures.
+
+\paragraph{Interpretation.}
+The results show that, in the tested shared-WAN topology, enabling
+port mapping and the associated forwarding rules on one gateway
+was sufficient to obtain a direct path in all five repetitions.
+The experiment therefore distinguishes the effect of the assisted
+configuration from the performance of the original DERP path:
+two separate NATs did not inherently require relayed connectivity.
+The result does not establish that the same configuration would
+succeed with arbitrary NAT types or different upstream networks.
+The assisted scenario provides a verified direct-connectivity
+reference for subsequent experiments that examine connectivity
+under adverse conditions and changes in the connection path.
+\subsection{Different NAT Behaviors}

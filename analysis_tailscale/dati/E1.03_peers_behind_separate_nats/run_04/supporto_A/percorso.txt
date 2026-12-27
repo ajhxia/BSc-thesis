@@ -1,0 +1,202 @@
+1798378673.930369761 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -  
+1798378673.930369761 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  -  
+1798378674.946143170 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                    
+1798378674.946143170 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra"  
+1798378675.960399862 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                    
+1798378675.960399862 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra"  
+1798378676.974513753 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                    
+1798378676.974513753 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra"  
+1798378677.987981060 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                    
+1798378677.987981060 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra"  
+1798378679.001563099 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                    
+1798378679.001563099 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra"  
+1798378680.015103945 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                    
+1798378680.015103945 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra"  
+1798378681.028956833 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                    
+1798378681.028956833 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra"  
+1798378682.042544261 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                    
+1798378682.042544261 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra"  
+1798378683.055865841 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                    
+1798378683.055865841 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra"  
+1798378684.069585902 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                    
+1798378684.069585902 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra"  
+1798378685.083398940 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                    
+1798378685.083398940 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  idle, tx 396 rx 316  
+1798378686.097719179 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                   
+1798378686.097719179 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 532 rx 444  
+1798378687.112072070 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                   
+1798378687.112072070 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 668 rx 572  
+1798378688.126521249 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                   
+1798378688.126521249 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 804 rx 700  
+1798378689.141085383 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                   
+1798378689.141085383 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 940 rx 828  
+1798378690.155210224 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                    
+1798378690.155210224 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 1076 rx 956  
+1798378691.169451702 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                     
+1798378691.169451702 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 1212 rx 1084  
+1798378692.183661252 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                     
+1798378692.183661252 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 1348 rx 1212  
+1798378693.197604467 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                     
+1798378693.197604467 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 1484 rx 1340  
+1798378694.211921872 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                     
+1798378694.211921872 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 1620 rx 1468  
+1798378695.225749963 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                     
+1798378695.225749963 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 1756 rx 1596  
+1798378696.240189063 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                     
+1798378696.240189063 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 1892 rx 1724  
+1798378697.254381586 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                     
+1798378697.254381586 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 2028 rx 1852  
+1798378698.269966039 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                     
+1798378698.269966039 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 2164 rx 1980  
+1798378699.286102992 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                     
+1798378699.286102992 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 2300 rx 2108  
+1798378700.300518649 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                     
+1798378700.300518649 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 2436 rx 2236  
+1798378701.315049139 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                     
+1798378701.315049139 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 2572 rx 2364  
+1798378702.329343361 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                     
+1798378702.329343361 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 2708 rx 2492  
+1798378703.343127347 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                     
+1798378703.343127347 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 2844 rx 2620  
+1798378704.357510723 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                     
+1798378704.357510723 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 2980 rx 2748  
+1798378705.371457258 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                     
+1798378705.371457258 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 3116 rx 2876  
+1798378706.385453326 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                     
+1798378706.385453326 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 3252 rx 3004  
+1798378707.399747398 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                     
+1798378707.399747398 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 3388 rx 3132  
+1798378708.414477619 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                     
+1798378708.414477619 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 3524 rx 3260  
+1798378709.428840338 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                     
+1798378709.428840338 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 3660 rx 3388  
+1798378710.442884695 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                     
+1798378710.442884695 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 3796 rx 3516  
+1798378711.457455566 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                     
+1798378711.457455566 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 3932 rx 3644  
+1798378712.471920128 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                     
+1798378712.471920128 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 4068 rx 3772  
+1798378713.486042787 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                     
+1798378713.486042787 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 4204 rx 3900  
+1798378714.501853235 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                         
+1798378714.501853235 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 1522908 rx 52892  
+1798378715.518240247 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                          
+1798378715.518240247 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 4801788 rx 220508  
+1798378716.533764433 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                          
+1798378716.533764433 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 8058228 rx 339740  
+1798378717.548206384 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                           
+1798378717.548206384 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 11339748 rx 458780  
+1798378718.563325393 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                           
+1798378718.563325393 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 14606748 rx 577724  
+1798378719.578028373 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                           
+1798378719.578028373 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 17875068 rx 696380  
+1798378720.592457780 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                           
+1798378720.592457780 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 21155268 rx 814460  
+1798378721.608478675 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                           
+1798378721.608478675 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 24422268 rx 932924  
+1798378722.623198731 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                            
+1798378722.623198731 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 27690588 rx 1056956  
+1798378723.638026670 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                            
+1798378723.638026670 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 30961548 rx 1179260  
+1798378724.652627477 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                            
+1798378724.652627477 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 34182820 rx 1305692  
+1798378725.667811315 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                            
+1798378725.667811315 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 37507564 rx 1427996  
+1798378726.683260932 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                            
+1798378726.683260932 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 39923828 rx 1540988  
+1798378727.697912577 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                            
+1798378727.697912577 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 42793916 rx 1674092  
+1798378728.712180581 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                            
+1798378728.712180581 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 45953996 rx 1835804  
+1798378729.727782577 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                            
+1798378729.727782577 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 49145756 rx 1954748  
+1798378730.742930098 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                            
+1798378730.742930098 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 52312436 rx 2072924  
+1798378731.758969266 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                            
+1798378731.758969266 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 55484396 rx 2190716  
+1798378732.774111211 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                            
+1798378732.774111211 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 58624676 rx 2308700  
+1798378733.788896770 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                            
+1798378733.788896770 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 61750436 rx 2426108  
+1798378734.803657853 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                            
+1798378734.803657853 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 64868276 rx 2542364  
+1798378735.818662005 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                            
+1798378735.818662005 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 67987436 rx 2658716  
+1798378736.834065511 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                            
+1798378736.834065511 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 71105276 rx 2774876  
+1798378737.849032662 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                            
+1798378737.849032662 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 74231036 rx 2891228  
+1798378738.865136064 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                            
+1798378738.865136064 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 77348876 rx 3006812  
+1798378739.880214192 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                            
+1798378739.880214192 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 80482556 rx 3122780  
+1798378740.895103322 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                            
+1798378740.895103322 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 83632076 rx 3239132  
+1798378741.912289361 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                            
+1798378741.912289361 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 86776316 rx 3355772  
+1798378742.926915859 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                            
+1798378742.926915859 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 89952236 rx 3473372  
+1798378743.941950947 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                            
+1798378743.941950947 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 93147956 rx 3591164  
+1798378744.960674090 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                            
+1798378744.960674090 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 95406596 rx 3731548  
+1798378745.976010271 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                            
+1798378745.976010271 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 96095716 rx 3787084  
+1798378746.990986616 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                            
+1798378746.990986616 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 97444052 rx 3787084  
+1798378748.005896084 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                            
+1798378748.005896084 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 98791084 rx 3787084  
+1798378749.019967307 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                             
+1798378749.019967307 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 100138116 rx 3787084  
+1798378750.034646087 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                             
+1798378750.034646087 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 101485148 rx 3787084  
+1798378751.050252817 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                             
+1798378751.050252817 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 102830876 rx 3787084  
+1798378752.064417584 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                             
+1798378752.064417584 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 104179212 rx 3787084  
+1798378753.079932076 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                             
+1798378753.079932076 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 105526244 rx 3787084  
+1798378754.094348865 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                             
+1798378754.094348865 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 106871972 rx 3787084  
+1798378755.109108617 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                             
+1798378755.109108617 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 108220308 rx 3787084  
+1798378756.124056848 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                             
+1798378756.124056848 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 109566036 rx 3787116  
+1798378757.138512414 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                             
+1798378757.138512414 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 110914372 rx 3787116  
+1798378758.154409679 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                             
+1798378758.154409679 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 112262708 rx 3787116  
+1798378759.169470740 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                             
+1798378759.169470740 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 113609740 rx 3787116  
+1798378760.184195511 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                             
+1798378760.184195511 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 114955468 rx 3787116  
+1798378761.198322262 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                             
+1798378761.198322262 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 116301196 rx 3787116  
+1798378762.212444945 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                             
+1798378762.212444945 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 117648228 rx 3787116  
+1798378763.227697191 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                             
+1798378763.227697191 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 118996564 rx 3787116  
+1798378764.243046507 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                             
+1798378764.243046507 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 120343596 rx 3787116  
+1798378765.257872376 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                             
+1798378765.257872376 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 121690628 rx 3787116  
+1798378766.273216673 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                             
+1798378766.273216673 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 123037660 rx 3787148  
+1798378767.287582272 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                             
+1798378767.287582272 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 124384692 rx 3787148  
+1798378768.301673757 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                             
+1798378768.301673757 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 125730420 rx 3787148  
+1798378769.316652845 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                             
+1798378769.316652845 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 127078756 rx 3787148  
+1798378770.331351067 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                             
+1798378770.331351067 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 128427092 rx 3787148  
+1798378771.347827067 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                             
+1798378771.347827067 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 129774124 rx 3787148  
+1798378772.362679169 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                             
+1798378772.362679169 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 131121156 rx 3787148  
+1798378773.377634239 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                             
+1798378773.377634239 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 132469492 rx 3787148  
+1798378774.393405609 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                             
+1798378774.393405609 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 133816524 rx 3787148  
+1798378775.408024834 100.73.47.38   peer-a-virtual-machine  ajhxia@  linux  -                                             
+1798378775.408024834 100.71.152.96  peer-b-virtual-machine  ajhxia@  linux  active; relay "fra", tx 135163556 rx 3787148  

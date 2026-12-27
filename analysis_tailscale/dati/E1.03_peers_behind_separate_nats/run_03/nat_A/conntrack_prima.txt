@@ -1,0 +1,20 @@
+udp      17 3 src=192.168.1.62 dst=91.189.91.113 sport=58499 dport=123 src=91.189.91.113 dst=192.168.1.62 sport=123 dport=58499 mark=0 use=1
+udp      17 26 src=127.0.0.1 dst=224.0.0.251 sport=5353 dport=5353 [UNREPLIED] src=224.0.0.251 dst=127.0.0.1 sport=5353 dport=5353 mark=0 use=1
+udp      17 26 src=fe80::215:5dff:fe01:3603 dst=ff02::fb sport=5353 dport=5353 [UNREPLIED] src=ff02::fb dst=fe80::215:5dff:fe01:3603 sport=5353 dport=5353 mark=0 use=1
+udp      17 41 src=192.168.1.62 dst=151.29.122.154 sport=40931 dport=443 src=151.29.122.154 dst=192.168.1.62 sport=443 dport=40931 [ASSURED] mark=0 use=1
+udp      17 26 src=192.168.1.62 dst=224.0.0.251 sport=5353 dport=5353 [UNREPLIED] src=224.0.0.251 dst=192.168.1.62 sport=5353 dport=5353 mark=0 use=1
+udp      17 10 src=10.10.1.10 dst=185.178.202.33 sport=41641 dport=3478 src=185.178.202.33 dst=192.168.1.62 sport=3478 dport=41641 [ASSURED] mark=0 use=1
+udp      17 26 src=192.168.1.32 dst=192.168.1.255 sport=1534 dport=1534 [UNREPLIED] src=192.168.1.255 dst=192.168.1.32 sport=1534 dport=1534 mark=0 use=1
+udp      17 10 src=10.10.1.10 dst=49.13.204.141 sport=41641 dport=3478 src=49.13.204.141 dst=192.168.1.62 sport=3478 dport=41641 [ASSURED] mark=0 use=1
+udp      17 5 src=192.168.1.62 dst=185.125.190.122 sport=41634 dport=123 src=185.125.190.122 dst=192.168.1.62 sport=123 dport=41634 mark=0 use=1
+udp      17 4 src=192.168.1.39 dst=255.255.255.255 sport=17500 dport=17500 [UNREPLIED] src=255.255.255.255 dst=192.168.1.39 sport=17500 dport=17500 mark=0 use=1
+udp      17 13 src=192.168.1.31 dst=224.0.0.251 sport=5353 dport=5353 [UNREPLIED] src=224.0.0.251 dst=192.168.1.31 sport=5353 dport=5353 mark=0 use=1
+udp      17 1 src=10.10.1.10 dst=91.189.91.113 sport=40975 dport=123 src=91.189.91.113 dst=192.168.1.62 sport=123 dport=40975 mark=0 use=1
+udp      17 4 src=192.168.1.39 dst=192.168.1.255 sport=17500 dport=17500 [UNREPLIED] src=192.168.1.255 dst=192.168.1.39 sport=17500 dport=17500 mark=0 use=1
+udp      17 11 src=192.168.1.31 dst=255.255.255.255 sport=39943 dport=10101 [UNREPLIED] src=255.255.255.255 dst=192.168.1.31 sport=10101 dport=39943 mark=0 use=1
+udp      17 0 src=192.168.1.62 dst=91.189.91.111 sport=59511 dport=123 src=91.189.91.111 dst=192.168.1.62 sport=123 dport=59511 mark=0 use=1
+udp      17 10 src=10.10.1.10 dst=176.58.93.27 sport=41641 dport=3478 src=176.58.93.27 dst=192.168.1.62 sport=3478 dport=41641 [ASSURED] mark=0 use=1
+udp      17 26 src=10.10.1.1 dst=224.0.0.251 sport=5353 dport=5353 [UNREPLIED] src=224.0.0.251 dst=10.10.1.1 sport=5353 dport=5353 mark=0 use=1
+udp      17 0 src=10.10.1.10 dst=185.125.190.121 sport=51325 dport=123 src=185.125.190.121 dst=192.168.1.62 sport=123 dport=51325 mark=0 use=1
+udp      17 26 src=fe80::215:5dff:fe01:3602 dst=ff02::fb sport=5353 dport=5353 [UNREPLIED] src=ff02::fb dst=fe80::215:5dff:fe01:3602 sport=5353 dport=5353 mark=0 use=1
+udp      17 0 src=192.168.1.62 dst=91.189.91.112 sport=47731 dport=123 src=91.189.91.112 dst=192.168.1.62 sport=123 dport=47731 mark=0 use=1

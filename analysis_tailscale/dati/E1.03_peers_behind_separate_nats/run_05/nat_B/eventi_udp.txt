@@ -1,0 +1,633 @@
+[1798378947.262211]	    [NEW] udp      17 30 src=10.10.2.10 dst=10.10.2.1 sport=43009 dport=5351 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=5351 dport=43009
+[1798378947.262323]	    [NEW] udp      17 30 src=10.10.2.10 dst=10.10.2.1 sport=38076 dport=5351 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=5351 dport=38076
+[1798378947.262330]	    [NEW] udp      17 30 src=10.10.2.10 dst=10.10.2.1 sport=38076 dport=1900 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=1900 dport=38076
+[1798378947.262380]	    [NEW] udp      17 30 src=10.10.2.10 dst=239.255.255.250 sport=38076 dport=1900 [UNREPLIED] src=239.255.255.250 dst=10.10.2.10 sport=1900 dport=38076
+[1798378949.888476]	    [NEW] udp      17 30 src=192.168.1.15 dst=255.255.255.255 sport=9487 dport=9478 [UNREPLIED] src=255.255.255.255 dst=192.168.1.15 sport=9478 dport=9487
+[1798378950.164797]	    [NEW] udp      17 30 src=192.168.1.39 dst=239.255.255.250 sport=53739 dport=1900 [UNREPLIED] src=239.255.255.250 dst=192.168.1.39 sport=1900 dport=53739
+[1798378954.975838]	    [NEW] udp      17 30 src=192.168.1.15 dst=255.255.255.255 sport=9999 dport=9999 [UNREPLIED] src=255.255.255.255 dst=192.168.1.15 sport=9999 dport=9999
+[1798378961.356505]	    [NEW] udp      17 30 src=192.168.1.39 dst=239.255.255.250 sport=53741 dport=1900 [UNREPLIED] src=239.255.255.250 dst=192.168.1.39 sport=1900 dport=53741
+[1798378967.603972]	    [NEW] udp      17 30 src=192.168.1.39 dst=255.255.255.255 sport=17500 dport=17500 [UNREPLIED] src=255.255.255.255 dst=192.168.1.39 sport=17500 dport=17500
+[1798378967.606349]	    [NEW] udp      17 30 src=192.168.1.39 dst=192.168.1.255 sport=17500 dport=17500 [UNREPLIED] src=192.168.1.255 dst=192.168.1.39 sport=17500 dport=17500
+[1798378972.110275]	    [NEW] udp      17 30 src=10.10.2.10 dst=10.10.2.1 sport=53198 dport=5351 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=5351 dport=53198
+[1798378972.110324]	    [NEW] udp      17 30 src=10.10.2.10 dst=10.10.2.1 sport=43104 dport=5351 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=5351 dport=43104
+[1798378972.110330]	    [NEW] udp      17 30 src=10.10.2.10 dst=239.255.255.250 sport=43104 dport=1900 [UNREPLIED] src=239.255.255.250 dst=10.10.2.10 sport=1900 dport=43104
+[1798378972.110334]	    [NEW] udp      17 30 src=10.10.2.10 dst=10.10.2.1 sport=43104 dport=1900 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=1900 dport=43104
+[1798378974.833698]	    [NEW] udp      17 30 src=fe80::da8c:79ff:fe60:a493 dst=ff02::fb sport=5353 dport=5353 [UNREPLIED] src=ff02::fb dst=fe80::da8c:79ff:fe60:a493 sport=5353 dport=5353
+[1798378974.833800]	    [NEW] udp      17 30 src=192.168.1.15 dst=224.0.0.251 sport=5353 dport=5353 [UNREPLIED] src=224.0.0.251 dst=192.168.1.15 sport=5353 dport=5353
+[1798378979.226650]	    [NEW] udp      17 30 src=192.168.1.100 dst=255.255.255.255 sport=21112 dport=20002 [UNREPLIED] src=255.255.255.255 dst=192.168.1.100 sport=20002 dport=21112
+[1798378980.229765]	    [NEW] udp      17 30 src=192.168.1.31 dst=255.255.255.255 sport=39943 dport=10101 [UNREPLIED] src=255.255.255.255 dst=192.168.1.31 sport=10101 dport=39943
+[1798378982.176307]	    [NEW] udp      17 30 src=192.168.1.31 dst=224.0.0.251 sport=5353 dport=5353 [UNREPLIED] src=224.0.0.251 dst=192.168.1.31 sport=5353 dport=5353
+[1798378988.244032]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=46959 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=46959
+[1798378988.244108]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=33741 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=33741
+[1798378988.244115]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=56921 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=56921
+[1798378988.244118]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=53734 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=53734
+[1798378988.244876]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=49963 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=49963
+[1798378988.245004]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=44314 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=44314
+[1798378988.245015]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=48029 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=48029
+[1798378988.245072]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=35584 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=35584
+[1798378988.251553]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=56921 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=56921
+[1798378988.251566]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=53734 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=53734
+[1798378988.251665]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=46959 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=46959
+[1798378988.251787]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=33741 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=33741
+[1798378988.251983]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=49963 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=49963
+[1798378988.252275]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=44314 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=44314
+[1798378988.252868]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=35584 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=35584
+[1798378988.252897]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=48029 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=48029
+[1798378988.283382]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=47397 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=47397
+[1798378988.283402]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=42600 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=42600
+[1798378988.283526]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=47397 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=47397
+[1798378988.283633]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=41228 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=41228
+[1798378988.284421]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=37666 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=37666
+[1798378988.284461]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=44276 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=44276
+[1798378988.284488]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=42600 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=42600
+[1798378988.284511]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=41228 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=41228
+[1798378988.284540]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=37666 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=37666
+[1798378988.284565]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=41709 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=41709
+[1798378988.291060]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=44276 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=44276
+[1798378988.291453]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=41709 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=41709
+[1798378988.292839]	    [NEW] udp      17 30 src=192.168.1.61 dst=151.29.122.89 sport=51578 dport=443 [UNREPLIED] src=151.29.122.89 dst=192.168.1.61 sport=443 dport=51578
+[1798378988.300383]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=151.29.122.89 sport=51578 dport=443 src=151.29.122.89 dst=192.168.1.61 sport=443 dport=51578
+[1798378988.321349]	    [NEW] udp      17 30 src=192.168.1.61 dst=104.18.18.203 sport=38440 dport=443 [UNREPLIED] src=104.18.18.203 dst=192.168.1.61 sport=443 dport=38440
+[1798378988.329754]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=55359 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=55359
+[1798378988.329901]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=44585 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=44585
+[1798378988.329935]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=45038 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=45038
+[1798378988.329942]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=58244 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=58244
+[1798378988.329947]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=52601 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=52601
+[1798378988.330080]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=49154 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=49154
+[1798378988.330706]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=52601 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=52601
+[1798378988.330794]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=49154 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=49154
+[1798378988.331082]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=44585 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=44585
+[1798378988.331111]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=58244 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=58244
+[1798378988.331457]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=43307 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=43307
+[1798378988.331585]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=43307 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=43307
+[1798378988.337174]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=45038 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=45038
+[1798378988.337287]	    [NEW] udp      17 29 src=192.168.1.61 dst=192.168.1.1 sport=42060 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=42060
+[1798378988.338680]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=104.18.18.203 sport=38440 dport=443 src=104.18.18.203 dst=192.168.1.61 sport=443 dport=38440
+[1798378988.344817]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=42060 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=42060
+[1798378988.344907]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=55359 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=55359
+[1798378989.279703]	    [NEW] udp      17 30 src=fe80::215:5dff:fe01:3605 dst=ff02::fb sport=5353 dport=5353 [UNREPLIED] src=ff02::fb dst=fe80::215:5dff:fe01:3605 sport=5353 dport=5353
+[1798378989.279751]	    [NEW] udp      17 30 src=10.10.2.1 dst=224.0.0.251 sport=5353 dport=5353 [UNREPLIED] src=224.0.0.251 dst=10.10.2.1 sport=5353 dport=5353
+[1798378989.279834]	    [NEW] udp      17 30 src=fe80::215:5dff:fe01:3604 dst=ff02::fb sport=5353 dport=5353 [UNREPLIED] src=ff02::fb dst=fe80::215:5dff:fe01:3604 sport=5353 dport=5353
+[1798378989.279915]	    [NEW] udp      17 30 src=192.168.1.61 dst=224.0.0.251 sport=5353 dport=5353 [UNREPLIED] src=224.0.0.251 dst=192.168.1.61 sport=5353 dport=5353
+[1798378989.280046]	    [NEW] udp      17 30 src=127.0.0.1 dst=224.0.0.251 sport=5353 dport=5353 [UNREPLIED] src=224.0.0.251 dst=127.0.0.1 sport=5353 dport=5353
+[1798378990.252388]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=37290 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=37290
+[1798378990.252611]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=40508 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=40508
+[1798378990.254850]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=55255 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=55255
+[1798378990.254861]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=39209 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=39209
+[1798378990.260263]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=40508 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=40508
+[1798378990.260400]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=37290 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=37290
+[1798378990.260480]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=55255 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=55255
+[1798378990.262442]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=39209 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=39209
+[1798378990.262651]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=50850 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=50850
+[1798378990.263112]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=50850 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=50850
+[1798378992.517654]	    [NEW] udp      17 30 src=10.10.2.10 dst=239.255.255.250 sport=34750 dport=1900 [UNREPLIED] src=239.255.255.250 dst=10.10.2.10 sport=1900 dport=34750
+[1798378992.517701]	    [NEW] udp      17 30 src=10.10.2.10 dst=10.10.2.1 sport=34750 dport=5351 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=5351 dport=34750
+[1798378992.517708]	    [NEW] udp      17 30 src=10.10.2.10 dst=10.10.2.1 sport=56938 dport=5351 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=5351 dport=56938
+[1798378992.517712]	    [NEW] udp      17 30 src=10.10.2.10 dst=10.10.2.1 sport=34750 dport=1900 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=1900 dport=34750
+[1798378996.683191]	    [NEW] udp      17 30 src=10.10.2.10 dst=151.15.72.22 sport=41641 dport=41641 [UNREPLIED] src=151.15.72.22 dst=192.168.1.61 sport=41641 dport=41641
+[1798378996.683266]	    [NEW] udp      17 30 src=10.10.2.10 dst=10.10.1.10 sport=41641 dport=41641 [UNREPLIED] src=10.10.1.10 dst=192.168.1.61 sport=41641 dport=41641
+[1798378998.642424]	[DESTROY] udp      17 src=192.168.1.39 dst=255.255.255.255 sport=17500 dport=17500 [UNREPLIED] src=255.255.255.255 dst=192.168.1.39 sport=17500 dport=17500
+[1798378998.642471]	    [NEW] udp      17 30 src=192.168.1.39 dst=255.255.255.255 sport=17500 dport=17500 [UNREPLIED] src=255.255.255.255 dst=192.168.1.39 sport=17500 dport=17500
+[1798378998.644903]	[DESTROY] udp      17 src=192.168.1.39 dst=192.168.1.255 sport=17500 dport=17500 [UNREPLIED] src=192.168.1.255 dst=192.168.1.39 sport=17500 dport=17500
+[1798378998.644930]	    [NEW] udp      17 30 src=192.168.1.39 dst=192.168.1.255 sport=17500 dport=17500 [UNREPLIED] src=192.168.1.255 dst=192.168.1.39 sport=17500 dport=17500
+[1798379003.337828]	 [UPDATE] udp      17 120 src=192.168.1.61 dst=104.18.18.203 sport=38440 dport=443 src=104.18.18.203 dst=192.168.1.61 sport=443 dport=38440 [ASSURED]
+[1798379008.074657]	    [NEW] udp      17 30 src=fe80::215:5dff:fe01:3607 dst=ff02::fb sport=5353 dport=5353 [UNREPLIED] src=ff02::fb dst=fe80::215:5dff:fe01:3607 sport=5353 dport=5353
+[1798379008.074703]	    [NEW] udp      17 30 src=10.10.2.10 dst=224.0.0.251 sport=5353 dport=5353 [UNREPLIED] src=224.0.0.251 dst=10.10.2.10 sport=5353 dport=5353
+[1798379008.312296]	 [UPDATE] udp      17 120 src=192.168.1.61 dst=151.29.122.89 sport=51578 dport=443 src=151.29.122.89 dst=192.168.1.61 sport=443 dport=51578 [ASSURED]
+[1798379009.892266]	[DESTROY] udp      17 src=192.168.1.15 dst=255.255.255.255 sport=9487 dport=9478 [UNREPLIED] src=255.255.255.255 dst=192.168.1.15 sport=9478 dport=9487
+[1798379009.892312]	    [NEW] udp      17 30 src=192.168.1.15 dst=255.255.255.255 sport=9487 dport=9478 [UNREPLIED] src=255.255.255.255 dst=192.168.1.15 sport=9478 dport=9487
+[1798379014.989182]	[DESTROY] udp      17 src=192.168.1.15 dst=255.255.255.255 sport=9999 dport=9999 [UNREPLIED] src=255.255.255.255 dst=192.168.1.15 sport=9999 dport=9999
+[1798379014.989262]	    [NEW] udp      17 30 src=192.168.1.15 dst=255.255.255.255 sport=9999 dport=9999 [UNREPLIED] src=255.255.255.255 dst=192.168.1.15 sport=9999 dport=9999
+[1798379015.028372]	[DESTROY] udp      17 src=192.168.1.39 dst=239.255.255.250 sport=53739 dport=1900 [UNREPLIED] src=239.255.255.250 dst=192.168.1.39 sport=1900 dport=53739
+[1798379015.028408]	[DESTROY] udp      17 src=10.10.2.10 dst=10.10.2.1 sport=38076 dport=1900 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=1900 dport=38076
+[1798379015.028416]	[DESTROY] udp      17 src=192.168.1.100 dst=255.255.255.255 sport=21112 dport=20002 [UNREPLIED] src=255.255.255.255 dst=192.168.1.100 sport=20002 dport=21112
+[1798379015.028422]	[DESTROY] udp      17 src=192.168.1.31 dst=255.255.255.255 sport=39943 dport=10101 [UNREPLIED] src=255.255.255.255 dst=192.168.1.31 sport=10101 dport=39943
+[1798379015.028426]	[DESTROY] udp      17 src=10.10.2.10 dst=10.10.2.1 sport=43104 dport=1900 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=1900 dport=43104
+[1798379015.029184]	[DESTROY] udp      17 src=192.168.1.31 dst=224.0.0.251 sport=5353 dport=5353 [UNREPLIED] src=224.0.0.251 dst=192.168.1.31 sport=5353 dport=5353
+[1798379015.029212]	[DESTROY] udp      17 src=10.10.2.10 dst=10.10.2.1 sport=38076 dport=5351 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=5351 dport=38076
+[1798379015.029217]	[DESTROY] udp      17 src=10.10.2.10 dst=239.255.255.250 sport=43104 dport=1900 [UNREPLIED] src=239.255.255.250 dst=10.10.2.10 sport=1900 dport=43104
+[1798379015.029221]	[DESTROY] udp      17 src=10.10.2.10 dst=239.255.255.250 sport=38076 dport=1900 [UNREPLIED] src=239.255.255.250 dst=10.10.2.10 sport=1900 dport=38076
+[1798379015.029226]	[DESTROY] udp      17 src=192.168.1.39 dst=239.255.255.250 sport=53741 dport=1900 [UNREPLIED] src=239.255.255.250 dst=192.168.1.39 sport=1900 dport=53741
+[1798379015.029238]	[DESTROY] udp      17 src=10.10.2.10 dst=10.10.2.1 sport=43009 dport=5351 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=5351 dport=43009
+[1798379015.029242]	[DESTROY] udp      17 src=192.168.1.15 dst=224.0.0.251 sport=5353 dport=5353 [UNREPLIED] src=224.0.0.251 dst=192.168.1.15 sport=5353 dport=5353
+[1798379015.029245]	[DESTROY] udp      17 src=fe80::da8c:79ff:fe60:a493 dst=ff02::fb sport=5353 dport=5353 [UNREPLIED] src=ff02::fb dst=fe80::da8c:79ff:fe60:a493 sport=5353 dport=5353
+[1798379015.029249]	[DESTROY] udp      17 src=10.10.2.10 dst=10.10.2.1 sport=43104 dport=5351 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=5351 dport=43104
+[1798379015.029252]	[DESTROY] udp      17 src=10.10.2.10 dst=10.10.2.1 sport=53198 dport=5351 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=5351 dport=53198
+[1798379018.287844]	    [NEW] udp      17 30 src=10.10.2.10 dst=10.10.2.1 sport=50599 dport=5351 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=5351 dport=50599
+[1798379018.288046]	    [NEW] udp      17 30 src=10.10.2.10 dst=10.10.2.1 sport=48407 dport=5351 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=5351 dport=48407
+[1798379018.288091]	    [NEW] udp      17 30 src=10.10.2.10 dst=10.10.2.1 sport=48407 dport=1900 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=1900 dport=48407
+[1798379018.288127]	    [NEW] udp      17 30 src=10.10.2.10 dst=239.255.255.250 sport=48407 dport=1900 [UNREPLIED] src=239.255.255.250 dst=10.10.2.10 sport=1900 dport=48407
+[1798379023.822712]	    [NEW] udp      17 30 src=10.10.2.10 dst=1.1.1.1 sport=33996 dport=53 [UNREPLIED] src=1.1.1.1 dst=192.168.1.61 sport=53 dport=33996
+[1798379023.840403]	 [UPDATE] udp      17 30 src=10.10.2.10 dst=1.1.1.1 sport=33996 dport=53 src=1.1.1.1 dst=192.168.1.61 sport=53 dport=33996
+[1798379026.784524]	    [NEW] udp      17 30 src=10.10.2.10 dst=1.1.1.1 sport=54589 dport=53 [UNREPLIED] src=1.1.1.1 dst=192.168.1.61 sport=53 dport=54589
+[1798379026.801256]	 [UPDATE] udp      17 30 src=10.10.2.10 dst=1.1.1.1 sport=54589 dport=53 src=1.1.1.1 dst=192.168.1.61 sport=53 dport=54589
+[1798379029.711771]	[DESTROY] udp      17 src=192.168.1.39 dst=255.255.255.255 sport=17500 dport=17500 [UNREPLIED] src=255.255.255.255 dst=192.168.1.39 sport=17500 dport=17500
+[1798379029.711817]	    [NEW] udp      17 30 src=192.168.1.39 dst=255.255.255.255 sport=17500 dport=17500 [UNREPLIED] src=255.255.255.255 dst=192.168.1.39 sport=17500 dport=17500
+[1798379029.714274]	[DESTROY] udp      17 src=192.168.1.39 dst=192.168.1.255 sport=17500 dport=17500 [UNREPLIED] src=192.168.1.255 dst=192.168.1.39 sport=17500 dport=17500
+[1798379029.714286]	    [NEW] udp      17 30 src=192.168.1.39 dst=192.168.1.255 sport=17500 dport=17500 [UNREPLIED] src=192.168.1.255 dst=192.168.1.39 sport=17500 dport=17500
+[1798379039.622768]	    [NEW] udp      17 30 src=10.10.2.10 dst=10.10.2.1 sport=40473 dport=5351 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=5351 dport=40473
+[1798379039.622831]	    [NEW] udp      17 30 src=10.10.2.10 dst=239.255.255.250 sport=58331 dport=1900 [UNREPLIED] src=239.255.255.250 dst=10.10.2.10 sport=1900 dport=58331
+[1798379039.622839]	    [NEW] udp      17 30 src=10.10.2.10 dst=10.10.2.1 sport=58331 dport=5351 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=5351 dport=58331
+[1798379039.622915]	    [NEW] udp      17 30 src=10.10.2.10 dst=10.10.2.1 sport=58331 dport=1900 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=1900 dport=58331
+[1798379040.212131]	    [NEW] udp      17 30 src=192.168.1.31 dst=255.255.255.255 sport=39943 dport=10101 [UNREPLIED] src=255.255.255.255 dst=192.168.1.31 sport=10101 dport=39943
+[1798379040.568757]	    [NEW] udp      17 30 src=192.168.1.100 dst=255.255.255.255 sport=21112 dport=20002 [UNREPLIED] src=255.255.255.255 dst=192.168.1.100 sport=20002 dport=21112
+[1798379041.582528]	    [NEW] udp      17 30 src=10.10.2.10 dst=1.1.1.1 sport=42267 dport=53 [UNREPLIED] src=1.1.1.1 dst=192.168.1.61 sport=53 dport=42267
+[1798379041.582583]	    [NEW] udp      17 30 src=10.10.2.10 dst=1.1.1.1 sport=51405 dport=53 [UNREPLIED] src=1.1.1.1 dst=192.168.1.61 sport=53 dport=51405
+[1798379041.600462]	 [UPDATE] udp      17 30 src=10.10.2.10 dst=1.1.1.1 sport=51405 dport=53 src=1.1.1.1 dst=192.168.1.61 sport=53 dport=51405
+[1798379041.600890]	 [UPDATE] udp      17 30 src=10.10.2.10 dst=1.1.1.1 sport=42267 dport=53 src=1.1.1.1 dst=192.168.1.61 sport=53 dport=42267
+[1798379042.070194]	    [NEW] udp      17 30 src=10.10.2.10 dst=1.1.1.1 sport=43527 dport=53 [UNREPLIED] src=1.1.1.1 dst=192.168.1.61 sport=53 dport=43527
+[1798379042.070264]	    [NEW] udp      17 30 src=10.10.2.10 dst=1.1.1.1 sport=50255 dport=53 [UNREPLIED] src=1.1.1.1 dst=192.168.1.61 sport=53 dport=50255
+[1798379042.085924]	 [UPDATE] udp      17 30 src=10.10.2.10 dst=1.1.1.1 sport=50255 dport=53 src=1.1.1.1 dst=192.168.1.61 sport=53 dport=50255
+[1798379042.088392]	 [UPDATE] udp      17 30 src=10.10.2.10 dst=1.1.1.1 sport=43527 dport=53 src=1.1.1.1 dst=192.168.1.61 sport=53 dport=43527
+[1798379054.097080]	    [NEW] udp      17 30 src=192.168.1.35 dst=224.0.0.251 sport=45958 dport=5353 [UNREPLIED] src=224.0.0.251 dst=192.168.1.35 sport=5353 dport=45958
+[1798379054.634254]	    [NEW] udp      17 30 src=10.10.2.10 dst=1.1.1.1 sport=50073 dport=53 [UNREPLIED] src=1.1.1.1 dst=192.168.1.61 sport=53 dport=50073
+[1798379054.634381]	    [NEW] udp      17 30 src=10.10.2.10 dst=1.1.1.1 sport=39593 dport=53 [UNREPLIED] src=1.1.1.1 dst=192.168.1.61 sport=53 dport=39593
+[1798379054.649463]	 [UPDATE] udp      17 30 src=10.10.2.10 dst=1.1.1.1 sport=39593 dport=53 src=1.1.1.1 dst=192.168.1.61 sport=53 dport=39593
+[1798379054.650300]	 [UPDATE] udp      17 30 src=10.10.2.10 dst=1.1.1.1 sport=50073 dport=53 src=1.1.1.1 dst=192.168.1.61 sport=53 dport=50073
+[1798379054.650705]	    [NEW] udp      17 30 src=10.10.2.10 dst=1.1.1.1 sport=36391 dport=53 [UNREPLIED] src=1.1.1.1 dst=192.168.1.61 sport=53 dport=36391
+[1798379054.672040]	    [NEW] udp      17 30 src=10.10.2.10 dst=1.1.1.1 sport=49906 dport=53 [UNREPLIED] src=1.1.1.1 dst=192.168.1.61 sport=53 dport=49906
+[1798379054.687785]	 [UPDATE] udp      17 30 src=10.10.2.10 dst=1.1.1.1 sport=49906 dport=53 src=1.1.1.1 dst=192.168.1.61 sport=53 dport=49906
+[1798379054.691933]	 [UPDATE] udp      17 30 src=10.10.2.10 dst=1.1.1.1 sport=36391 dport=53 src=1.1.1.1 dst=192.168.1.61 sport=53 dport=36391
+[1798379054.923266]	    [NEW] udp      17 30 src=10.10.2.10 dst=150.171.41.11 sport=48812 dport=443 [UNREPLIED] src=150.171.41.11 dst=192.168.1.61 sport=443 dport=48812
+[1798379054.926484]	    [NEW] udp      17 30 src=10.10.2.10 dst=1.1.1.1 sport=48366 dport=53 [UNREPLIED] src=1.1.1.1 dst=192.168.1.61 sport=53 dport=48366
+[1798379054.926606]	    [NEW] udp      17 30 src=10.10.2.10 dst=1.1.1.1 sport=33128 dport=53 [UNREPLIED] src=1.1.1.1 dst=192.168.1.61 sport=53 dport=33128
+[1798379054.947013]	 [UPDATE] udp      17 30 src=10.10.2.10 dst=1.1.1.1 sport=48366 dport=53 src=1.1.1.1 dst=192.168.1.61 sport=53 dport=48366
+[1798379054.949411]	 [UPDATE] udp      17 30 src=10.10.2.10 dst=1.1.1.1 sport=33128 dport=53 src=1.1.1.1 dst=192.168.1.61 sport=53 dport=33128
+[1798379054.950939]	    [NEW] udp      17 30 src=10.10.2.10 dst=1.1.1.1 sport=39213 dport=53 [UNREPLIED] src=1.1.1.1 dst=192.168.1.61 sport=53 dport=39213
+[1798379054.955176]	 [UPDATE] udp      17 30 src=10.10.2.10 dst=150.171.41.11 sport=48812 dport=443 src=150.171.41.11 dst=192.168.1.61 sport=443 dport=48812
+[1798379054.972613]	 [UPDATE] udp      17 30 src=10.10.2.10 dst=1.1.1.1 sport=39213 dport=53 src=1.1.1.1 dst=192.168.1.61 sport=53 dport=39213
+[1798379056.634713]	    [NEW] udp      17 30 src=10.10.2.10 dst=1.1.1.1 sport=48134 dport=53 [UNREPLIED] src=1.1.1.1 dst=192.168.1.61 sport=53 dport=48134
+[1798379056.634757]	    [NEW] udp      17 30 src=10.10.2.10 dst=1.1.1.1 sport=46354 dport=53 [UNREPLIED] src=1.1.1.1 dst=192.168.1.61 sport=53 dport=46354
+[1798379056.653881]	 [UPDATE] udp      17 30 src=10.10.2.10 dst=1.1.1.1 sport=48134 dport=53 src=1.1.1.1 dst=192.168.1.61 sport=53 dport=48134
+[1798379056.653914]	 [UPDATE] udp      17 30 src=10.10.2.10 dst=1.1.1.1 sport=46354 dport=53 src=1.1.1.1 dst=192.168.1.61 sport=53 dport=46354
+[1798379056.654605]	    [NEW] udp      17 30 src=10.10.2.10 dst=1.1.1.1 sport=48579 dport=53 [UNREPLIED] src=1.1.1.1 dst=192.168.1.61 sport=53 dport=48579
+[1798379056.671561]	 [UPDATE] udp      17 30 src=10.10.2.10 dst=1.1.1.1 sport=48579 dport=53 src=1.1.1.1 dst=192.168.1.61 sport=53 dport=48579
+[1798379060.792417]	[DESTROY] udp      17 src=192.168.1.39 dst=255.255.255.255 sport=17500 dport=17500 [UNREPLIED] src=255.255.255.255 dst=192.168.1.39 sport=17500 dport=17500
+[1798379060.792475]	    [NEW] udp      17 30 src=192.168.1.39 dst=255.255.255.255 sport=17500 dport=17500 [UNREPLIED] src=255.255.255.255 dst=192.168.1.39 sport=17500 dport=17500
+[1798379060.794818]	[DESTROY] udp      17 src=192.168.1.39 dst=192.168.1.255 sport=17500 dport=17500 [UNREPLIED] src=192.168.1.255 dst=192.168.1.39 sport=17500 dport=17500
+[1798379060.794854]	    [NEW] udp      17 30 src=192.168.1.39 dst=192.168.1.255 sport=17500 dport=17500 [UNREPLIED] src=192.168.1.255 dst=192.168.1.39 sport=17500 dport=17500
+[1798379061.313481]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=34394 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=34394
+[1798379061.313531]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=46981 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=46981
+[1798379061.313673]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=57227 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=57227
+[1798379061.313889]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=54503 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=54503
+[1798379061.313920]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=47184 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=47184
+[1798379061.320883]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=46981 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=46981
+[1798379061.321001]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=34394 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=34394
+[1798379061.321061]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=57227 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=57227
+[1798379061.321125]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=47184 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=47184
+[1798379061.322331]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=54503 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=54503
+[1798379061.336946]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=40864 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=40864
+[1798379061.336976]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=49055 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=49055
+[1798379061.336982]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=44436 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=44436
+[1798379061.336986]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=49055 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=49055
+[1798379061.337123]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=39502 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=39502
+[1798379061.337656]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=39502 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=39502
+[1798379061.337671]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=58732 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=58732
+[1798379061.344108]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=44436 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=44436
+[1798379061.344310]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=40864 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=40864
+[1798379061.345348]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=58732 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=58732
+[1798379061.532019]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=37669 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=37669
+[1798379061.532052]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=49516 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=49516
+[1798379061.532056]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=59024 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=59024
+[1798379061.532143]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=46834 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=46834
+[1798379061.532210]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=38747 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=38747
+[1798379061.532344]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=51728 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=51728
+[1798379061.539387]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=59024 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=59024
+[1798379061.539619]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=40105 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=40105
+[1798379061.539651]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=38747 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=38747
+[1798379061.539707]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=51728 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=51728
+[1798379061.540010]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=46834 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=46834
+[1798379061.540273]	 [UPDATE] udp      17 29 src=127.0.0.1 dst=127.0.0.53 sport=49516 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=49516
+[1798379061.540436]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=58882 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=58882
+[1798379061.546841]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=40105 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=40105
+[1798379061.546957]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=37669 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=37669
+[1798379061.547359]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=58882 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=58882
+[1798379061.821914]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=33855 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=33855
+[1798379061.821936]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=35167 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=35167
+[1798379061.821940]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=46436 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=46436
+[1798379061.821944]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=37740 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=37740
+[1798379061.821947]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=43495 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=43495
+[1798379061.823405]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=56593 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=56593
+[1798379061.823416]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=44913 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=44913
+[1798379061.823419]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=54179 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=54179
+[1798379061.823423]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=45620 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=45620
+[1798379061.823426]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=37443 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=37443
+[1798379061.823429]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=34030 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=34030
+[1798379061.823432]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=50202 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=50202
+[1798379061.823435]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=56806 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=56806
+[1798379061.823438]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=45458 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=45458
+[1798379061.823441]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=42494 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=42494
+[1798379061.823446]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=57738 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=57738
+[1798379061.823449]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=40987 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=40987
+[1798379061.823452]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=60178 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=60178
+[1798379061.823455]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=49865 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=49865
+[1798379061.823458]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=38316 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=38316
+[1798379061.823461]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=60635 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=60635
+[1798379061.823464]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=55350 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=55350
+[1798379061.823469]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=59027 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=59027
+[1798379061.823472]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=45703 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=45703
+[1798379061.823474]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=59585 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=59585
+[1798379061.823477]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=56267 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=56267
+[1798379061.823480]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=39790 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=39790
+[1798379061.823639]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=36620 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=36620
+[1798379061.823811]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=50075 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=50075
+[1798379061.823840]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=34484 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=34484
+[1798379061.825642]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=55768 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=55768
+[1798379061.825655]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=40711 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=40711
+[1798379061.829606]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=35167 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=35167
+[1798379061.829814]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=59405 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=59405
+[1798379061.829924]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=56593 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=56593
+[1798379061.830102]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=56683 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=56683
+[1798379061.830581]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=45620 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=45620
+[1798379061.830757]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=40711 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=40711
+[1798379061.830974]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=43495 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=43495
+[1798379061.831002]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=54179 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=54179
+[1798379061.831007]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=56806 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=56806
+[1798379061.831071]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=34030 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=34030
+[1798379061.831131]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=55768 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=55768
+[1798379061.831674]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=44913 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=44913
+[1798379061.831701]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=42494 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=42494
+[1798379061.831863]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=49865 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=49865
+[1798379061.831891]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=38316 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=38316
+[1798379061.832116]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=50202 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=50202
+[1798379061.832451]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=45716 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=45716
+[1798379061.832463]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=55350 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=55350
+[1798379061.832617]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=59027 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=59027
+[1798379061.832716]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=60178 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=60178
+[1798379061.833290]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=37443 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=37443
+[1798379061.833299]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=59585 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=59585
+[1798379061.834139]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=45703 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=45703
+[1798379061.834168]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=60635 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=60635
+[1798379061.834173]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=39790 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=39790
+[1798379061.834177]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=50075 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=50075
+[1798379061.834184]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=60180 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=60180
+[1798379061.834191]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=36620 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=36620
+[1798379061.834223]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=40987 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=40987
+[1798379061.835291]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=34484 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=34484
+[1798379061.836758]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=59405 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=59405
+[1798379061.836769]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=33855 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=33855
+[1798379061.836773]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=37740 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=37740
+[1798379061.837891]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=56683 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=56683
+[1798379061.841008]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=60180 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=60180
+[1798379061.841265]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=56267 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=56267
+[1798379061.841280]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=46436 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=46436
+[1798379061.853961]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=45716 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=45716
+[1798379061.854067]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=45458 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=45458
+[1798379061.854166]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=57738 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=57738
+[1798379062.160773]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=48789 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=48789
+[1798379062.161054]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=59983 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=59983
+[1798379062.161062]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=57014 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=57014
+[1798379062.161065]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=60595 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=60595
+[1798379062.161069]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=51091 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=51091
+[1798379062.161072]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=35264 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=35264
+[1798379062.168348]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=57014 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=57014
+[1798379062.168399]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=60595 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=60595
+[1798379062.168518]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=49049 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=49049
+[1798379062.168632]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=51091 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=51091
+[1798379062.168708]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=59983 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=59983
+[1798379062.173213]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=41141 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=41141
+[1798379062.173283]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=35405 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=35405
+[1798379062.173291]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=35985 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=35985
+[1798379062.173295]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=50619 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=50619
+[1798379062.173597]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=53058 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=53058
+[1798379062.173626]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=50411 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=50411
+[1798379062.173631]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=59565 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=59565
+[1798379062.174004]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=33222 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=33222
+[1798379062.174079]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=58969 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=58969
+[1798379062.174086]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=42839 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=42839
+[1798379062.174129]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=37555 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=37555
+[1798379062.174604]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=42604 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=42604
+[1798379062.174633]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=52741 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=52741
+[1798379062.174638]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=45049 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=45049
+[1798379062.175986]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=49049 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=49049
+[1798379062.176076]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=48789 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=48789
+[1798379062.180311]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=35985 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=35985
+[1798379062.180488]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=45594 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=45594
+[1798379062.181931]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=42604 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=42604
+[1798379062.182247]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=50619 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=50619
+[1798379062.182258]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=42839 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=42839
+[1798379062.182262]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=35264 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=35264
+[1798379062.182265]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=45049 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=45049
+[1798379062.182268]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=37555 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=37555
+[1798379062.182786]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=52741 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=52741
+[1798379062.182816]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=58969 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=58969
+[1798379062.183001]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=36605 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=36605
+[1798379062.183310]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=50411 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=50411
+[1798379062.183448]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=35405 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=35405
+[1798379062.183587]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=53058 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=53058
+[1798379062.187306]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=45594 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=45594
+[1798379062.187385]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=41141 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=41141
+[1798379062.187597]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=33222 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=33222
+[1798379062.192969]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=59565 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=59565
+[1798379062.204248]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=36605 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=36605
+[1798379062.680286]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=41470 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=41470
+[1798379062.680309]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=34847 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=34847
+[1798379062.680396]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=53675 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=53675
+[1798379062.680672]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=55521 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=55521
+[1798379062.680869]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=34846 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=34846
+[1798379062.681013]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=59153 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=59153
+[1798379062.686222]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=53675 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=53675
+[1798379062.686439]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=45648 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=45648
+[1798379062.687913]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=55521 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=55521
+[1798379062.688088]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=34847 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=34847
+[1798379062.688115]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=34846 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=34846
+[1798379062.689026]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=59153 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=59153
+[1798379062.689152]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=54274 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=54274
+[1798379062.689578]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=54274 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=54274
+[1798379062.693274]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=45648 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=45648
+[1798379062.693393]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=41470 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=41470
+[1798379063.138944]	    [NEW] udp      17 30 src=10.10.2.10 dst=10.10.2.1 sport=34652 dport=5351 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=5351 dport=34652
+[1798379063.138981]	    [NEW] udp      17 30 src=10.10.2.10 dst=10.10.2.1 sport=34652 dport=1900 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=1900 dport=34652
+[1798379063.138986]	    [NEW] udp      17 30 src=10.10.2.10 dst=10.10.2.1 sport=37957 dport=5351 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=5351 dport=37957
+[1798379063.138990]	    [NEW] udp      17 30 src=10.10.2.10 dst=239.255.255.250 sport=34652 dport=1900 [UNREPLIED] src=239.255.255.250 dst=10.10.2.10 sport=1900 dport=34652
+[1798379063.351765]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=38955 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=38955
+[1798379063.351867]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=38141 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=38141
+[1798379063.352086]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=47681 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=47681
+[1798379063.352221]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=38141 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=38141
+[1798379063.352388]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=54499 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=54499
+[1798379063.353146]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=54499 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=54499
+[1798379063.359226]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=47681 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=47681
+[1798379063.359376]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=38955 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=38955
+[1798379064.180353]	[DESTROY] udp      17 src=10.10.2.10 dst=239.255.255.250 sport=48407 dport=1900 [UNREPLIED] src=239.255.255.250 dst=10.10.2.10 sport=1900 dport=48407
+[1798379064.180381]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=37666 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=37666
+[1798379064.180477]	[DESTROY] udp      17 src=fe80::215:5dff:fe01:3604 dst=ff02::fb sport=5353 dport=5353 [UNREPLIED] src=ff02::fb dst=fe80::215:5dff:fe01:3604 sport=5353 dport=5353
+[1798379064.180489]	[DESTROY] udp      17 src=192.168.1.15 dst=255.255.255.255 sport=9487 dport=9478 [UNREPLIED] src=255.255.255.255 dst=192.168.1.15 sport=9478 dport=9487
+[1798379064.180494]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=33741 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=33741
+[1798379064.180498]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=46959 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=46959
+[1798379064.180502]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=44314 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=44314
+[1798379064.180506]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=35584 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=35584
+[1798379064.180509]	[DESTROY] udp      17 src=10.10.2.10 dst=1.1.1.1 sport=54589 dport=53 src=1.1.1.1 dst=192.168.1.61 sport=53 dport=54589
+[1798379064.180513]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=52601 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=52601
+[1798379064.180517]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=44585 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=44585
+[1798379064.180521]	[DESTROY] udp      17 src=fe80::215:5dff:fe01:3605 dst=ff02::fb sport=5353 dport=5353 [UNREPLIED] src=ff02::fb dst=fe80::215:5dff:fe01:3605 sport=5353 dport=5353
+[1798379064.180525]	[DESTROY] udp      17 src=10.10.2.10 dst=10.10.2.1 sport=56938 dport=5351 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=5351 dport=56938
+[1798379064.180583]	[DESTROY] udp      17 src=10.10.2.10 dst=10.10.2.1 sport=34750 dport=1900 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=1900 dport=34750
+[1798379064.180616]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=49963 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=49963
+[1798379064.180663]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=55359 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=55359
+[1798379064.180695]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=42060 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=42060
+[1798379064.180702]	[DESTROY] udp      17 src=192.168.1.61 dst=224.0.0.251 sport=5353 dport=5353 [UNREPLIED] src=224.0.0.251 dst=192.168.1.61 sport=5353 dport=5353
+[1798379064.180708]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=41709 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=41709
+[1798379064.180768]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=44276 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=44276
+[1798379064.180782]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=42600 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=42600
+[1798379064.180826]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=43307 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=43307
+[1798379064.180924]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=53734 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=53734
+[1798379064.180957]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=47397 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=47397
+[1798379064.182307]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=48029 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=48029
+[1798379064.182339]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=39209 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=39209
+[1798379064.182344]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=40508 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=40508
+[1798379064.182348]	[DESTROY] udp      17 src=10.10.2.10 dst=224.0.0.251 sport=5353 dport=5353 [UNREPLIED] src=224.0.0.251 dst=10.10.2.10 sport=5353 dport=5353
+[1798379064.182353]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=41228 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=41228
+[1798379064.182356]	[DESTROY] udp      17 src=10.10.2.10 dst=10.10.2.1 sport=48407 dport=5351 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=5351 dport=48407
+[1798379064.182359]	[DESTROY] udp      17 src=10.10.2.10 dst=10.10.2.1 sport=34750 dport=5351 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=5351 dport=34750
+[1798379064.182776]	[DESTROY] udp      17 src=10.10.2.10 dst=10.10.2.1 sport=50599 dport=5351 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=5351 dport=50599
+[1798379064.182805]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=45038 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=45038
+[1798379064.182811]	[DESTROY] udp      17 src=10.10.2.10 dst=10.10.2.1 sport=48407 dport=1900 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=1900 dport=48407
+[1798379064.182814]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=49154 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=49154
+[1798379064.182819]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=55255 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=55255
+[1798379064.182822]	[DESTROY] udp      17 src=10.10.2.10 dst=239.255.255.250 sport=34750 dport=1900 [UNREPLIED] src=239.255.255.250 dst=10.10.2.10 sport=1900 dport=34750
+[1798379064.182825]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=58244 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=58244
+[1798379064.182828]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=56921 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=56921
+[1798379064.182831]	[DESTROY] udp      17 src=10.10.2.10 dst=1.1.1.1 sport=33996 dport=53 src=1.1.1.1 dst=192.168.1.61 sport=53 dport=33996
+[1798379064.182834]	[DESTROY] udp      17 src=fe80::215:5dff:fe01:3607 dst=ff02::fb sport=5353 dport=5353 [UNREPLIED] src=ff02::fb dst=fe80::215:5dff:fe01:3607 sport=5353 dport=5353
+[1798379064.182837]	[DESTROY] udp      17 src=10.10.2.1 dst=224.0.0.251 sport=5353 dport=5353 [UNREPLIED] src=224.0.0.251 dst=10.10.2.1 sport=5353 dport=5353
+[1798379064.182841]	[DESTROY] udp      17 src=192.168.1.15 dst=255.255.255.255 sport=9999 dport=9999 [UNREPLIED] src=255.255.255.255 dst=192.168.1.15 sport=9999 dport=9999
+[1798379064.182844]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=50850 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=50850
+[1798379064.182847]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=37290 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=37290
+[1798379064.182851]	[DESTROY] udp      17 src=127.0.0.1 dst=224.0.0.251 sport=5353 dport=5353 [UNREPLIED] src=224.0.0.251 dst=127.0.0.1 sport=5353 dport=5353
+[1798379065.375001]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=37040 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=37040
+[1798379065.375024]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=36291 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=36291
+[1798379065.375583]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=50439 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=50439
+[1798379065.375691]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=57523 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=57523
+[1798379065.376258]	    [NEW] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=47821 dport=53 [UNREPLIED] src=127.0.0.53 dst=127.0.0.1 sport=53 dport=47821
+[1798379065.376269]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=60063 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=60063
+[1798379065.377047]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=57523 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=57523
+[1798379065.377075]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=47821 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=47821
+[1798379065.377080]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=36291 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=36291
+[1798379065.383333]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=50439 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=50439
+[1798379065.383535]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=57005 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=57005
+[1798379065.390921]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=57005 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=57005
+[1798379065.391004]	 [UPDATE] udp      17 30 src=127.0.0.1 dst=127.0.0.53 sport=37040 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=37040
+[1798379065.398002]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=60063 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=60063
+[1798379065.398187]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=50939 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=50939
+[1798379065.398686]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=50939 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=50939
+[1798379069.890174]	    [NEW] udp      17 30 src=192.168.1.15 dst=255.255.255.255 sport=9487 dport=9478 [UNREPLIED] src=255.255.255.255 dst=192.168.1.15 sport=9478 dport=9487
+[1798379070.072269]	    [NEW] udp      17 30 src=10.10.2.10 dst=1.1.1.1 sport=45160 dport=53 [UNREPLIED] src=1.1.1.1 dst=192.168.1.61 sport=53 dport=45160
+[1798379070.072401]	    [NEW] udp      17 30 src=10.10.2.10 dst=1.1.1.1 sport=42841 dport=53 [UNREPLIED] src=1.1.1.1 dst=192.168.1.61 sport=53 dport=42841
+[1798379070.072610]	    [NEW] udp      17 30 src=10.10.2.10 dst=1.1.1.1 sport=40118 dport=53 [UNREPLIED] src=1.1.1.1 dst=192.168.1.61 sport=53 dport=40118
+[1798379070.072807]	    [NEW] udp      17 30 src=10.10.2.10 dst=1.1.1.1 sport=42502 dport=53 [UNREPLIED] src=1.1.1.1 dst=192.168.1.61 sport=53 dport=42502
+[1798379070.083049]	    [NEW] udp      17 30 src=10.10.2.10 dst=1.1.1.1 sport=36922 dport=53 [UNREPLIED] src=1.1.1.1 dst=192.168.1.61 sport=53 dport=36922
+[1798379070.083281]	    [NEW] udp      17 30 src=10.10.2.10 dst=1.1.1.1 sport=57156 dport=53 [UNREPLIED] src=1.1.1.1 dst=192.168.1.61 sport=53 dport=57156
+[1798379070.088343]	 [UPDATE] udp      17 30 src=10.10.2.10 dst=1.1.1.1 sport=42502 dport=53 src=1.1.1.1 dst=192.168.1.61 sport=53 dport=42502
+[1798379070.089409]	 [UPDATE] udp      17 30 src=10.10.2.10 dst=1.1.1.1 sport=45160 dport=53 src=1.1.1.1 dst=192.168.1.61 sport=53 dport=45160
+[1798379070.091695]	 [UPDATE] udp      17 30 src=10.10.2.10 dst=1.1.1.1 sport=40118 dport=53 src=1.1.1.1 dst=192.168.1.61 sport=53 dport=40118
+[1798379070.091728]	 [UPDATE] udp      17 30 src=10.10.2.10 dst=1.1.1.1 sport=42841 dport=53 src=1.1.1.1 dst=192.168.1.61 sport=53 dport=42841
+[1798379070.100842]	 [UPDATE] udp      17 30 src=10.10.2.10 dst=1.1.1.1 sport=36922 dport=53 src=1.1.1.1 dst=192.168.1.61 sport=53 dport=36922
+[1798379070.101304]	 [UPDATE] udp      17 30 src=10.10.2.10 dst=1.1.1.1 sport=57156 dport=53 src=1.1.1.1 dst=192.168.1.61 sport=53 dport=57156
+[1798379070.174843]	    [NEW] udp      17 30 src=192.168.1.39 dst=239.255.255.250 sport=52333 dport=1900 [UNREPLIED] src=239.255.255.250 dst=192.168.1.39 sport=1900 dport=52333
+[1798379071.384604]	    [NEW] udp      17 30 src=192.168.1.15 dst=224.0.0.251 sport=5353 dport=5353 [UNREPLIED] src=224.0.0.251 dst=192.168.1.15 sport=5353 dport=5353
+[1798379071.384651]	    [NEW] udp      17 30 src=fe80::da8c:79ff:fe60:a493 dst=ff02::fb sport=5353 dport=5353 [UNREPLIED] src=ff02::fb dst=fe80::da8c:79ff:fe60:a493 sport=5353 dport=5353
+[1798379074.974701]	    [NEW] udp      17 30 src=192.168.1.15 dst=255.255.255.255 sport=9999 dport=9999 [UNREPLIED] src=255.255.255.255 dst=192.168.1.15 sport=9999 dport=9999
+[1798379080.291475]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=43033 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=43033
+[1798379080.298693]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=43033 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=43033
+[1798379081.109260]	    [NEW] udp      17 30 src=fe80::82e:2885:9377:4cdd dst=ff02::fb sport=5353 dport=5353 [UNREPLIED] src=ff02::fb dst=fe80::82e:2885:9377:4cdd sport=5353 dport=5353
+[1798379081.109314]	    [NEW] udp      17 30 src=192.168.1.49 dst=224.0.0.251 sport=5353 dport=5353 [UNREPLIED] src=224.0.0.251 dst=192.168.1.49 sport=5353 dport=5353
+[1798379081.364355]	    [NEW] udp      17 30 src=192.168.1.39 dst=239.255.255.250 sport=52335 dport=1900 [UNREPLIED] src=239.255.255.250 dst=192.168.1.39 sport=1900 dport=52335
+[1798379088.163104]	    [NEW] udp      17 30 src=10.10.2.10 dst=10.10.2.1 sport=38443 dport=5351 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=5351 dport=38443
+[1798379088.163146]	    [NEW] udp      17 30 src=10.10.2.10 dst=10.10.2.1 sport=41345 dport=5351 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=5351 dport=41345
+[1798379088.163152]	    [NEW] udp      17 30 src=10.10.2.10 dst=239.255.255.250 sport=38443 dport=1900 [UNREPLIED] src=239.255.255.250 dst=10.10.2.10 sport=1900 dport=38443
+[1798379088.163156]	    [NEW] udp      17 30 src=10.10.2.10 dst=10.10.2.1 sport=38443 dport=1900 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=1900 dport=38443
+[1798379091.880724]	[DESTROY] udp      17 src=192.168.1.39 dst=255.255.255.255 sport=17500 dport=17500 [UNREPLIED] src=255.255.255.255 dst=192.168.1.39 sport=17500 dport=17500
+[1798379091.880776]	    [NEW] udp      17 30 src=192.168.1.39 dst=255.255.255.255 sport=17500 dport=17500 [UNREPLIED] src=255.255.255.255 dst=192.168.1.39 sport=17500 dport=17500
+[1798379091.883200]	[DESTROY] udp      17 src=192.168.1.39 dst=192.168.1.255 sport=17500 dport=17500 [UNREPLIED] src=192.168.1.255 dst=192.168.1.39 sport=17500 dport=17500
+[1798379091.883242]	    [NEW] udp      17 30 src=192.168.1.39 dst=192.168.1.255 sport=17500 dport=17500 [UNREPLIED] src=192.168.1.255 dst=192.168.1.39 sport=17500 dport=17500
+[1798379094.303887]	    [NEW] udp      17 30 src=10.10.2.10 dst=1.1.1.1 sport=58994 dport=53 [UNREPLIED] src=1.1.1.1 dst=192.168.1.61 sport=53 dport=58994
+[1798379094.322449]	 [UPDATE] udp      17 30 src=10.10.2.10 dst=1.1.1.1 sport=58994 dport=53 src=1.1.1.1 dst=192.168.1.61 sport=53 dport=58994
+[1798379100.210971]	[DESTROY] udp      17 src=192.168.1.31 dst=255.255.255.255 sport=39943 dport=10101 [UNREPLIED] src=255.255.255.255 dst=192.168.1.31 sport=10101 dport=39943
+[1798379100.211015]	    [NEW] udp      17 30 src=192.168.1.31 dst=255.255.255.255 sport=39943 dport=10101 [UNREPLIED] src=255.255.255.255 dst=192.168.1.31 sport=10101 dport=39943
+[1798379102.079163]	[DESTROY] udp      17 src=192.168.1.100 dst=255.255.255.255 sport=21112 dport=20002 [UNREPLIED] src=255.255.255.255 dst=192.168.1.100 sport=20002 dport=21112
+[1798379102.079202]	    [NEW] udp      17 30 src=192.168.1.100 dst=255.255.255.255 sport=21112 dport=20002 [UNREPLIED] src=255.255.255.255 dst=192.168.1.100 sport=20002 dport=21112
+[1798379102.175131]	    [NEW] udp      17 30 src=192.168.1.31 dst=224.0.0.251 sport=5353 dport=5353 [UNREPLIED] src=224.0.0.251 dst=192.168.1.31 sport=5353 dport=5353
+[1798379107.478906]	    [NEW] udp      17 30 src=fe80::a0be:82ff:fe26:cd53 dst=ff02::fb sport=5353 dport=5353 [UNREPLIED] src=ff02::fb dst=fe80::a0be:82ff:fe26:cd53 sport=5353 dport=5353
+[1798379107.479264]	    [NEW] udp      17 30 src=192.168.1.103 dst=224.0.0.251 sport=5353 dport=5353 [UNREPLIED] src=224.0.0.251 dst=192.168.1.103 sport=5353 dport=5353
+[1798379108.796465]	    [NEW] udp      17 30 src=10.10.2.10 dst=10.10.2.1 sport=50935 dport=1900 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=1900 dport=50935
+[1798379108.796508]	    [NEW] udp      17 30 src=10.10.2.10 dst=10.10.2.1 sport=46778 dport=5351 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=5351 dport=46778
+[1798379108.796514]	    [NEW] udp      17 30 src=10.10.2.10 dst=10.10.2.1 sport=50935 dport=5351 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=5351 dport=50935
+[1798379108.796518]	    [NEW] udp      17 30 src=10.10.2.10 dst=239.255.255.250 sport=50935 dport=1900 [UNREPLIED] src=239.255.255.250 dst=10.10.2.10 sport=1900 dport=50935
+[1798379122.950433]	[DESTROY] udp      17 src=192.168.1.39 dst=255.255.255.255 sport=17500 dport=17500 [UNREPLIED] src=255.255.255.255 dst=192.168.1.39 sport=17500 dport=17500
+[1798379122.950478]	    [NEW] udp      17 30 src=192.168.1.39 dst=255.255.255.255 sport=17500 dport=17500 [UNREPLIED] src=255.255.255.255 dst=192.168.1.39 sport=17500 dport=17500
+[1798379122.953780]	[DESTROY] udp      17 src=192.168.1.39 dst=192.168.1.255 sport=17500 dport=17500 [UNREPLIED] src=192.168.1.255 dst=192.168.1.39 sport=17500 dport=17500
+[1798379122.953812]	    [NEW] udp      17 30 src=192.168.1.39 dst=192.168.1.255 sport=17500 dport=17500 [UNREPLIED] src=192.168.1.255 dst=192.168.1.39 sport=17500 dport=17500
+[1798379125.620340]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=49516 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=49516
+[1798379125.620393]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=56683 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=56683
+[1798379125.620402]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=44436 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=44436
+[1798379125.620407]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=59153 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=59153
+[1798379125.620414]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=33855 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=33855
+[1798379125.620419]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=55350 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=55350
+[1798379125.620423]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=34484 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=34484
+[1798379125.620427]	[DESTROY] udp      17 src=10.10.2.10 dst=1.1.1.1 sport=42502 dport=53 src=1.1.1.1 dst=192.168.1.61 sport=53 dport=42502
+[1798379125.620431]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=45716 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=45716
+[1798379125.620435]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=36620 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=36620
+[1798379125.620442]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=58882 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=58882
+[1798379125.620447]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=60063 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=60063
+[1798379125.620451]	[DESTROY] udp      17 src=10.10.2.10 dst=10.10.2.1 sport=41345 dport=5351 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=5351 dport=41345
+[1798379125.620456]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=38955 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=38955
+[1798379125.620460]	[DESTROY] udp      17 src=192.168.1.15 dst=255.255.255.255 sport=9487 dport=9478 [UNREPLIED] src=255.255.255.255 dst=192.168.1.15 sport=9478 dport=9487
+[1798379125.620464]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=47184 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=47184
+[1798379125.620469]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=56806 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=56806
+[1798379125.620473]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=60178 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=60178
+[1798379125.620478]	[DESTROY] udp      17 src=10.10.2.10 dst=1.1.1.1 sport=51405 dport=53 src=1.1.1.1 dst=192.168.1.61 sport=53 dport=51405
+[1798379125.620483]	[DESTROY] udp      17 src=10.10.2.10 dst=1.1.1.1 sport=50073 dport=53 src=1.1.1.1 dst=192.168.1.61 sport=53 dport=50073
+[1798379125.620488]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=58732 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=58732
+[1798379125.620491]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=59405 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=59405
+[1798379125.620494]	[DESTROY] udp      17 src=10.10.2.10 dst=1.1.1.1 sport=36922 dport=53 src=1.1.1.1 dst=192.168.1.61 sport=53 dport=36922
+[1798379125.620497]	[DESTROY] udp      17 src=10.10.2.10 dst=1.1.1.1 sport=48366 dport=53 src=1.1.1.1 dst=192.168.1.61 sport=53 dport=48366
+[1798379125.620500]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=57227 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=57227
+[1798379125.620503]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=55768 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=55768
+[1798379125.620507]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=59565 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=59565
+[1798379125.620510]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=45594 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=45594
+[1798379125.620515]	[DESTROY] udp      17 src=10.10.2.10 dst=1.1.1.1 sport=58994 dport=53 src=1.1.1.1 dst=192.168.1.61 sport=53 dport=58994
+[1798379125.620519]	[DESTROY] udp      17 src=10.10.2.10 dst=10.10.2.1 sport=34652 dport=1900 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=1900 dport=34652
+[1798379125.620522]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=50075 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=50075
+[1798379125.620536]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=39790 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=39790
+[1798379125.620539]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=42604 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=42604
+[1798379125.620542]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=35985 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=35985
+[1798379125.620545]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=54179 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=54179
+[1798379125.620556]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=37443 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=37443
+[1798379125.620559]	[DESTROY] udp      17 src=192.168.1.35 dst=224.0.0.251 sport=45958 dport=5353 [UNREPLIED] src=224.0.0.251 dst=192.168.1.35 sport=5353 dport=45958
+[1798379125.620562]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=42839 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=42839
+[1798379125.620595]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=34394 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=34394
+[1798379125.620601]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=57523 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=57523
+[1798379125.620604]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=59024 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=59024
+[1798379125.620607]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=56267 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=56267
+[1798379125.620610]	[DESTROY] udp      17 src=192.168.1.49 dst=224.0.0.251 sport=5353 dport=5353 [UNREPLIED] src=224.0.0.251 dst=192.168.1.49 sport=5353 dport=5353
+[1798379125.620613]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=59585 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=59585
+[1798379125.620616]	[DESTROY] udp      17 src=10.10.2.10 dst=1.1.1.1 sport=57156 dport=53 src=1.1.1.1 dst=192.168.1.61 sport=53 dport=57156
+[1798379125.620619]	[DESTROY] udp      17 src=10.10.2.10 dst=1.1.1.1 sport=40118 dport=53 src=1.1.1.1 dst=192.168.1.61 sport=53 dport=40118
+[1798379125.620624]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=51728 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=51728
+[1798379125.620635]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=46981 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=46981
+[1798379125.620658]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=59983 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=59983
+[1798379125.620663]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=41141 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=41141
+[1798379125.620666]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=55521 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=55521
+[1798379125.620669]	[DESTROY] udp      17 src=10.10.2.10 dst=1.1.1.1 sport=45160 dport=53 src=1.1.1.1 dst=192.168.1.61 sport=53 dport=45160
+[1798379125.620684]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=50439 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=50439
+[1798379125.620688]	[DESTROY] udp      17 src=10.10.2.10 dst=10.10.2.1 sport=34652 dport=5351 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=5351 dport=34652
+[1798379125.620693]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=33222 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=33222
+[1798379125.620709]	[DESTROY] udp      17 src=10.10.2.10 dst=1.1.1.1 sport=46354 dport=53 src=1.1.1.1 dst=192.168.1.61 sport=53 dport=46354
+[1798379125.620715]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=53058 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=53058
+[1798379125.622312]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=50411 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=50411
+[1798379125.622345]	[DESTROY] udp      17 src=192.168.1.39 dst=239.255.255.250 sport=52335 dport=1900 [UNREPLIED] src=239.255.255.250 dst=192.168.1.39 sport=1900 dport=52335
+[1798379125.622354]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=50202 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=50202
+[1798379125.622360]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=34030 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=34030
+[1798379125.622364]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=53675 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=53675
+[1798379125.622369]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=37040 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=37040
+[1798379125.622373]	[DESTROY] udp      17 src=10.10.2.10 dst=1.1.1.1 sport=39593 dport=53 src=1.1.1.1 dst=192.168.1.61 sport=53 dport=39593
+[1798379125.622377]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=60635 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=60635
+[1798379125.622391]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=45703 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=45703
+[1798379125.622396]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=45648 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=45648
+[1798379125.622399]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=35264 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=35264
+[1798379125.622464]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=38316 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=38316
+[1798379125.622478]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=54274 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=54274
+[1798379125.622485]	[DESTROY] udp      17 src=10.10.2.10 dst=1.1.1.1 sport=48579 dport=53 src=1.1.1.1 dst=192.168.1.61 sport=53 dport=48579
+[1798379125.622489]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=38747 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=38747
+[1798379125.622504]	[DESTROY] udp      17 src=10.10.2.10 dst=1.1.1.1 sport=49906 dport=53 src=1.1.1.1 dst=192.168.1.61 sport=53 dport=49906
+[1798379125.622508]	[DESTROY] udp      17 src=10.10.2.10 dst=1.1.1.1 sport=39213 dport=53 src=1.1.1.1 dst=192.168.1.61 sport=53 dport=39213
+[1798379125.622523]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=58969 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=58969
+[1798379125.622528]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=35167 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=35167
+[1798379125.622532]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=43495 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=43495
+[1798379125.622536]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=37555 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=37555
+[1798379125.622539]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=54503 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=54503
+[1798379125.622544]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=40105 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=40105
+[1798379125.622547]	[DESTROY] udp      17 src=10.10.2.10 dst=1.1.1.1 sport=33128 dport=53 src=1.1.1.1 dst=192.168.1.61 sport=53 dport=33128
+[1798379125.622551]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=49865 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=49865
+[1798379125.622555]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=50939 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=50939
+[1798379125.622568]	[DESTROY] udp      17 src=10.10.2.10 dst=10.10.2.1 sport=40473 dport=5351 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=5351 dport=40473
+[1798379125.622572]	[DESTROY] udp      17 src=192.168.1.61 dst=104.18.18.203 sport=38440 dport=443 src=104.18.18.203 dst=192.168.1.61 sport=443 dport=38440 [ASSURED]
+[1798379125.622586]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=48789 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=48789
+[1798379125.622933]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=59027 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=59027
+[1798379125.622959]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=40711 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=40711
+[1798379125.622964]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=37740 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=37740
+[1798379125.622968]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=47821 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=47821
+[1798379125.622971]	[DESTROY] udp      17 src=10.10.2.10 dst=1.1.1.1 sport=50255 dport=53 src=1.1.1.1 dst=192.168.1.61 sport=53 dport=50255
+[1798379125.622974]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=38141 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=38141
+[1798379125.622977]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=42494 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=42494
+[1798379125.622980]	[DESTROY] udp      17 src=10.10.2.10 dst=150.171.41.11 sport=48812 dport=443 src=150.171.41.11 dst=192.168.1.61 sport=443 dport=48812
+[1798379125.622983]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=57738 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=57738
+[1798379125.622986]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=60595 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=60595
+[1798379125.622988]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=46834 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=46834
+[1798379125.622993]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=54499 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=54499
+[1798379125.622996]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=34846 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=34846
+[1798379125.622999]	[DESTROY] udp      17 src=10.10.2.10 dst=1.1.1.1 sport=48134 dport=53 src=1.1.1.1 dst=192.168.1.61 sport=53 dport=48134
+[1798379125.623002]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=60180 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=60180
+[1798379125.623005]	[DESTROY] udp      17 src=10.10.2.10 dst=239.255.255.250 sport=38443 dport=1900 [UNREPLIED] src=239.255.255.250 dst=10.10.2.10 sport=1900 dport=38443
+[1798379125.623008]	[DESTROY] udp      17 src=10.10.2.10 dst=10.10.2.1 sport=58331 dport=5351 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=5351 dport=58331
+[1798379125.623011]	[DESTROY] udp      17 src=10.10.2.10 dst=10.10.2.1 sport=58331 dport=1900 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=1900 dport=58331
+[1798379125.623014]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=44913 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=44913
+[1798379125.623019]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=49055 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=49055
+[1798379125.623022]	[DESTROY] udp      17 src=10.10.2.10 dst=239.255.255.250 sport=58331 dport=1900 [UNREPLIED] src=239.255.255.250 dst=10.10.2.10 sport=1900 dport=58331
+[1798379125.623025]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=50619 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=50619
+[1798379125.623028]	[DESTROY] udp      17 src=10.10.2.10 dst=10.10.2.1 sport=37957 dport=5351 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=5351 dport=37957
+[1798379125.623032]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=49049 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=49049
+[1798379125.623035]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=41470 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=41470
+[1798379125.623038]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=34847 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=34847
+[1798379125.623041]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=57005 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=57005
+[1798379125.623044]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=40864 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=40864
+[1798379125.623068]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=35405 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=35405
+[1798379125.623095]	[DESTROY] udp      17 src=10.10.2.10 dst=239.255.255.250 sport=34652 dport=1900 [UNREPLIED] src=239.255.255.250 dst=10.10.2.10 sport=1900 dport=34652
+[1798379125.623100]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=56593 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=56593
+[1798379125.624881]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=36291 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=36291
+[1798379125.624898]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=47681 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=47681
+[1798379125.624905]	[DESTROY] udp      17 src=10.10.2.10 dst=1.1.1.1 sport=36391 dport=53 src=1.1.1.1 dst=192.168.1.61 sport=53 dport=36391
+[1798379125.624910]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=51091 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=51091
+[1798379125.624915]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=39502 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=39502
+[1798379125.624920]	[DESTROY] udp      17 src=192.168.1.39 dst=239.255.255.250 sport=52333 dport=1900 [UNREPLIED] src=239.255.255.250 dst=192.168.1.39 sport=1900 dport=52333
+[1798379125.624968]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=52741 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=52741
+[1798379125.624977]	[DESTROY] udp      17 src=10.10.2.10 dst=1.1.1.1 sport=42841 dport=53 src=1.1.1.1 dst=192.168.1.61 sport=53 dport=42841
+[1798379125.624981]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=36605 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=36605
+[1798379125.624986]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=46436 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=46436
+[1798379125.624990]	[DESTROY] udp      17 src=10.10.2.10 dst=1.1.1.1 sport=43527 dport=53 src=1.1.1.1 dst=192.168.1.61 sport=53 dport=43527
+[1798379125.624994]	[DESTROY] udp      17 src=192.168.1.15 dst=224.0.0.251 sport=5353 dport=5353 [UNREPLIED] src=224.0.0.251 dst=192.168.1.15 sport=5353 dport=5353
+[1798379125.624999]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=45049 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=45049
+[1798379125.625003]	[DESTROY] udp      17 src=10.10.2.10 dst=10.10.2.1 sport=38443 dport=5351 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=5351 dport=38443
+[1798379125.625007]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=57014 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=57014
+[1798379125.625012]	[DESTROY] udp      17 src=fe80::da8c:79ff:fe60:a493 dst=ff02::fb sport=5353 dport=5353 [UNREPLIED] src=ff02::fb dst=fe80::da8c:79ff:fe60:a493 sport=5353 dport=5353
+[1798379125.625018]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=43033 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=43033
+[1798379125.625023]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=37669 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=37669
+[1798379125.625027]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=45620 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=45620
+[1798379125.625032]	[DESTROY] udp      17 src=192.168.1.61 dst=192.168.1.1 sport=40987 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=40987
+[1798379125.625036]	[DESTROY] udp      17 src=192.168.1.15 dst=255.255.255.255 sport=9999 dport=9999 [UNREPLIED] src=255.255.255.255 dst=192.168.1.15 sport=9999 dport=9999
+[1798379125.625041]	[DESTROY] udp      17 src=10.10.2.10 dst=10.10.2.1 sport=38443 dport=1900 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=1900 dport=38443
+[1798379125.625061]	[DESTROY] udp      17 src=fe80::82e:2885:9377:4cdd dst=ff02::fb sport=5353 dport=5353 [UNREPLIED] src=ff02::fb dst=fe80::82e:2885:9377:4cdd sport=5353 dport=5353
+[1798379125.625100]	[DESTROY] udp      17 src=127.0.0.1 dst=127.0.0.53 sport=45458 dport=53 src=127.0.0.53 dst=127.0.0.1 sport=53 dport=45458
+[1798379125.625106]	[DESTROY] udp      17 src=10.10.2.10 dst=1.1.1.1 sport=42267 dport=53 src=1.1.1.1 dst=192.168.1.61 sport=53 dport=42267
+[1798379129.901828]	    [NEW] udp      17 30 src=192.168.1.15 dst=255.255.255.255 sport=9487 dport=9478 [UNREPLIED] src=255.255.255.255 dst=192.168.1.15 sport=9478 dport=9487
+[1798379132.269499]	    [NEW] udp      17 30 src=10.10.2.10 dst=10.10.2.1 sport=34376 dport=5351 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=5351 dport=34376
+[1798379132.269540]	    [NEW] udp      17 30 src=10.10.2.10 dst=239.255.255.250 sport=60226 dport=1900 [UNREPLIED] src=239.255.255.250 dst=10.10.2.10 sport=1900 dport=60226
+[1798379132.269546]	    [NEW] udp      17 30 src=10.10.2.10 dst=10.10.2.1 sport=60226 dport=5351 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=5351 dport=60226
+[1798379132.269549]	    [NEW] udp      17 30 src=10.10.2.10 dst=10.10.2.1 sport=60226 dport=1900 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=1900 dport=60226
+[1798379135.003303]	    [NEW] udp      17 30 src=192.168.1.15 dst=255.255.255.255 sport=9999 dport=9999 [UNREPLIED] src=255.255.255.255 dst=192.168.1.15 sport=9999 dport=9999
+[1798379151.805347]	    [NEW] udp      17 30 src=10.10.2.10 dst=1.1.1.1 sport=50801 dport=53 [UNREPLIED] src=1.1.1.1 dst=192.168.1.61 sport=53 dport=50801
+[1798379151.820589]	 [UPDATE] udp      17 30 src=10.10.2.10 dst=1.1.1.1 sport=50801 dport=53 src=1.1.1.1 dst=192.168.1.61 sport=53 dport=50801
+[1798379153.175034]	[DESTROY] udp      17 src=192.168.1.31 dst=224.0.0.251 sport=5353 dport=5353 [UNREPLIED] src=224.0.0.251 dst=192.168.1.31 sport=5353 dport=5353
+[1798379153.175087]	    [NEW] udp      17 30 src=192.168.1.31 dst=224.0.0.251 sport=5353 dport=5353 [UNREPLIED] src=224.0.0.251 dst=192.168.1.31 sport=5353 dport=5353
+[1798379153.245324]	    [NEW] udp      17 30 src=10.10.2.10 dst=10.10.2.1 sport=49667 dport=5351 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=5351 dport=49667
+[1798379153.245402]	    [NEW] udp      17 30 src=10.10.2.10 dst=10.10.2.1 sport=39390 dport=5351 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=5351 dport=39390
+[1798379153.245409]	    [NEW] udp      17 30 src=10.10.2.10 dst=239.255.255.250 sport=49667 dport=1900 [UNREPLIED] src=239.255.255.250 dst=10.10.2.10 sport=1900 dport=49667
+[1798379153.245413]	    [NEW] udp      17 30 src=10.10.2.10 dst=10.10.2.1 sport=49667 dport=1900 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=1900 dport=49667
+[1798379154.011628]	[DESTROY] udp      17 src=192.168.1.39 dst=255.255.255.255 sport=17500 dport=17500 [UNREPLIED] src=255.255.255.255 dst=192.168.1.39 sport=17500 dport=17500
+[1798379154.011666]	    [NEW] udp      17 30 src=192.168.1.39 dst=255.255.255.255 sport=17500 dport=17500 [UNREPLIED] src=255.255.255.255 dst=192.168.1.39 sport=17500 dport=17500
+[1798379154.014763]	[DESTROY] udp      17 src=192.168.1.39 dst=192.168.1.255 sport=17500 dport=17500 [UNREPLIED] src=192.168.1.255 dst=192.168.1.39 sport=17500 dport=17500
+[1798379154.014791]	    [NEW] udp      17 30 src=192.168.1.39 dst=192.168.1.255 sport=17500 dport=17500 [UNREPLIED] src=192.168.1.255 dst=192.168.1.39 sport=17500 dport=17500
+[1798379154.783577]	    [NEW] udp      17 30 src=10.10.2.10 dst=1.1.1.1 sport=48030 dport=53 [UNREPLIED] src=1.1.1.1 dst=192.168.1.61 sport=53 dport=48030
+[1798379154.799836]	 [UPDATE] udp      17 30 src=10.10.2.10 dst=1.1.1.1 sport=48030 dport=53 src=1.1.1.1 dst=192.168.1.61 sport=53 dport=48030
+[1798379160.221066]	[DESTROY] udp      17 src=192.168.1.31 dst=255.255.255.255 sport=39943 dport=10101 [UNREPLIED] src=255.255.255.255 dst=192.168.1.31 sport=10101 dport=39943
+[1798379160.221111]	    [NEW] udp      17 30 src=192.168.1.31 dst=255.255.255.255 sport=39943 dport=10101 [UNREPLIED] src=255.255.255.255 dst=192.168.1.31 sport=10101 dport=39943
+[1798379163.903534]	[DESTROY] udp      17 src=192.168.1.100 dst=255.255.255.255 sport=21112 dport=20002 [UNREPLIED] src=255.255.255.255 dst=192.168.1.100 sport=20002 dport=21112
+[1798379163.903588]	    [NEW] udp      17 30 src=192.168.1.100 dst=255.255.255.255 sport=21112 dport=20002 [UNREPLIED] src=255.255.255.255 dst=192.168.1.100 sport=20002 dport=21112
+[1798379169.506495]	    [NEW] udp      17 30 src=fe80::da8c:79ff:fe60:a493 dst=ff02::fb sport=5353 dport=5353 [UNREPLIED] src=ff02::fb dst=fe80::da8c:79ff:fe60:a493 sport=5353 dport=5353
+[1798379169.506605]	    [NEW] udp      17 30 src=192.168.1.15 dst=224.0.0.251 sport=5353 dport=5353 [UNREPLIED] src=224.0.0.251 dst=192.168.1.15 sport=5353 dport=5353
+[1798379170.357271]	    [NEW] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=54762 dport=53 [UNREPLIED] src=192.168.1.1 dst=192.168.1.61 sport=53 dport=54762
+[1798379170.364973]	 [UPDATE] udp      17 30 src=192.168.1.61 dst=192.168.1.1 sport=54762 dport=53 src=192.168.1.1 dst=192.168.1.61 sport=53 dport=54762
+[1798379177.452840]	    [NEW] udp      17 30 src=10.10.2.10 dst=10.10.2.1 sport=36824 dport=5351 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=5351 dport=36824
+[1798379177.452866]	    [NEW] udp      17 30 src=10.10.2.10 dst=10.10.2.1 sport=34489 dport=5351 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=5351 dport=34489
+[1798379177.452934]	    [NEW] udp      17 30 src=10.10.2.10 dst=239.255.255.250 sport=34489 dport=1900 [UNREPLIED] src=239.255.255.250 dst=10.10.2.10 sport=1900 dport=34489
+[1798379177.452945]	    [NEW] udp      17 30 src=10.10.2.10 dst=10.10.2.1 sport=34489 dport=1900 [UNREPLIED] src=10.10.2.1 dst=10.10.2.10 sport=1900 dport=34489

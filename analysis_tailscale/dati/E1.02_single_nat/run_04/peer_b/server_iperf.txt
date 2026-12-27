@@ -1,0 +1,80 @@
+-----------------------------------------------------------
+Server listening on 5201 (test #1)
+-----------------------------------------------------------
+Accepted connection from 100.73.47.38, port 37500
+[  5] local 100.71.152.96 port 5201 connected to 100.73.47.38 port 37502
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec   278 MBytes  2.33 Gbits/sec                  
+[  5]   1.00-2.00   sec   238 MBytes  2.00 Gbits/sec                  
+[  5]   2.00-3.00   sec   299 MBytes  2.50 Gbits/sec                  
+[  5]   3.00-4.00   sec   297 MBytes  2.49 Gbits/sec                  
+[  5]   4.00-5.00   sec   309 MBytes  2.60 Gbits/sec                  
+[  5]   5.00-6.00   sec   295 MBytes  2.47 Gbits/sec                  
+[  5]   6.00-7.00   sec   305 MBytes  2.56 Gbits/sec                  
+[  5]   7.00-8.00   sec   307 MBytes  2.57 Gbits/sec                  
+[  5]   8.00-9.00   sec   311 MBytes  2.61 Gbits/sec                  
+[  5]   9.00-10.00  sec   310 MBytes  2.60 Gbits/sec                  
+[  5]  10.00-11.00  sec   314 MBytes  2.63 Gbits/sec                  
+[  5]  11.00-12.00  sec   310 MBytes  2.60 Gbits/sec                  
+[  5]  12.00-13.00  sec   296 MBytes  2.49 Gbits/sec                  
+[  5]  13.00-14.00  sec   263 MBytes  2.20 Gbits/sec                  
+[  5]  14.00-15.00  sec   314 MBytes  2.63 Gbits/sec                  
+[  5]  15.00-16.00  sec   303 MBytes  2.54 Gbits/sec                  
+[  5]  16.00-17.00  sec   302 MBytes  2.53 Gbits/sec                  
+[  5]  17.00-18.00  sec   306 MBytes  2.56 Gbits/sec                  
+[  5]  18.00-19.00  sec   303 MBytes  2.54 Gbits/sec                  
+[  5]  19.00-20.00  sec   298 MBytes  2.50 Gbits/sec                  
+[  5]  20.00-21.00  sec   306 MBytes  2.57 Gbits/sec                  
+[  5]  21.00-22.00  sec   316 MBytes  2.65 Gbits/sec                  
+[  5]  22.00-23.00  sec   300 MBytes  2.52 Gbits/sec                  
+[  5]  23.00-24.00  sec   304 MBytes  2.55 Gbits/sec                  
+[  5]  24.00-25.00  sec   315 MBytes  2.64 Gbits/sec                  
+[  5]  25.00-26.00  sec   298 MBytes  2.50 Gbits/sec                  
+[  5]  26.00-27.00  sec   306 MBytes  2.56 Gbits/sec                  
+[  5]  27.00-28.00  sec   314 MBytes  2.63 Gbits/sec                  
+[  5]  28.00-29.00  sec   300 MBytes  2.52 Gbits/sec                  
+[  5]  29.00-30.00  sec   299 MBytes  2.51 Gbits/sec                  
+[  5]  30.00-30.01  sec  3.75 MBytes  3.05 Gbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-30.01  sec  8.81 GBytes  2.52 Gbits/sec                  receiver
+-----------------------------------------------------------
+Server listening on 5201 (test #2)
+-----------------------------------------------------------
+Accepted connection from 100.73.47.38, port 35430
+[  5] local 100.71.152.96 port 5201 connected to 100.73.47.38 port 58146
+[ ID] Interval           Transfer     Bitrate         Jitter    Lost/Total Datagrams
+[  5]   0.00-1.00   sec  1.19 MBytes  9.99 Mbits/sec  0.030 ms  0/1018 (0%)  
+[  5]   1.00-2.00   sec  1.19 MBytes  10.0 Mbits/sec  0.026 ms  0/1018 (0%)  
+[  5]   2.00-3.00   sec  1.19 MBytes  10.0 Mbits/sec  0.022 ms  0/1018 (0%)  
+[  5]   3.00-4.00   sec  1.19 MBytes  10.0 Mbits/sec  0.019 ms  0/1018 (0%)  
+[  5]   4.00-5.00   sec  1.19 MBytes  10.0 Mbits/sec  0.016 ms  0/1018 (0%)  
+[  5]   5.00-6.00   sec  1.19 MBytes  10.0 Mbits/sec  0.033 ms  0/1018 (0%)  
+[  5]   6.00-7.00   sec  1.19 MBytes  10.0 Mbits/sec  0.023 ms  0/1018 (0%)  
+[  5]   7.00-8.00   sec  1.19 MBytes  10.0 Mbits/sec  0.028 ms  0/1018 (0%)  
+[  5]   8.00-9.00   sec  1.19 MBytes  10.0 Mbits/sec  0.151 ms  0/1018 (0%)  
+[  5]   9.00-10.00  sec  1.19 MBytes  10.0 Mbits/sec  0.014 ms  0/1018 (0%)  
+[  5]  10.00-11.00  sec  1.19 MBytes  10.0 Mbits/sec  0.018 ms  0/1018 (0%)  
+[  5]  11.00-12.00  sec  1.19 MBytes  10.0 Mbits/sec  0.023 ms  0/1018 (0%)  
+[  5]  12.00-13.00  sec  1.19 MBytes  9.99 Mbits/sec  0.034 ms  0/1017 (0%)  
+[  5]  13.00-14.00  sec  1.19 MBytes  10.0 Mbits/sec  0.027 ms  0/1018 (0%)  
+[  5]  14.00-15.00  sec  1.19 MBytes  10.0 Mbits/sec  0.012 ms  0/1018 (0%)  
+[  5]  15.00-16.00  sec  1.19 MBytes  10.0 Mbits/sec  0.032 ms  0/1018 (0%)  
+[  5]  16.00-17.00  sec  1.19 MBytes  10.0 Mbits/sec  0.024 ms  0/1018 (0%)  
+[  5]  17.00-18.00  sec  1.19 MBytes  10.0 Mbits/sec  0.049 ms  0/1018 (0%)  
+[  5]  18.00-19.00  sec  1.19 MBytes  10.0 Mbits/sec  0.026 ms  0/1018 (0%)  
+[  5]  19.00-20.00  sec  1.19 MBytes  10.0 Mbits/sec  0.013 ms  0/1018 (0%)  
+[  5]  20.00-21.00  sec  1.19 MBytes  10.0 Mbits/sec  0.039 ms  0/1018 (0%)  
+[  5]  21.00-22.00  sec  1.19 MBytes  10.0 Mbits/sec  0.028 ms  0/1018 (0%)  
+[  5]  22.00-23.00  sec  1.19 MBytes  10.0 Mbits/sec  0.047 ms  0/1018 (0%)  
+[  5]  23.00-24.00  sec  1.19 MBytes  10.0 Mbits/sec  0.022 ms  0/1018 (0%)  
+[  5]  24.00-25.00  sec  1.19 MBytes  9.99 Mbits/sec  0.029 ms  0/1017 (0%)  
+[  5]  25.00-26.00  sec  1.19 MBytes  10.0 Mbits/sec  0.019 ms  0/1018 (0%)  
+[  5]  26.00-27.00  sec  1.19 MBytes  10.0 Mbits/sec  0.016 ms  0/1018 (0%)  
+[  5]  27.00-28.00  sec  1.19 MBytes  10.0 Mbits/sec  0.023 ms  0/1018 (0%)  
+[  5]  28.00-29.00  sec  1.19 MBytes  10.0 Mbits/sec  0.021 ms  0/1018 (0%)  
+[  5]  29.00-30.00  sec  1.19 MBytes  10.0 Mbits/sec  0.027 ms  0/1018 (0%)  
+[  5]  30.00-30.00  sec  1.20 KBytes  14.2 Mbits/sec  0.029 ms  0/1 (0%)  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Jitter    Lost/Total Datagrams
+[  5]   0.00-30.00  sec  35.8 MBytes  10.0 Mbits/sec  0.029 ms  0/30539 (0%)  receiver

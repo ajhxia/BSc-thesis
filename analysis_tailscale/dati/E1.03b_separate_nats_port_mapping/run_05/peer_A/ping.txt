@@ -1,0 +1,35 @@
+PING 100.71.152.96 (100.71.152.96) 56(84) bytes of data.
+[1798386447.572872] 64 bytes from 100.71.152.96: icmp_seq=1 ttl=64 time=3.80 ms
+[1798386448.572402] 64 bytes from 100.71.152.96: icmp_seq=2 ttl=64 time=1.39 ms
+[1798386449.573462] 64 bytes from 100.71.152.96: icmp_seq=3 ttl=64 time=0.930 ms
+[1798386450.573679] 64 bytes from 100.71.152.96: icmp_seq=4 ttl=64 time=0.952 ms
+[1798386451.574989] 64 bytes from 100.71.152.96: icmp_seq=5 ttl=64 time=1.18 ms
+[1798386452.576203] 64 bytes from 100.71.152.96: icmp_seq=6 ttl=64 time=1.07 ms
+[1798386453.577258] 64 bytes from 100.71.152.96: icmp_seq=7 ttl=64 time=0.925 ms
+[1798386454.578659] 64 bytes from 100.71.152.96: icmp_seq=8 ttl=64 time=1.24 ms
+[1798386455.578856] 64 bytes from 100.71.152.96: icmp_seq=9 ttl=64 time=0.994 ms
+[1798386456.580257] 64 bytes from 100.71.152.96: icmp_seq=10 ttl=64 time=1.25 ms
+[1798386457.581069] 64 bytes from 100.71.152.96: icmp_seq=11 ttl=64 time=1.35 ms
+[1798386458.581868] 64 bytes from 100.71.152.96: icmp_seq=12 ttl=64 time=1.12 ms
+[1798386459.582691] 64 bytes from 100.71.152.96: icmp_seq=13 ttl=64 time=0.937 ms
+[1798386460.584170] 64 bytes from 100.71.152.96: icmp_seq=14 ttl=64 time=1.34 ms
+[1798386461.585537] 64 bytes from 100.71.152.96: icmp_seq=15 ttl=64 time=1.23 ms
+[1798386462.586813] 64 bytes from 100.71.152.96: icmp_seq=16 ttl=64 time=1.09 ms
+[1798386463.588154] 64 bytes from 100.71.152.96: icmp_seq=17 ttl=64 time=1.21 ms
+[1798386464.589403] 64 bytes from 100.71.152.96: icmp_seq=18 ttl=64 time=1.12 ms
+[1798386465.590588] 64 bytes from 100.71.152.96: icmp_seq=19 ttl=64 time=1.04 ms
+[1798386466.591923] 64 bytes from 100.71.152.96: icmp_seq=20 ttl=64 time=1.15 ms
+[1798386467.593151] 64 bytes from 100.71.152.96: icmp_seq=21 ttl=64 time=1.09 ms
+[1798386468.594241] 64 bytes from 100.71.152.96: icmp_seq=22 ttl=64 time=0.961 ms
+[1798386469.594670] 64 bytes from 100.71.152.96: icmp_seq=23 ttl=64 time=0.947 ms
+[1798386470.595771] 64 bytes from 100.71.152.96: icmp_seq=24 ttl=64 time=0.967 ms
+[1798386471.596877] 64 bytes from 100.71.152.96: icmp_seq=25 ttl=64 time=0.976 ms
+[1798386472.598314] 64 bytes from 100.71.152.96: icmp_seq=26 ttl=64 time=1.30 ms
+[1798386473.599474] 64 bytes from 100.71.152.96: icmp_seq=27 ttl=64 time=1.01 ms
+[1798386474.600447] 64 bytes from 100.71.152.96: icmp_seq=28 ttl=64 time=0.836 ms
+[1798386475.611071] 64 bytes from 100.71.152.96: icmp_seq=29 ttl=64 time=1.31 ms
+[1798386476.612275] 64 bytes from 100.71.152.96: icmp_seq=30 ttl=64 time=1.04 ms
+
+--- 100.71.152.96 ping statistics ---
+30 packets transmitted, 30 received, 0% packet loss, time 29042ms
+rtt min/avg/max/mdev = 0.836/1.191/3.803/0.506 ms

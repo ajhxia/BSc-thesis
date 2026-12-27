@@ -1,0 +1,6 @@
+﻿controllo;scenario;run;esito;percorsi_disco;pong;percorso_icmp;percorso_tcp;percorso_udp;icmp_inviati;icmp_ricevuti;icmp_loss_pct;rtt_avg_ms;tcp_rx_mbps;udp_rx_mbps;udp_loss_pct;udp_jitter_ms;errori;avvisi
+CONTROLLO COMPLETO;E1.03b_separate_nats_port_mapping;run_01;VERDE;Direct;10;Direct;Direct;Direct;30;30;0;1,215;2050,521;9,9996946;0;0,083491616;;
+CONTROLLO COMPLETO;E1.03b_separate_nats_port_mapping;run_02;VERDE;Direct;10;Direct;Direct;Direct;30;30;0;1,254;2082,8956;9,9997985;0;0,066517627;;
+CONTROLLO COMPLETO;E1.03b_separate_nats_port_mapping;run_03;VERDE;Direct;10;Direct;Direct;Direct;30;30;0;1,214;2036,208;9,9998109;0;0,15059181;;
+CONTROLLO COMPLETO;E1.03b_separate_nats_port_mapping;run_04;VERDE;Direct;10;Direct;Direct;Direct;30;30;0;1,202;2063,9648;9,9993336;0;0,035288659;;
+CONTROLLO COMPLETO;E1.03b_separate_nats_port_mapping;run_05;VERDE;Direct;10;Direct;Direct;Direct;30;30;0;1,191;2055,1743;9,9997972;0;0,03707086;;
