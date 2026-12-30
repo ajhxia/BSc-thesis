@@ -6,7 +6,7 @@
 
 An IPv4 address is 32 bits long, equivalently 4 bytes, which gives a total of \(2^{32}\) possible addresses. IPv4 addresses are written using \textit{dotted-decimal notation}, where the four bytes are represented as decimal numbers separated by dots, such as \texttt{192.168.1.10}, as specified in \cite{rfc791}.
 
-An IPv4 address identifies not just a device, but, more precisely, one of its interfaces. A host that has multiple interfaces can have multiple IPv4 addresses simultaneously. Every IPv4 address is logically divided into a part that identifies the network and a part that identifies the host within that network. This division is represented by the \textit{network prefix}, normally expressed in \textit{CIDR notation}, as discussed in \cite{rfc4632}.
+An IPv4 address identifies not just a device, but, more precisely, one of its interfaces. A host that has multiple interfaces can have multiple IPv4 addresses simultaneously. Every IPv4 address is logically divided into a part that identifies the network and a part that identifies the host within that network. This division is represented by the \textit{network prefix}, normally expressed in \textit{CIDR (Classless Inter-Domain Routing) notation}, in which the number after the slash gives the length of the prefix in bits, as discussed in \cite{rfc4632}.
 
 \begin{definition}
 	A \textit{subnet} is a logical portion of an IP network identified by a common prefix.
@@ -232,7 +232,7 @@ This solution, however, requires the intermediate device to understand the appli
 
 Another problem arises in applications where one connection is used to negotiate one or more additional connections.
 
-FTP is a classical example. The protocol uses a control connection to exchange commands and can establish a separate connection for data transfer. In some operating modes, information regarding the address and port used for the data connection is exchanged over the control channel.
+FTP (File Transfer Protocol), an application protocol for transferring files between a client and a server, is a classical example. The protocol uses a control connection to exchange commands and can establish a separate connection for data transfer. In some operating modes, information regarding the address and port used for the data connection is exchanged over the control channel.
 
 A NAT that treats the two connections independently may not know that the second connection is related to the first one. An application-aware mechanism may therefore be required to inspect the FTP control traffic and create or modify the necessary mappings.
 
@@ -256,7 +256,7 @@ NAT can also interfere with protocols that protect parts of the packet using enc
 
 If a NAT or an ALG needs to modify information that is cryptographically protected, performing such a modification may invalidate the integrity verification performed by the receiving endpoint.
 
-Protocols such as IPsec and IKE illustrate this limitation, as discussed in \cite{rfc3027}, since address translation can interfere with information protected or exchanged by the security protocol.
+IPsec (Internet Protocol Security), a suite of protocols that authenticates and encrypts IP packets, and IKE (Internet Key Exchange), the protocol used to negotiate its keys and security parameters, illustrate this limitation, as discussed in \cite{rfc3027}, since address translation can interfere with information protected or exchanged by the security protocol.
 
 \subsection{Peer-to-Peer Applications}
 
@@ -321,7 +321,7 @@ NAT traversal addresses the connectivity limitations introduced in the previous 
 
 In the peer-to-peer case, the objective is to make two endpoints located behind different NATs reachable to each other, preferably without requiring application traffic to permanently pass through a central server.
 
-Different approaches can be used depending on the behavior of the NATs and firewalls involved. These include explicit configuration mechanisms such as port forwarding, endpoint discovery mechanisms, hole punching techniques and, when direct connectivity cannot be established, the use of relay servers.
+Different approaches can be used depending on the behavior of the NATs and firewalls involved, where a firewall is a device or program that permits or blocks traffic according to a set of rules. These include explicit configuration mechanisms such as port forwarding, a rule that directs traffic received on an external port to a chosen internal host, endpoint discovery mechanisms, hole punching techniques and, when direct connectivity cannot be established, the use of relay servers.
 
 The following sections introduce UDP hole punching, STUN, TURN and ICE, which provide the theoretical basis required to analyze the connectivity mechanisms used later in this work.
 \subsection{UDP Hole Punching}
@@ -569,7 +569,7 @@ The separation between the two planes also makes it possible to distinguish coor
 \section{WireGuard}
 
 \begin{definition}
-	\textit{WireGuard} is a Layer 3 VPN protocol designed to establish secure IP tunnels between network peers. It operates over UDP and uses public-key cryptography to authenticate the communicating nodes and symmetric cryptography to protect the packets transmitted through the tunnel.
+	\textit{WireGuard} is a Layer 3 VPN protocol, meaning that it operates at the network layer and carries IP packets, designed to establish secure IP tunnels between network peers. It operates over UDP and uses public-key cryptography to authenticate the communicating nodes and symmetric cryptography to protect the packets transmitted through the tunnel.
 \end{definition}
 
 WireGuard is intentionally designed to provide a relatively small and focused set of functions, as described in \cite{wireguardWhitepaper}. Its main responsibility is to securely transport IP packets between peers that have already been configured to communicate with each other.
@@ -639,7 +639,7 @@ The handshake has two main purposes:
 
 Using temporary symmetric keys is considerably more efficient than performing public-key operations for every transmitted packet.
 
-WireGuard bases its handshake on the \textit{Noise Protocol Framework}. More specifically, it uses a variant of the \texttt{Noise IK} handshake pattern.
+WireGuard bases its handshake on the \textit{Noise Protocol Framework}, a set of rules and predefined message patterns for building secure protocols based on Diffie--Hellman key agreement. More specifically, it uses a variant of the \texttt{Noise IK} handshake pattern.
 
 The \texttt{IK} model assumes that the initiator already knows the static public key of the responder before the handshake begins. This matches the WireGuard configuration model, where peer public keys are exchanged during configuration rather than discovered during the handshake itself.
 
@@ -679,7 +679,7 @@ WireGuard thus obtains both confidentiality and integrity from the same \\ authe
 
 \paragraph{BLAKE2s} is a cryptographic hash function. A hash function transforms an arbitrary amount of input data into a fixed-size output. During the WireGuard handshake, hashing is used to combine and authenticate information exchanged during the protocol.
 
-\paragraph{HKDF} is a key-derivation function. It takes the secret material obtained during the handshake and derives the independent symmetric keys that will be used to protect transport traffic.
+\paragraph{HKDF} (HMAC-based Key Derivation Function) is a key-derivation function built on HMAC, a construction that combines a hash function with a secret key. It takes the secret material obtained during the handshake and derives the independent symmetric keys that will be used to protect transport traffic.
 
 The normal WireGuard handshake requires one round trip:
 \[
@@ -693,7 +693,7 @@ The normal WireGuard handshake requires one round trip:
 
 Peer \(P_A\), acting as the initiator, first generates an ephemeral key pair and sends a \textit{Handshake Initiation} message.
 
-This message contains information that allows \(P_B\) to authenticate the initiator and participate in the key agreement. Among its fields are the initiator's ephemeral public key, information related to its static identity and a timestamp used to prevent replay of old handshake messages.
+This message contains information that allows \(P_B\) to authenticate the initiator and participate in the key agreement. Among its fields are the initiator's ephemeral public key, information related to its static identity and a timestamp used to prevent replay, that is, the retransmission by an attacker of old handshake messages that were previously captured.
 
 Peer \(P_B\) then generates its own ephemeral key pair and returns a \textit{Handshake Response}.
 
@@ -741,7 +741,7 @@ WireGuard uses a small set of message formats to perform the handshake and trans
 		\end{tabular}
 	}
 \end{table}
-The first two message types are used to perform the cryptographic handshake described in the previous subsection. The third message provides protection against denial-of-service attacks, while the fourth carries the actual encrypted IP traffic.
+The first two message types are used to perform the cryptographic handshake described in the previous subsection. The third message provides protection against denial-of-service attacks, which attempt to make a system unavailable by exhausting its resources, while the fourth carries the actual encrypted IP traffic.
 
 \paragraph{Handshake Initiation}
 
@@ -757,7 +757,7 @@ Its main fields include:
 	\item two message authentication codes.
 \end{itemize}
 
-The ephemeral and static keys contained in the message correspond to the key material introduced in the previous subsection. The ephemeral public key is used during the key-agreement process, while the encrypted static public key allows the responder to authenticate the initiator. The encrypted timestamp helps protect the handshake against replay attacks, while the message authentication codes are used to validate the request before further processing.
+The ephemeral and static keys contained in the message correspond to the key material introduced in the previous subsection. The ephemeral public key is used during the key-agreement process, while the encrypted static public key allows the responder to authenticate the initiator. The encrypted timestamp helps protect the handshake against replay attacks, while the message authentication codes, short values computed from the message and a key, are used to validate the request before further processing.
 
 \paragraph{Handshake Response}
 
@@ -784,7 +784,7 @@ Public-key cryptographic operations are more computationally expensive than simp
 
 When this protection is required, the responder can send a \textit{Cookie Reply} before performing additional expensive cryptographic processing.
 
-The cookie allows the responder to verify that the initiator is actually reachable at the source IP address from which the request originated. This makes attacks based on spoofed source addresses more difficult, because an attacker that cannot receive packets at the claimed address cannot correctly answer the challenge.
+The cookie allows the responder to verify that the initiator is actually reachable at the source IP address from which the request originated. This makes attacks based on spoofed (falsified) source addresses more difficult, because an attacker that cannot receive packets at the claimed address cannot correctly answer the challenge.
 
 The cookie mechanism does not establish the VPN session itself; instead, it protects the handshake procedure from resource-exhaustion attacks.
 
@@ -838,7 +838,7 @@ However, endpoint roaming does not provide a complete NAT traversal mechanism. W
 This limitation becomes important when two peers are initially located behind different NATs and neither peer knows a reachable external endpoint for the other. In such a situation, endpoint roaming alone cannot establish the initial communication path.
 
 \paragraph{PersistentKeepalive}
-WireGuard normally avoids transmitting packets when no application traffic needs to be exchanged. This behavior reduces unnecessary network overhead, but it can create a problem when a peer is located behind a NAT or a stateful firewall.
+WireGuard normally avoids transmitting packets when no application traffic needs to be exchanged. This behavior reduces unnecessary network overhead, but it can create a problem when a peer is located behind a NAT or a stateful firewall, which tracks active communications and normally admits incoming packets only when they belong to one of them.
 
 As discussed in the previous sections, UDP mappings maintained by NAT devices are generally temporary. If no packets are transmitted for a sufficiently long period of time, the NAT may remove the corresponding mapping. As a consequence, a peer that was previously reachable through that mapping may no longer be able to receive traffic from the remote peer.
 

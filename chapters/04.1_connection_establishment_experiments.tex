@@ -138,12 +138,18 @@ analysis.
 \paragraph{NAT translation.}
 The UDP connection tracking records from NAT-A in \texttt{run\_01}
 and \texttt{run\_02} provide evidence of address translation for
-the direct path. In both runs, a \texttt{NEW} event recorded the
-original flow from \texttt{10.10.1.10:41641} to
+the direct path. Each connection tracking entry contains two tuples, that is, two sets of
+source and destination addresses and ports: the original tuple describes
+the first packet as it was sent, while the reply tuple describes the
+packets expected in response. In both runs, a \texttt{NEW} event, which
+signals the creation of an entry, recorded the original flow from \texttt{10.10.1.10:41641} to
 \texttt{192.168.1.52:41641} and the reply tuple from
 \texttt{192.168.1.52:41641} to \texttt{192.168.1.58:41641}.
-Subsequent \texttt{UPDATE} events confirmed traffic in both directions
-and marked the entry as \texttt{ASSURED}. The tuples imply the
+Subsequent \texttt{UPDATE} events, which signal a change in an existing
+entry, confirmed traffic in both directions and marked the entry as
+\texttt{ASSURED}. The kernel assigns this mark to flows with established
+bidirectional traffic, whose entries are not removed early when the table
+is full. The tuples imply the
 translation shown in Table~\ref{tab:e102mapping}, with preservation of
 the source UDP port in both observed mappings. No connection tracking
 event for this endpoint pair was recorded in the remaining three runs.
@@ -152,7 +158,8 @@ establish that the mapping was absent.
 
 \begin{table}[htbp]
     \centering
-    \caption{UDP endpoints before and after source NAT, as inferred
+    \caption{UDP endpoints before and after source NAT (translation of
+        the source address), as inferred
         from the original and reply tuples in NAT-A's connection
         tracking table.}
     \label{tab:e102mapping}
@@ -311,7 +318,8 @@ address while preserving the source port in these observations.
 \end{table}
 
 The corresponding connection tracking entries were marked
-\texttt{UNREPLIED} in \texttt{run\_01}. No incoming DISCO
+\texttt{UNREPLIED} in \texttt{run\_01}, meaning that the router had seen
+no packet in the reply direction. No incoming DISCO
 datagrams addressed to the peers were identified in the retained
 captures. The observations thus show that direct path discovery
 generated traffic and that the virtual routers performed source NAT,
@@ -364,9 +372,13 @@ a separate, reproducible direct-connectivity starting condition.
 The previous experiment was repeated with port mapping enabled only on
 NAT-B (E1.03b). The two private subnets, Tailscale addresses and shared
 WAN network shown in Figure~\ref{fig:e103separate} were unchanged.
-NAT-A retained its original masquerading and forwarding configuration.
-NAT-B was configured with MiniUPnPd to support NAT-PMP and PCP, together
-with forwarding rules restricted to the experimental peers. During
+NAT-A retained its original forwarding and masquerading configuration,
+where masquerading is the form of source NAT in which Linux replaces the
+source address with the current address of the outgoing interface.
+NAT-B was configured with MiniUPnPd, a lightweight service that runs on a
+router and creates port mappings at the request of local devices. It was
+used to support NAT-PMP and PCP, together with forwarding rules
+restricted to the experimental peers. During
 the preliminary configuration checks, \(P_B\) detected both protocols,
 and its UDP port \texttt{41641} was mapped to
 \texttt{192.168.1.61:41641} on the WAN interface of NAT-B. The original
@@ -434,7 +446,9 @@ reported the corresponding flows as \texttt{ASSURED}, unlike the
 unanswered discovery attempts observed in E1.03.
 The NAT-B LAN capture of the third run also contained successful
 NAT-PMP public-address and PCP ANNOUNCE exchanges on UDP port
-\texttt{5351}, corroborating the availability of the port mapping
+\texttt{5351}, the port on which both protocols receive requests.
+ANNOUNCE is a PCP message that creates no mapping and can be used to
+check that the server responds. These exchanges corroborate the availability of the port mapping
 service in that run.
 
 \paragraph{Acquisition limitations.}

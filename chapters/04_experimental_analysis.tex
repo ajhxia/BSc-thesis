@@ -207,14 +207,14 @@ between a peer and the upstream network.
 \end{figure}
 
 \paragraph{Virtualized Testbed}
-The local testbed runs on a personal computer. This Windows host runs four Linux virtual machines under Hyper-V. Two run the Tailscale client and generate or receive traffic. The other two act as routers. Each router has a LAN interface connected to its peer through a virtual switch and a WAN interface facing the upstream network. This arrangement allows changes to forwarding rules and UDP mapping lifetimes without modifying the applications on either peer.
+The local testbed runs on a personal computer. This Windows host runs four Linux virtual machines under Hyper-V, the Windows virtualization platform that allows several isolated operating systems to share the same physical computer. Two run the Tailscale client and generate or receive traffic. The other two act as routers. Each router has a local area network (LAN) interface connected to its peer through a virtual switch and a wide area network (WAN) interface facing the upstream network. A virtual switch is a software component that connects virtual machines as a physical Ethernet switch would connect separate computers. This arrangement allows changes to forwarding rules and UDP mapping lifetimes without modifying the applications on either peer.
 
 The reference topology describes the part of the network under experimental control. Additional translation may occur upstream of the virtual routers. Moreover, the virtual machines share physical resources, so local throughput reflects the processing capacity of the host as well as the behaviour of the virtual network.
 
 \paragraph{Measurement Tools}
 The Tailscale command-line client provides three complementary views of a run. From \(P_A\), \texttt{tailscale netcheck} reports UDP availability, whether the observed mapping varies with the destination IP address, available port mapping mechanisms and the nearest DERP region. The latter identifies a candidate relay. The path to \(P_B\) is assessed separately using discovery replies from \texttt{tailscale ping} and time-stamped samples of \texttt{tailscale status}.
 
-The system \texttt{ping} utility measures ICMP round-trip time and loss. For throughput measurements, \(P_A\) runs the \texttt{iperf3} client and \(P_B\) runs the server. In scenarios that involve translation, \texttt{tcpdump} captures on the LAN and WAN interfaces allow the addresses and ports on either side of a gateway to be compared. UDP events from \texttt{conntrack} help relate those observations to the creation and expiration of entries in the router's connection table.
+The system \texttt{ping} utility measures ICMP round-trip time and loss. Throughput is measured with \texttt{iperf3}, a tool that generates TCP or UDP traffic between a client and a server and reports the achieved bit rate, along with loss and jitter for UDP. \(P_A\) runs the client and \(P_B\) runs the server. In scenarios that involve translation, packets are recorded with \texttt{tcpdump}, a command-line tool that captures the traffic crossing a network interface. Captures on the LAN and WAN interfaces allow the addresses and ports on either side of a gateway to be compared. Linux also keeps a connection tracking table, in which the kernel records active flows and the address translations applied to them. The \texttt{conntrack} utility displays this table and reports its changes as events. Its UDP events help relate the captured packets to the creation and expiration of entries on the router.
 
 \section{Experimental Methodology}
 \paragraph{Experimental Procedure}
@@ -246,7 +246,7 @@ The establishment experiments first remove the need for translation between peer
 
 Transition experiments require a different starting condition. The peers begin with an active connection and a change is introduced while traffic is flowing. The time of the intervention must be recorded separately so that the interruption can be related to the subsequent path change.
 
-The Headscale experiments repeat selected scenarios using Headscale as the coordination server.
+The Headscale experiments repeat selected scenarios using Headscale as the coordination server. Headscale is an open-source, self-hosted implementation of the Tailscale coordination service, which allows the control plane to be run and observed independently of Tailscale's own infrastructure \cite{headscaleOverview}.
 
 \subsection{Metrics}
 \paragraph{Time to the first direct reply.}
@@ -256,24 +256,24 @@ It includes command startup and logging overhead, excludes the preceding network
 \paragraph{Path classification.}
 The discovery log preserves the sequence of distinct consecutive path types. For each later phase, the analysis selects only active status samples for \(P_B\) within the corresponding time interval. A phase with more than one observed path type is classified as mixed. Without an active sample the path remains unknown. The monitor polls approximately once per second, so short transitions can escape detection.
 
-The initial and final \texttt{JSON} snapshots provide additional context. The analysis checks \texttt{CurAddr} first, then \texttt{PeerRelay} and finally \texttt{Relay}. A relay region alone can therefore produce a DERP label even when no traffic has been observed through that relay.
+The initial and final snapshots provide additional context. They contain the output of \texttt{tailscale status} in JSON (JavaScript Object Notation), a structured text format that scripts can read easily. For each peer, \texttt{CurAddr} contains the direct endpoint in use, \texttt{PeerRelay} the address of the Peer Relay in use and \texttt{Relay} the associated DERP region. The analysis checks these fields in this order. A relay region alone can therefore produce a DERP label even when no traffic has been observed through that relay.
 
 \paragraph{Latency and loss.}
 Each run contributes the mean round-trip time (RTT) of its received ICMP replies. For \(N\) requests and \(R\) replies, the loss percentage is: \[\frac{100(N-R)}{N}\] If none returns, loss is 100\% and RTT is undefined. Overall loss is calculated from the total counts across runs.
 
 \paragraph{Throughput and jitter.}
-TCP and UDP throughput are the receiver's reported bit rates divided by \(10^6\), in Mbit/s. The UDP summary also reports the percentage of lost datagrams and the receiver's jitter estimate in milliseconds. The fixed UDP load tests delivery at the specified rate and leaves the maximum sustainable rate undetermined.
+TCP and UDP throughput are the receiver's reported bit rates divided by \(10^6\), in Mbit/s. The UDP summary also reports the percentage of lost datagrams and the receiver's jitter estimate in milliseconds. Jitter is the variation in the transit time of successive packets. The fixed UDP load tests delivery at the specified rate and leaves the maximum sustainable rate undetermined.
 
 \paragraph{Recovery.}
 For a timed disruption, the interval from the intervention to the first subsequent successful probe estimates the delay until communication is observed again. The first subsequent direct reply marks a separate event, since communication may resume through a relay. Both estimates depend on the probe interval. The standard sequence alone cannot date an intervention or establish the precise duration of an outage.
 
 \subsection{Reproducibility}
-Each run has a separate directory under \texttt{dati} in the \texttt{analysis\_tailscale} project. The collector refuses to overwrite an existing \texttt{peer\_A} directory. It records the target address and the versions of Tailscale and \texttt{iperf3} in \texttt{prova.log}. The monitor writes to \texttt{supporto\_A/percorso.txt}. The run directory is copied to the analysis host before restoring any Hyper-V checkpoint. Restoring a checkpoint recovers the saved VM state while external routers and services retain their own state.
+Each run has a separate directory under \texttt{dati} in the \texttt{analysis\_tailscale} project. The collector refuses to overwrite an existing \texttt{peer\_A} directory. It records the target address and the versions of Tailscale and \texttt{iperf3} in \texttt{prova.log}. The monitor writes to \texttt{supporto\_A/percorso.txt}. The run directory is copied to the analysis host before restoring any Hyper-V checkpoint, a saved copy of the state of a virtual machine at a given moment. Restoring a checkpoint recovers the saved VM state while external routers and services retain their own state.
 
 The Python script \texttt{verifica.py} checks that the logs agree on the target, that packet counts are consistent and that the transfers match the intended protocol, direction, duration and offered load. In full mode it also checks the server log and the supporting files
 expected for the topology. A gap of more than three seconds between active samples or at a phase boundary triggers a coverage warning. The verification report distinguishes completed checks, warnings requiring review and missing or inconsistent data.
 
-The analysis script \texttt{analizza.py} reads the original measurements independently of the verification report. It stores one row per run in \texttt{risultati.csv} and plots individual observations together with the scenario median. A warning does not automatically remove a
+The analysis script \texttt{analizza.py} reads the original measurements independently of the verification report. It stores one row per run in \texttt{risultati.csv}, a comma-separated text table, and plots individual observations together with the scenario median. A warning does not automatically remove a
 run. Each median uses the available values for that metric, so a missing discovery time leaves valid throughput measurements intact. The plots group observations by scenario. Comparisons by path additionally require checking the path recorded for the relevant phase.
 
 \input{chapters/04.1_connection_establishment_experiments.tex}
