@@ -1,6 +1,0 @@
-﻿controllo;scenario;run;esito;percorsi_disco;pong;percorso_icmp;percorso_tcp;percorso_udp;icmp_inviati;icmp_ricevuti;icmp_loss_pct;rtt_avg_ms;tcp_rx_mbps;udp_rx_mbps;udp_loss_pct;udp_jitter_ms;errori;avvisi
-CONTROLLO COMPLETO;E1.03_peers_behind_separate_nats;run_01;VERDE;DERP;10;DERP;DERP;DERP;30;30;0;50,667;22,712595;9,9843279;0;0,1061;;
-CONTROLLO COMPLETO;E1.03_peers_behind_separate_nats;run_02;VERDE;DERP;10;DERP;DERP;DERP;30;30;0;49,602;22,693619;9,984521;0;0,19081503;;
-CONTROLLO COMPLETO;E1.03_peers_behind_separate_nats;run_03;VERDE;DERP;10;DERP;DERP;DERP;30;30;0;49,712;22,694055;9,9841438;0;0,1334626;;
-CONTROLLO COMPLETO;E1.03_peers_behind_separate_nats;run_04;VERDE;DERP;10;DERP;DERP;DERP;30;30;0;52,071;22,702121;9,9838495;0;0,18376907;;
-CONTROLLO COMPLETO;E1.03_peers_behind_separate_nats;run_05;VERDE;DERP;10;DERP;DERP;DERP;30;30;0;50,295;22,689461;9,983983;0;0,17115962;;

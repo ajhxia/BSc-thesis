@@ -25,7 +25,7 @@ within the virtual switch.
     \label{fig:e101lan}
 \end{figure}
 
-We applied the analysis procedure to \texttt{100.71.152.96}, \(P_B\)'s Tailscale address. After all ten discovery probes timed out in \texttt{run\_04}, we added a sixth run (\texttt{run\_06}) and retained all five originally planned runs.
+We applied the analysis procedure to \(P_B\)'s Tailscale address. After all ten discovery probes timed out in \texttt{run\_04}, we added a sixth run (\texttt{run\_06}) and retained all five originally planned runs.
 
 \paragraph{Results.}
 In five of the six runs, all ten discovery probes received direct replies. The median time to the first direct reply was 13~ms across these five runs, with values ranging from 12 to 37~ms. In \texttt{run\_01} the first reply identified \texttt{10.10.1.20:41641}, matching \(P_B\)'s address
@@ -88,7 +88,7 @@ within the testbed. Both peers retained their Tailscale addresses.
     \end{tikzpicture}
     \caption{Single NAT scenario. \(P_A\) and \(P_B\) belong to distinct
         subnets connected by NAT-A. The tests targeted \(P_B\)'s
-        Tailscale address, \texttt{100.71.152.96}.}
+        Tailscale address.}
     \label{fig:e102single}
 \end{figure}
 
@@ -198,7 +198,7 @@ network \texttt{192.168.1.0/24}, as shown in
 Figure~\ref{fig:e103separate}. Unlike the preceding scenario, neither
 peer was directly attached to the upstream network. Both retained the
 same Tailscale addresses, and \(P_A\) targeted
-\texttt{100.71.152.96} throughout the tests.
+\(P_B\)'s Tailscale address throughout the tests.
 
 \begin{figure}[htbp]
     \centering
@@ -320,14 +320,10 @@ communication failed.
 
 \paragraph{Acquisition limitations.}
 The capture logs identify \texttt{eth1} as LAN and \texttt{eth0}
-as WAN and report zero packets dropped by the kernel. However,
-the NAT-B capture files and connection tracking logs included in
-\texttt{run\_04} are byte-for-byte identical to those from
-\texttt{run\_03}; the packet timestamps also predate the fourth
-run. These duplicate files were excluded from packet-level
-interpretation of \texttt{run\_04}. NAT-A captures were available for
-all five runs, and independent NAT-B captures were available for
-four runs. Auxiliary packet captures from \(P_A\) were absent in
+as WAN and report zero packets dropped by the kernel. NAT-A and
+NAT-B captures were available for all five runs, and the files
+collected in each run were distinct. However, auxiliary packet
+captures from \(P_A\) were absent in
 \texttt{run\_01} and \texttt{run\_03}. Final connection tracking
 snapshots were not included, and some initial snapshots were also
 missing. Consequently, the packet-level conclusions rely on the

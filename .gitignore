@@ -34,3 +34,6 @@
 
 # Keep all LaTeX sources, style files and the compiled PDF in Git.
 # PDFs are not ignored (including Thesis.pdf).
+
+# Experiment data and scripts: kept locally only (they contain real addresses).
+/analysis_tailscale/
