@@ -276,8 +276,8 @@ The situation becomes more complex when both communicating nodes are located beh
 	\begin{tikzpicture}[netdiagram, scale=0.9, transform shape]
 		\node[netpeer] (peerA) at (-2.3,1.1) {\(P_A\)};
 		\node[netpeer] (peerB) at (2.3,1.1) {\(P_B\)};
-		\node[netdevice] (natA) at (-2.3,0) {NAT A};
-		\node[netdevice] (natB) at (2.3,0) {NAT B};
+		\node[netdevice] (natA) at (-2.3,0) {NAT-A};
+		\node[netdevice] (natB) at (2.3,0) {NAT-B};
 		\node[netdevice] (internet) at (0,-1.05) {Internet};
 		\node[netdetail,above=2pt of peerA] {\texttt{192.168.1.10}};
 		\node[netdetail,above=2pt of peerB] {\texttt{192.168.1.20}};
@@ -296,7 +296,7 @@ The private address of \(P_B\), for example \texttt{192.168.1.20}, cannot be use
 
 Therefore, \(P_A\) must first obtain an external endpoint that can identify \(P_B\) from the external network.
 
-However, knowing the external endpoint alone is not sufficient. The filtering state maintained by NAT B must also allow packets originating from \(P_A\) to reach \(P_B\). The same problem exists in the opposite direction.
+However, knowing the external endpoint alone is not sufficient. The filtering state maintained by NAT-B must also allow packets originating from \(P_A\) to reach \(P_B\). The same problem exists in the opposite direction.
 
 Direct peer-to-peer communication across NAT therefore requires at least two elements:
 
@@ -334,8 +334,8 @@ Consider two nodes, \(P_A\) and \(P_B\), both of which belong to private network
 	\begin{tikzpicture}[netdiagram, scale=0.9, transform shape]
 		\node[netpeer] (peerA) at (-2.7,1.25) {\(P_A\)};
 		\node[netpeer] (peerB) at (2.7,1.25) {\(P_B\)};
-		\node[netdevice] (natA) at (-2.7,0) {NAT A};
-		\node[netdevice] (natB) at (2.7,0) {NAT B};
+		\node[netdevice] (natA) at (-2.7,0) {NAT-A};
+		\node[netdevice] (natB) at (2.7,0) {NAT-B};
 		\node[netdevice] (server) at (0,-1.35) {Rendezvous server};
 		\draw[netline] (peerA) -- (natA);
 		\draw[netline] (peerB) -- (natB);
