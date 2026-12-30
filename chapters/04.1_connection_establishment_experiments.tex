@@ -327,7 +327,7 @@ the NAT-B capture files and connection tracking logs included in
 run. These duplicate files were excluded from packet-level
 interpretation of \texttt{run\_04}. NAT-A captures were available for
 all five runs, and independent NAT-B captures were available for
-four runs. Peer-A auxiliary packet captures were absent in
+four runs. Auxiliary packet captures from \(P_A\) were absent in
 \texttt{run\_01} and \texttt{run\_03}. Final connection tracking
 snapshots were not included, and some initial snapshots were also
 missing. Consequently, the packet-level conclusions rely on the
@@ -371,7 +371,7 @@ WAN network shown in Figure~\ref{fig:e103separate} were unchanged.
 NAT-A retained its original masquerading and forwarding configuration.
 NAT-B was configured with MiniUPnPd to support NAT-PMP and PCP, together
 with forwarding rules restricted to the experimental peers. During
-the preliminary configuration checks, Peer B detected both protocols,
+the preliminary configuration checks, \(P_B\) detected both protocols,
 and its UDP port \texttt{41641} was mapped to
 \texttt{192.168.1.61:41641} on the WAN interface of NAT-B. The original
 unassisted scenario (E1.03) was retained as the comparison reference.
@@ -446,8 +446,8 @@ All 25 packet captures were present, distinct and structurally
 complete, and their logs reported zero packets dropped by the kernel.
 However, the archive did not include the initial and final
 connection tracking snapshots, the per-run port mapping rule
-snapshots or the network check reports from Peer B. The network
-checks from Peer A cannot independently establish whether NAT-PMP
+snapshots or the network check reports from \(P_B\). The network
+checks from \(P_A\) cannot independently establish whether NAT-PMP
 or PCP was enabled on NAT-B. Although the captures and connection
 tracking events establish bidirectional traffic through the translated
 endpoints, they do not establish when the port mapping was created

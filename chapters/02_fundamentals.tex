@@ -354,8 +354,8 @@ In the first step, both peers contact a publicly accessible server, often referr
 The rendezvous server can then observe the external endpoints of the two peers and allow them to exchange this information:
 \[
 	\begin{aligned}
-		 & \texttt{A} \rightarrow \texttt{203.0.113.10:40000}
-		\qquad \texttt{B} \rightarrow \texttt{198.51.100.20:45000}
+		 & P_A \rightarrow \texttt{203.0.113.10:40000}
+		\qquad P_B \rightarrow \texttt{198.51.100.20:45000}
 	\end{aligned}
 \]
 Once it has learned the other peer’s external  endpoint, \(P_A\) begins sending datagrams to \texttt{198.51.100.20:45000}, while \(P_B\) sends datagrams to \texttt{203.0.113.10:40000}.
@@ -604,7 +604,7 @@ For \textit{outgoing packets}, \texttt{AllowedIPs} acts similarly to routing inf
 
 Consider, for example, the following association:
 \[
-	\texttt{PublicKey}_{B}
+	\texttt{PublicKey}_{P_B}
 	\longrightarrow
 	\texttt{10.0.0.2/32}
 \]
