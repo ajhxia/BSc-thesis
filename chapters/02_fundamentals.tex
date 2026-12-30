@@ -286,6 +286,7 @@ The situation becomes more complex when both communicating nodes are located beh
 		\draw[netline] (natA) -- (internet);
 		\draw[netline] (natB) -- (internet);
 	\end{tikzpicture}
+	\caption{Two peers located behind different NATs.}
 	\label{fig:peers-behind-nat}
 \end{figure}
 
@@ -358,13 +359,11 @@ The rendezvous server can then observe the external endpoints of the two peers a
 	\end{aligned}
 \]
 Once it has learned the other peer’s external  endpoint, \(P_A\) begins sending datagrams to \texttt{198.51.100.20:45000}, while \(P_B\) sends datagrams to \texttt{203.0.113.10:40000}.
-The first few packets may be discarded. However, the outgoing traffic helps establish the necessary state in the respective NATs to subsequently allow traffic
-from the other peer.
-
-The desired final result is a direct UDP connection between \(P_A\) and \(P_B\), without the application traffic having to permanently pass through an intermediate server.
 
 Outgoing traffic creates or updates the state in the respective NATs. In this way, each NAT can accept packets from the other peer. The first datagrams may be discarded if the necessary state does not yet exist,
 but subsequent attempts may allow direct communication to be established.
+
+The desired final result is a direct UDP connection between \(P_A\) and \(P_B\), without the application traffic having to permanently pass through an intermediate server.
 
 The success of UDP hole punching depends on the behavior of the NATs involved, as analyzed in \cite{rfc5128}. An \textit{Endpoint-Independent Mapping} facilitates the process, since the external endpoint observed during communication with the rendezvous server can also be reused for communication with the peer.
 
@@ -428,12 +427,12 @@ The client requests the allocation of an endpoint on the relay from the TURN ser
 	\label{fig:turn-relay}
 \end{figure}
 
-The principal benefit of using a relay is the higher probability to work even with the presence of particularly restrictive the NATs or firewalls.
+The principal benefit of using a relay is that it is more likely to work even in the presence of particularly restrictive NATs or firewalls.
 
-However, it exists a cost. All traffic pass through the intermediate server, increasing the bandwidth usage of the infrastructure and the latency compared to a direct route
-Thats why, relay is generally used as a \textit{fallback} when is not possible to establish a direct connection.
+However, this comes at a cost. All traffic passes through the intermediate server, which increases the bandwidth usage of the infrastructure and typically the latency compared to a direct route.
+For this reason, a relay is generally used as a \textit{fallback} when it is not possible to establish a direct connection.
 
-It is important to separate the general concept of a relay from the TURN protocol: different systems can implements their own relay infrastructures without using TURN.
+It is important to separate the general concept of a relay from the TURN protocol: different systems can implement their own relay infrastructures without using TURN.
 
 \subsection{ICE}
 \begin{definition}
@@ -488,7 +487,7 @@ A simplified representation is shown in the following Figure:~\ref{fig:centraliz
 	\label{fig:centralized-vpn}
 \end{figure}
 
-This type of model has several pros. Central server typically has a stable and reachable public IP address, allowing clients to initiate outbound connection to it. As a result, the presence of NAT on clients is easier to menage compared with a scenario where two devices located under different NATs must establish a direct connection.
+This type of model has several advantages. The central server typically has a stable and reachable public IP address, allowing clients to initiate outbound connections to it. As a result, the presence of NAT on the client side is easier to manage compared with a scenario where two devices located under different NATs must establish a direct connection.
 
 Centralized infrastructure can simplify various management functions, such as user and device authentication, network  policy enforcement and overall VPN administration.
 
@@ -727,6 +726,8 @@ WireGuard uses a small set of message formats to perform the handshake and trans
 
 \begin{table}[htbp]
 	\centering
+	\caption{WireGuard message types.}
+	\label{tab:wireguard-message-types}
 	\scalebox{0.9}{
 		\begin{tabular}{cl}
 			\toprule
@@ -739,7 +740,6 @@ WireGuard uses a small set of message formats to perform the handshake and trans
 			\bottomrule
 		\end{tabular}
 	}
-	\label{tab:wireguard-message-types}
 \end{table}
 The first two message types are used to perform the cryptographic handshake described in the previous subsection. The third message provides protection against denial-of-service attacks, while the fourth carries the actual encrypted IP traffic.
 
@@ -808,7 +808,7 @@ The payload contains the original Layer 3 packet encrypted and authenticated usi
 
 The complete transmission process can be described as follows. WireGuard receives an original IP packet from the virtual network interface and encrypts it using the symmetric session key established during the handshake. The encrypted packet is then inserted into a \textit{Transport Data} message, which is finally carried inside a UDP datagram and sent to the remote peer's endpoint.
 
-At the receiving side, WireGuard processes the incoming UDP datagram, identifies the corresponding session through the receiver index, verifies the authenticity of the message and decrypts the encapsulated payload using the appropriate session key. The resulting original IP packet is then checked against the \texttt{AllowedIPs} associated with the authenticated peer and, if valid, delivered through the WireGuard virtual interface. The packet can then be delivered through the WireGuard virtual network interface.
+At the receiving side, WireGuard processes the incoming UDP datagram, identifies the corresponding session through the receiver index, verifies the authenticity of the message and decrypts the encapsulated payload using the appropriate session key. The resulting original IP packet is then checked against the \texttt{AllowedIPs} associated with the authenticated peer and, if valid, delivered through the WireGuard virtual network interface.
 
 \subsection{Endpoint Roaming and Keepalive}
 

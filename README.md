@@ -38,4 +38,4 @@ Compile `Thesis.tex` using a compatible LaTeX distribution.
 Alessia Cassetta  
 Sapienza University of Rome
 
-**Supervisor:** Prof. Alessandro Spognardi
+**Supervisor:** Prof. Angelo Spognardi
